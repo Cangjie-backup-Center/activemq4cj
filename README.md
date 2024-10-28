@@ -22,6 +22,8 @@
 - 🚀 完备的单元测试覆盖
 - 🚀 架构简洁，易于扩展
 
+用户手册请参考：[用户手册](./docs/ActiveMQ_SDK_User_Guide.md)
+
 ## <img alt="" src="./docs/readme-image/readme-icon-framework.png" style="display: inline-block;" width=3%/> 2 架构
 
 ![Local Image](./docs/readme-image/arch.png)
@@ -58,7 +60,7 @@
 ### 2.2 接口说明
 
 #### ConnectionFactory
-```
+```cangjie
 /**
  * 创建连接
  */
@@ -71,7 +73,7 @@ func createContext(userName: String, password: String): CJMSContext
 ```
 
 #### Connection
-```
+```cangjie
 /**
  * 创建会话
  */
@@ -79,7 +81,7 @@ func createSession(transacted: Bool, ackMode: AcknowledgeMode): Session
 ```
 
 #### Session
-```
+```cangjie
 /**
  * 创建一个发送消息到指定目的地的MessageProducer
  */
@@ -107,7 +109,7 @@ func rollback(): Unit
 ```
 
 #### CJMSContext
-```
+```cangjie
 /**
  * 创建一个新的CJMSProducer对象，可以用来配置和发送消息
  */
@@ -120,7 +122,7 @@ func createConsumer(destination: Destination): CJMSConsumer
 ```
 
 #### MessageProducer: 
-```
+```cangjie
 /**
  * 使用MessageProducer的默认delivery mode, priority, time to live发送消息
  */
@@ -133,7 +135,7 @@ func send(message: Message, deliveryMode: DeliveryMode, priority: Int32, timeToL
 ```
 
 #### MessageConsumer
-```
+```cangjie
 /**
  * 接收消息
  */
@@ -151,7 +153,7 @@ func receiveNoWait(): ?Message
 ```
 
 #### CJMSProducer
-```
+```cangjie
 /** 
  * 向指定的目的地发送消息
  */
@@ -159,7 +161,7 @@ func send(destination: Destination, message: Message): CJMSProducer
 ```
 
 #### CJMSConsumer
-```
+```cangjie
 /**
  * 接收消息
  */
@@ -234,7 +236,7 @@ Target: x86_64-unknown-linux-gnu
 ##### 在连接URI上配置WireFormat参数
 
 配置例子：
-```
+```cangjie
 let connectionFactory: ConnectionFactory = ActiveMQConnectionFactory("tcp://localhost:61616?wireFormat.cacheEnabled=false&wireFormat.tightEncodingEnabled=false")
 ```
 
@@ -242,13 +244,13 @@ let connectionFactory: ConnectionFactory = ActiveMQConnectionFactory("tcp://loca
 
 配置例子：启用消息体压缩
 
-```
+```cangjie
 tcp://localhost:61616?jms.useCompression=true
 ```
 
 使用示例：
 
-```
+```cangjie
 import std.time.Duration
 import activemq4cj.client.*
 import activemq4cj.client.command.*
@@ -296,18 +298,18 @@ main(): Unit {
 失效转移是在其它传输层之上的重连逻辑，配置语法允许用户指定任意数量的URI。失效转移随机选择一个URI，并尝试建立与它的连接。如果失败或随后失败，则从列表中随机选择其他URI之一建立新的连接。<br>
 
 配置语法：
-```
+```cangjie
 failover:(uri1,...,uriN)?transportOptions&nestedURIOptions
 ```
 
 配置例子：
-```
+```cangjie
 failover:(tcp://localhost:61616,tcp://remotehost:61616)?initialReconnectDelay=100
 ```
 
 使用示例：
 
-```
+```cangjie
 import std.time.Duration
 import activemq4cj.client.*
 import activemq4cj.client.command.*
@@ -352,7 +354,7 @@ main(): Unit {
 #### 3.3.3 使用TLS通信
 
 首先需要使用TLS证书创建TlsClientConfig
-```
+```cangjie
 let pem = String.fromUtf8(File("~/user.pem", OpenOption.Open(true, false)).readToEnd())
 let keyPem = String.fromUtf8(File("~/user.key", OpenOption.Open(true, false)).readToEnd())
 var config = TlsClientConfig()
@@ -363,7 +365,7 @@ config.clientCertificate = (X509Certificate.decodeFromPem(pem), PrivateKey.decod
 
 使用支持TLS通信的ActiveMQTlsConnectionFactory创建连接即可使用TLS收发消息
 
-```
+```cangjie
 //创建连接工厂
 let connectionFactory = ActiveMQTlsConnectionFactory("admin", "admin", "tcp://127.0.0.1:61616")
 

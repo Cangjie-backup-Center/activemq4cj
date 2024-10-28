@@ -30,7 +30,7 @@ ActiveMQ仓颉语言客户端项目托管在gitcode上，项目地址为：<br>
 
 ```
 [dependencies]
-  activemq4cj = {git = "https://gitcode.com/Cangjie-TPC/activemq4cj.git", branch = "master", version = "1.0.0"}
+  activemq4cj = {git = "https://gitcode.com/Cangjie-TPC/activemq4cj.git", branch = "main", version = "1.0.0"}
 ```
 
 更新依赖，运行cjpm update会自动下载依赖activemq4cj项目到~/.cjpm目录下<br>
