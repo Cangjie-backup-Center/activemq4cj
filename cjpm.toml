@@ -1,0 +1,14 @@
+[dependencies]
+hyperion = {git = "ssh://git@192.168.0.253:2200/cangjie/hyperion-framework.git", branch = "develop", version = "2.0.0"}
+
+[package]
+vendor = "Beijing Baolande Software Corporation"
+cjc-version ="0.53.4"
+compile-option ="-g -O0"
+description ="ActiveMQ Cangjie SDK Implementation"
+link-option =""
+name = "activemq4cj"
+output-type ="static"
+version ="0.1.0"
+package-configuration ={}
+scripts = {}

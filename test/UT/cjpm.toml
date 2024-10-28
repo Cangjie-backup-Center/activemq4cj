@@ -1,0 +1,19 @@
+[dependencies.activemq_sdk_test_utils]
+path = "../test_utils"
+version = "0.1.0"
+
+[package]
+vendor = "Beijing Baolande Software Corporation"
+cjc-version = "0.53.4"
+compile-option = "-g -O0"
+description = "ActiveMQ Client Unit Test"
+link-option = ""
+name = "activemq_client_unit_test"
+output-type = "static"
+src-dir = "testsrc"
+version = "0.1.0"
+package-configuration = {}
+scripts = {}
+
+[target.x86_64-unknown-linux-gnu.bin-dependencies]
+  path-option = ["../../target/release/hyperion", "../../target/release/activemq4cj"]
