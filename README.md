@@ -397,8 +397,8 @@ try (connection = connectionFactory.createConnection()) {
 
 ## <img alt="" src="./docs/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
 
-本项目由[北京宝兰德软件股份有限公司]实现并维护。技术支持和意见反馈请提Issue。
+本项目由[北京宝兰德软件股份有限公司](https://www.bessystem.com)实现并维护。技术支持和意见反馈请提[Issue](https://gitcode.com/Cangjie-TPC/activemq4cj/issues)。
 
-本项目基于 Apache License 2.0，欢迎给我们提交PR，欢迎参与任何形式的贡献。
+本项目基于 [Apache License 2.0](./LICENSE)，欢迎给我们提交PR，欢迎参与任何形式的贡献。
 
-本项目commiter：[@hxholly]
+本项目commiter：[@hxholly](https://gitcode.com/hxholly)
