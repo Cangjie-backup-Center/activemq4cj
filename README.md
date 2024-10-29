@@ -213,7 +213,7 @@ func receiveNoWait(): ?Message
 在您代码仓的 cjpm.toml 文件中，新增如下源码依赖配置：
 ```
 [dependencies]
-  activemq4cj = {git = "https://gitcode.com/Cangjie-TPC/activemq4cj.git", branch = "master"}
+  activemq4cj = {git = "https://gitcode.com/Cangjie-TPC/activemq4cj.git", branch = "main"}
 ```
 ##### 3.2.2 二进制库依赖导入
 
