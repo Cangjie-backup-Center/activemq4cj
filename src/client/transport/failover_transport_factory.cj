@@ -41,14 +41,14 @@ public class FailoverTransportFactory <: TransportFactory {
             IntrospectionSupport.setProperties(transport, options)
 
             if (let Some(value) <- options.get("updateURIsURL")) {
-                if (let Some(url) <- value as Option<String>) {
+                if (let Some(url) <- (value as Option<String>)) {
                     transport.updateURIsURL = url
                 }
                 options.remove("updateURIsURL")
             }
 
             if (let Some(value) <- options.get("priorityURIs")) {
-                if (let Some(url) <- value as Option<String>) {
+                if (let Some(url) <- (value as Option<String>)) {
                     if (let Some(url) <- url) {
                         transport.setPriorityURIs(url)
                     }

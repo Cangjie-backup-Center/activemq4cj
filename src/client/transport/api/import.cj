@@ -24,7 +24,6 @@ package activemq4cj.client.transport.api
 
 internal import std.reflect.TypeInfo
 internal import std.sync.Monitor
-internal import std.time.Duration
 internal import activemq4cj.client.api.ActiveMQException
 internal import activemq4cj.client.api.Service
 internal import activemq4cj.client.command.Command

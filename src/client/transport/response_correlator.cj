@@ -86,7 +86,7 @@ public class ResponseCorrelator <: TransportFilter {
 
     public override func onCommand(command: Command): Unit {
         //拦截处理所有的response,其他的给下游处理
-        if (let Some(response) <- command as Response) {
+        if (let Some(response) <- (command as Response)) {
             if (logger.isTraceEnabled()) {
                 logger.log(LogLevel.TRACE, "Receive response: ${response}")
             }

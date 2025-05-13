@@ -2,7 +2,7 @@ package activemq4cj.client.transport
 
 public abstract class TransportFactory {
     private static let TRANSPORT_FACTORYS: ConcurrentHashMap<String, TransportFactory> = ConcurrentHashMap<String, TransportFactory>(
-        )
+    )
 
     private static func findTransportFactory(location: URL): TransportFactory {
         if (let Some(tf) <- TRANSPORT_FACTORYS.get(location.scheme)) {
@@ -25,7 +25,7 @@ public abstract class TransportFactory {
     protected open func doConnect(location: URL): Transport {
         var options = IntrospectionSupport.extractProperties<?String>(URLSupport.parseQuery(location), "wireFormat.")
         if (!options.contains("Host")) {
-            options.put("Host", location.hostName)
+            options.add("Host", location.hostName)
         }
         //线程池参数同样允许在brokerURL上配置
         let threadPoolConfig: ThreadPoolConfig = parseThreadPoolConfig(location.queryForm)

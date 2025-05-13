@@ -7,7 +7,7 @@ public open class TcpTransportFactory <: TransportFactory {
 
     protected override func compositeConfigure(transport: Transport, wf: WireFormat): Transport {
         var rc: Transport = transport
-        if (let Some(openWireFormat) <- wf as OpenWireFormat) {
+        if (let Some(openWireFormat) <- (wf as OpenWireFormat)) {
             rc = InactivityMonitor(rc, openWireFormat)
             rc = WireFormatNegotiator(rc, openWireFormat)
         }

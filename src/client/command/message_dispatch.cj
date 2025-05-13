@@ -126,7 +126,7 @@ public class MessageDispatch <: BaseCommand & Equatable<MessageDispatch> {
         if (!(other is MessageDispatch)) {
             return false
         }
-        if (let Some(other) <- other as MessageDispatch) {
+        if (let Some(other) <- (other as MessageDispatch)) {
             if (!checkEquals(other)) {
                 return false
             }
@@ -138,7 +138,7 @@ public class MessageDispatch <: BaseCommand & Equatable<MessageDispatch> {
         if (!(other is MessageDispatch)) {
             return true
         }
-        if (let Some(other) <- other as MessageDispatch) {
+        if (let Some(other) <- (other as MessageDispatch)) {
             if (!checkEquals(other)) {
                 return true
             }

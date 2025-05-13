@@ -40,7 +40,7 @@ public class BackupTransport <: DefaultTransportListener & Equatable<BackupTrans
     }
 
     public override func onCommand(command: Command): Unit {
-        if (let Some(brokerInfo) <- command as BrokerInfo) {
+        if (let Some(brokerInfo) <- (command as BrokerInfo)) {
             this.brokerInfoVal = brokerInfo
         }
     }

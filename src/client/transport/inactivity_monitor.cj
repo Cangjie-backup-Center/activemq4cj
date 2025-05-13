@@ -77,7 +77,7 @@ public class InactivityMonitor <: TransportFilter {
         commandReceived.store(true)
         inReceive.store(true)
         try {
-            if (let Some(keepAliveInfo) <- command as KeepAliveInfo) {
+            if (let Some(keepAliveInfo) <- (command as KeepAliveInfo)) {
                 if (logger.isTraceEnabled()) {
                     logger.log(LogLevel.TRACE, "Receive message: ${keepAliveInfo}")
                 }
@@ -93,7 +93,7 @@ public class InactivityMonitor <: TransportFilter {
                     }
                 }
             } else {
-                if (let Some(wireFormatInfo) <- command as WireFormatInfo) {
+                if (let Some(wireFormatInfo) <- (command as WireFormatInfo)) {
                     synchronized(monitor) {
                         try {
                             processInboundWireFormatInfo(wireFormatInfo)
@@ -118,7 +118,7 @@ public class InactivityMonitor <: TransportFilter {
             if (failed.load()) {
                 throw TransportException("Cannot send, the connection has already failed")
             }
-            if (let Some(wireFormatInfo) <- command as WireFormatInfo) {
+            if (let Some(wireFormatInfo) <- (command as WireFormatInfo)) {
                 synchronized(monitor) {
                     processOutboundWireFormatInfo(wireFormatInfo)
                 }
@@ -252,12 +252,12 @@ public class InactivityMonitor <: TransportFilter {
                     {
                         =>
                         let now = DateTime.now().toUnixTimeStamp().toMilliseconds()
-                        if (Duration.since(startTime) >= connectAttemptTimeout) {
+                        if (DateTime.now() - startTime >= connectAttemptTimeout) {
                             spawn {
                                 onException(
                                     TransportException(
-                                    "The connection was inactive (no connection attempt made) for too (> ${this.connectAttemptTimeout}) long"
-                                ))
+                                        "The connection was inactive (no connection attempt made) for too (> ${this.connectAttemptTimeout}) long"
+                                    ))
                             }
                         }
                     }
@@ -304,7 +304,7 @@ public class InactivityMonitor <: TransportFilter {
                             if (let Some(lastReadCheckTime) <- lastReadCheckTime.get()) {
                                 lastRunTime = lastReadCheckTime
                             }
-                            let elapsed: Duration = Duration.since(lastRunTime)
+                            let elapsed: Duration = DateTime.now() - lastRunTime
                             logger.debug("${elapsed.toMilliseconds()}ms elapsed since last read check.")
                             if (!allowReadCheck(elapsed)) {
                                 logger.debug("Aborting read check...Not enough time elapsed since last read check.")

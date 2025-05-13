@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class JournalTransactionMarshaller <: BaseDataStreamMarshaller {
 
-    //                       [==if not null is 1=================]
+//                       [==if not null is 1=================]
     // +------+------------+ [ +------+------------------------+ ] +------------+-------------+
     // | type | not null   | [ | type | command-specific-fields| ] | type       | wasPrepared |
     // +------+------------+ [ +------+------------------------+ ] +------------+-------------+
@@ -32,7 +32,7 @@ public class JournalTransactionMarshaller <: BaseDataStreamMarshaller {
     // +------+------------+ [ +------+------------------------+ ] +------------+-------------+
     //                       [==========TransactionId============]
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(journalTransaction) <- object as JournalTransaction) {
+        if (let Some(journalTransaction) <- (object as JournalTransaction)) {
             super.looseMarshal(journalTransaction, dataOut)
             looseMarshalNestedObject<TransactionId>(journalTransaction.transactionId, dataOut)
             dataOut.putByte(journalTransaction.transactionType)
@@ -41,7 +41,7 @@ public class JournalTransactionMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(journalTransaction) <- data as JournalTransaction) {
+        if (let Some(journalTransaction) <- (data as JournalTransaction)) {
             super.looseUnmarshal(journalTransaction, dataIn)
             journalTransaction.transactionId = looseUnmarsalNestedObject<TransactionId>(dataIn)
             journalTransaction.transactionType = dataIn.getByte()
@@ -50,7 +50,7 @@ public class JournalTransactionMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(journalTransaction) <- object as JournalTransaction) {
+        if (let Some(journalTransaction) <- (object as JournalTransaction)) {
             super.tightMarshal(journalTransaction, dataOut, bs)
             tightMarshalNestedObject<TransactionId>(journalTransaction.transactionId, dataOut, bs)
             dataOut.putByte(journalTransaction.transactionType)
@@ -59,7 +59,7 @@ public class JournalTransactionMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(journalTransaction) <- data as JournalTransaction) {
+        if (let Some(journalTransaction) <- (data as JournalTransaction)) {
             super.tightUnmarshal(journalTransaction, dataIn, bs)
             journalTransaction.transactionId = tightUnmarshalNestedObject<TransactionId>(dataIn, bs)
             journalTransaction.transactionType = dataIn.getByte()

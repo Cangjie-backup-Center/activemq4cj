@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class NetworkBridgeFilterMarshaller <: BaseDataStreamMarshaller {
 
-    //                        [==if not null is 1=================]
+//                        [==if not null is 1=================]
     //   +------+----------+  [ +------+------------------------+ ] +------------+-------------+
     //   | type | not null |  [ | type | command-specific-fields| ] | messageTTL | consumerTTL |
     //   +------+----------+  [ +------+------------------------+ ] +------------+-------------+
@@ -32,7 +32,7 @@ public class NetworkBridgeFilterMarshaller <: BaseDataStreamMarshaller {
     //   +------+----------+  [ +------+------------------------+ ] +------------+-------------+
     //                        [===========BrokerId================]
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(networkBridgeFilter) <- object as NetworkBridgeFilter) {
+        if (let Some(networkBridgeFilter) <- (object as NetworkBridgeFilter)) {
             super.looseMarshal(networkBridgeFilter, dataOut)
             looseMarshalCachedObject<BrokerId>(networkBridgeFilter.networkBrokerId, dataOut)
             dataOut.putInt32(networkBridgeFilter.messageTTL)
@@ -41,7 +41,7 @@ public class NetworkBridgeFilterMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(networkBridgeFilter) <- data as NetworkBridgeFilter) {
+        if (let Some(networkBridgeFilter) <- (data as NetworkBridgeFilter)) {
             super.looseUnmarshal(networkBridgeFilter, dataIn)
             networkBridgeFilter.networkBrokerId = looseUnmarsalCachedObject<BrokerId>(dataIn)
             networkBridgeFilter.messageTTL = dataIn.getInt32()
@@ -50,7 +50,7 @@ public class NetworkBridgeFilterMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(networkBridgeFilter) <- object as NetworkBridgeFilter) {
+        if (let Some(networkBridgeFilter) <- (object as NetworkBridgeFilter)) {
             super.tightMarshal(networkBridgeFilter, dataOut, bs)
             tightMarshalCachedObject<BrokerId>(networkBridgeFilter.networkBrokerId, dataOut, bs)
             dataOut.putInt32(networkBridgeFilter.messageTTL)
@@ -59,7 +59,7 @@ public class NetworkBridgeFilterMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(networkBridgeFilter) <- data as NetworkBridgeFilter) {
+        if (let Some(networkBridgeFilter) <- (data as NetworkBridgeFilter)) {
             super.tightUnmarshal(networkBridgeFilter, dataIn, bs)
             networkBridgeFilter.networkBrokerId = tightUnmarsalCachedObject<BrokerId>(dataIn, bs)
             networkBridgeFilter.messageTTL = dataIn.getInt32()

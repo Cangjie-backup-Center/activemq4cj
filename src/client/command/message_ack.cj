@@ -149,7 +149,7 @@ public class MessageAck <: BaseCommand {
         if (!(other is MessageAck)) {
             return false
         }
-        if (let Some(other) <- other as MessageAck) {
+        if (let Some(other) <- (other as MessageAck)) {
             if (ackTypeVal != other.ackTypeVal) {
                 return false
             }
@@ -214,7 +214,7 @@ public class MessageAck <: BaseCommand {
         if (!(other is MessageAck)) {
             return true
         }
-        if (let Some(other) <- other as MessageAck) {
+        if (let Some(other) <- (other as MessageAck)) {
             if (ackTypeVal != other.ackTypeVal) {
                 return true
             }

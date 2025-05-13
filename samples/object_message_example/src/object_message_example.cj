@@ -45,7 +45,7 @@ main(): Unit {
             try (consumer = session.createConsumer(queue)) {
                 let message = consumer.receive()
                 if (let Some(msg) <- message) {
-                    if (let Some(msg) <- msg as ActiveMQObjectMessage) {
+                    if (let Some(msg) <- (msg as ActiveMQObjectMessage)) {
                         if (let Some(dm) <- msg.object) {
                             println(Person.deserialize(dm))
                         }

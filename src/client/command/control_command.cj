@@ -46,7 +46,7 @@ public class ControlCommand <: BaseCommand {
         if (!(other is ControlCommand)) {
             return false
         }
-        if (let Some(other) <- other as ControlCommand) {
+        if (let Some(other) <- (other as ControlCommand)) {
             if (this.commandVal != other.commandVal) {
                 return false
             }
@@ -62,7 +62,7 @@ public class ControlCommand <: BaseCommand {
         if (!(other is ControlCommand)) {
             return true
         }
-        if (let Some(other) <- other as ControlCommand) {
+        if (let Some(other) <- (other as ControlCommand)) {
             if (this.commandVal != other.commandVal) {
                 return true
             }

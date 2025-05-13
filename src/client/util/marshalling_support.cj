@@ -52,31 +52,31 @@ public class MarshallingSupport {
             out.putInt32(Int32(map.size))
             for ((k, v) in map) {
                 writeUTF(k, out)
-                if (let Some(v) <- v as String) {
+                if (let Some(v) <- (v as String)) {
                     marshalPrimitiveString(v, out)
-                } else if (let Some(v) <- v as Bool) {
+                } else if (let Some(v) <- (v as Bool)) {
                     marshalBool(v, out)
-                } else if (let Some(v) <- v as Byte) {
+                } else if (let Some(v) <- (v as Byte)) {
                     marshalByte(v, out)
-                } else if (let Some(v) <- v as Rune) {
+                } else if (let Some(v) <- (v as Rune)) {
                     marshalChar(v, out)
-                } else if (let Some(v) <- v as Int16) {
+                } else if (let Some(v) <- (v as Int16)) {
                     marshalInt16(v, out)
-                } else if (let Some(v) <- v as Int64) {
+                } else if (let Some(v) <- (v as Int64)) {
                     marshalInt64(v, out)
-                } else if (let Some(v) <- v as Int32) {
+                } else if (let Some(v) <- (v as Int32)) {
                     marshalInt32(v, out)
-                } else if (let Some(v) <- v as Float32) {
+                } else if (let Some(v) <- (v as Float32)) {
                     marshalFloat32(v, out)
-                } else if (let Some(v) <- v as Float64) {
+                } else if (let Some(v) <- (v as Float64)) {
                     marshalFloat64(v, out)
-                } else if (let Some(v) <- v as Array<Byte>) {
+                } else if (let Some(v) <- (v as Array<Byte>)) {
                     marshalByteArray(v, out)
-                } else if (let Some(v) <- v as Option<Any>) {
+                } else if (let Some(v) <- (v as Option<Any>)) {
                     if (v.isNone()) {
                         out.putInt8(NULL)
                     }
-                } else if (let Some(v) <- v as Option<String>) {
+                } else if (let Some(v) <- (v as Option<String>)) {
                     if (let Some(value) <- v) {
                         marshalPrimitiveString(value, out)
                     } else {
@@ -102,7 +102,7 @@ public class MarshallingSupport {
             let key: ?String = readUTF(dataIn)
             let val = unmarshalPrimitive(dataIn)
             if (let Some(key) <- key) {
-                map.put(key, val)
+                map[key] = val
             }
         }
         return map
@@ -118,7 +118,7 @@ public class MarshallingSupport {
             let key: ?String = readUTF(dataIn)
             let val = unmarshalPrimitive(dataIn)
             if (let Some(key) <- key) {
-                map.put(key, val)
+                map[key] = val
             }
         }
         return map
@@ -143,7 +143,7 @@ public class MarshallingSupport {
                 }
                 return None<String>
             case 10 =>
-                let byteArray = Array<Byte>(Int64(dataIn.getInt32()), item: 0)
+                let byteArray = Array<Byte>(Int64(dataIn.getInt32()), repeat: 0)
                 dataIn.get(byteArray)
                 return byteArray
             case 13 =>
@@ -231,7 +231,7 @@ public class MarshallingSupport {
         if (strLen == 0) {
             return None
         }
-        let byteArray = Array<Byte>(Int64(strLen), item: 0)
+        let byteArray = Array<Byte>(Int64(strLen), repeat: 0)
         dataIn.get(byteArray)
         return String.fromUtf8(byteArray)
     }
@@ -242,7 +242,7 @@ public class MarshallingSupport {
         if (strLen == 0) {
             return None
         }
-        let byteArray = Array<Byte>(Int64(strLen), item: 0)
+        let byteArray = Array<Byte>(Int64(strLen), repeat: 0)
         dataIn.get(byteArray)
         return String.fromUtf8(byteArray)
     }

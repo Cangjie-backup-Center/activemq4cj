@@ -41,7 +41,7 @@ public class ActiveMQCommandHandler <: SingularMessageIoFilter {
      */
     public func processInboundMessage(context: IoFilterContext, session: Session, inMessage: Any): Unit {
         if (let Some(listener) <- this.transportListener) {
-            if (let Some(command) <- inMessage as Command) {
+            if (let Some(command) <- (inMessage as Command)) {
                 listener.onCommand(command)
             }
             return

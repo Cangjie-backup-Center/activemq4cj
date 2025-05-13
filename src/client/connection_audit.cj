@@ -51,7 +51,7 @@ class ConnectionAudit {
                             audit = destinationAudit
                         } else {
                             audit = ActiveMQMessageAudit(auditDepth, auditMaximumProducerNumber)
-                            destinations.put(destination, audit)
+                            destinations.add(destination, audit)
                         }
                         return audit.isDuplicate(message.messageId)
                     }
@@ -61,7 +61,7 @@ class ConnectionAudit {
                         audit = dispatcherAudit
                     } else {
                         audit = ActiveMQMessageAudit(auditDepth, auditMaximumProducerNumber)
-                        dispatchers.put(dispatcher, audit)
+                        dispatchers.add(dispatcher, audit)
                     }
 
                     return audit.isDuplicate(message.messageId)

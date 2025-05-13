@@ -66,7 +66,7 @@ public class RemoveSubscriptionInfo <: BaseCommand {
         if (!(other is RemoveSubscriptionInfo)) {
             return false
         }
-        if (let Some(other) <- other as RemoveSubscriptionInfo) {
+        if (let Some(other) <- (other as RemoveSubscriptionInfo)) {
             if (this.connectionIdVal != other.connectionIdVal) {
                 return false
             }
@@ -90,7 +90,7 @@ public class RemoveSubscriptionInfo <: BaseCommand {
         if (!(other is RemoveSubscriptionInfo)) {
             return true
         }
-        if (let Some(other) <- other as RemoveSubscriptionInfo) {
+        if (let Some(other) <- (other as RemoveSubscriptionInfo)) {
             if (this.connectionIdVal != other.connectionIdVal) {
                 return true
             }

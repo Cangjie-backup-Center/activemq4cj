@@ -39,8 +39,8 @@ public class CacheManager {
         if (cacheSize < MARSHAL_CACHE_FREE_SPACE) {
             size = MARSHAL_CACHE_FREE_SPACE
         }
-        marshallCache = Array<?DataStructure>(size, item: None)
-        unmarshallCache = Array<?DataStructure>(size, item: None)
+        marshallCache = Array<?DataStructure>(size, repeat: None)
+        unmarshallCache = Array<?DataStructure>(size, repeat: None)
         nextMarshallCacheIndex = 0
         nextMarshallCacheEvictionIndex = 0
     }
@@ -51,7 +51,7 @@ public class CacheManager {
             while (marshallCacheMap.size > marshallCache.size - MARSHAL_CACHE_FREE_SPACE) {
                 let cacheObject = marshallCache[Int64(nextMarshallCacheEvictionIndex)]
                 marshallCacheMap.remove(cacheObject)
-                marshallCache.set(Int64(nextMarshallCacheEvictionIndex), None)
+                marshallCache[Int64(nextMarshallCacheEvictionIndex)] = None
 
                 nextMarshallCacheEvictionIndex++
                 if (Int64(nextMarshallCacheEvictionIndex) >= marshallCache.size) {
@@ -81,8 +81,8 @@ public class CacheManager {
                 }
 
                 if (marshallCacheMap.size < marshallCache.size) {
-                    marshallCache.set(Int64(i), object)
-                    marshallCacheMap.put(object, i)
+                    marshallCache[Int64(i)] = object
+                    marshallCacheMap.add(object, i)
                     return i
                 }
             }
@@ -97,7 +97,7 @@ public class CacheManager {
         }
         synchronized(unmarshallCacheMutex) {
             if (let Some(unmarshallCache) <- unmarshallCache) {
-                unmarshallCache.set(Int64(index), object)
+                unmarshallCache[Int64(index)] = object
             }
         }
     }

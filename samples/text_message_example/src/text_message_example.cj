@@ -43,7 +43,7 @@ main(): Unit {
 
                 let message = consumer.receive()
                 if (let Some(msg) <- message) {
-                    if (let Some(msg) <- msg as ActiveMQTextMessage) {
+                    if (let Some(msg) <- (msg as ActiveMQTextMessage)) {
                         println(msg.text)
                     }
                 }

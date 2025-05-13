@@ -397,7 +397,7 @@ public class ActiveMQBytesMessage <: ActiveMQMessage & BytesMessage {
         if (!(other is ActiveMQBytesMessage)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQBytesMessage) {
+        if (let Some(other) <- (other as ActiveMQBytesMessage)) {
             if (!super.checkEquals(other)) {
                 return false
             }
@@ -409,7 +409,7 @@ public class ActiveMQBytesMessage <: ActiveMQMessage & BytesMessage {
         if (!(other is ActiveMQBytesMessage)) {
             return true
         }
-        if (let Some(other) <- other as ActiveMQBytesMessage) {
+        if (let Some(other) <- (other as ActiveMQBytesMessage)) {
             if (!super.checkEquals(other)) {
                 return true
             }

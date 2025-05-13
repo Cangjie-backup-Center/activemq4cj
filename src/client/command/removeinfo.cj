@@ -36,18 +36,22 @@ public class RemoveInfo <: BaseCommand {
     public override func visit(visitor: CommandVisitor): ?Response {
         if (let Some(objectId) <- objectId) {
             match (objectId.getDataStructureType()) {
-                case 120 => if (let Some(id) <- objectId as ConnectionId) {
-                    return visitor.processRemoveConnection(id, lastDeliveredSequenceId)
-                }
-                case 121 => if (let Some(id) <- objectId as SessionId) {
-                    return visitor.processRemoveSession(id, lastDeliveredSequenceId)
-                }
-                case 122 => if (let Some(id) <- objectId as ConsumerId) {
-                    return visitor.processRemoveConsumer(id, lastDeliveredSequenceId)
-                }
-                case 123 => if (let Some(id) <- objectId as ProducerId) {
-                    return visitor.processRemoveProducer(id)
-                }
+                case 120 =>
+                    if (let Some(id) <- (objectId as ConnectionId)) {
+                        return visitor.processRemoveConnection(id, lastDeliveredSequenceId)
+                    }
+                case 121 =>
+                    if (let Some(id) <- (objectId as SessionId)) {
+                        return visitor.processRemoveSession(id, lastDeliveredSequenceId)
+                    }
+                case 122 =>
+                    if (let Some(id) <- (objectId as ConsumerId)) {
+                        return visitor.processRemoveConsumer(id, lastDeliveredSequenceId)
+                    }
+                case 123 =>
+                    if (let Some(id) <- (objectId as ProducerId)) {
+                        return visitor.processRemoveProducer(id)
+                    }
                 case _ => return None
             }
         }
@@ -76,7 +80,7 @@ public class RemoveInfo <: BaseCommand {
         if (!(other is RemoveInfo)) {
             return false
         }
-        if (let Some(other) <- other as RemoveInfo) {
+        if (let Some(other) <- (other as RemoveInfo)) {
             if (this.objectIdVal != other.objectIdVal) {
                 return false
             }
@@ -96,7 +100,7 @@ public class RemoveInfo <: BaseCommand {
         if (!(other is RemoveInfo)) {
             return true
         }
-        if (let Some(other) <- other as RemoveInfo) {
+        if (let Some(other) <- (other as RemoveInfo)) {
             if (this.objectIdVal != other.objectIdVal) {
                 return false
             }

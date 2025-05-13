@@ -32,9 +32,9 @@ public class URLSupport {
             if (let Some(p) <- p) {
                 let name = param[0..p]
                 let value = param[(p + 1)..param.size]
-                map.put(name, value)
+                map.add(name, value)
             } else {
-                map.put(param, None)
+                map.add(param, None)
             }
         }
         return map
@@ -176,18 +176,19 @@ public class URLSupport {
             match (chars[i]) {
                 case '(' => depth++
                 case ')' => depth--
-                case ',' => if (depth == 0) {
-                    let s = str[last..i]
-                    l.append(s)
-                    last = i + 1
-                }
+                case ',' =>
+                    if (depth == 0) {
+                        let s = str[last..i]
+                        l.addLast(s)
+                        last = i + 1
+                    }
                 case _ => continue
             }
         }
 
         var s = str[last..str.size]
         if (s.size != 0) {
-            l.append(s)
+            l.addLast(s)
         }
 
         return l.toArray()

@@ -42,7 +42,7 @@ public class IntegerResponse <: Response {
         if (!(other is IntegerResponse)) {
             return false
         }
-        if (let Some(other) <- other as IntegerResponse) {
+        if (let Some(other) <- (other as IntegerResponse)) {
             if (this.resultVal != other.resultVal) {
                 return false
             }
@@ -58,7 +58,7 @@ public class IntegerResponse <: Response {
         if (!(other is IntegerResponse)) {
             return true
         }
-        if (let Some(other) <- other as IntegerResponse) {
+        if (let Some(other) <- (other as IntegerResponse)) {
             if (this.resultVal != other.resultVal) {
                 return true
             }

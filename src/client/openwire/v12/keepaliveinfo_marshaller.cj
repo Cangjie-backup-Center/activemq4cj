@@ -24,25 +24,25 @@ package activemq4cj.client.openwire.v12
 
 public class KeepAliveInfoMarshaller <: BaseCommandMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(keepAliveInfo) <- object as KeepAliveInfo) {
+        if (let Some(keepAliveInfo) <- (object as KeepAliveInfo)) {
             super.looseMarshal(keepAliveInfo, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(keepAliveInfo) <- data as KeepAliveInfo) {
+        if (let Some(keepAliveInfo) <- (data as KeepAliveInfo)) {
             super.looseUnmarshal(keepAliveInfo, dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(keepAliveInfo) <- object as KeepAliveInfo) {
+        if (let Some(keepAliveInfo) <- (object as KeepAliveInfo)) {
             super.tightMarshal(keepAliveInfo, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(keepAliveInfo) <- data as KeepAliveInfo) {
+        if (let Some(keepAliveInfo) <- (data as KeepAliveInfo)) {
             super.tightUnmarshal(keepAliveInfo, dataIn, bs)
         }
     }

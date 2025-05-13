@@ -42,7 +42,7 @@ public class JournalTrace <: DataStructure {
         if (!(other is JournalTrace)) {
             return false
         }
-        if (let Some(other) <- other as JournalTrace) {
+        if (let Some(other) <- (other as JournalTrace)) {
             if (this.messageVal != other.messageVal) {
                 return false
             }
@@ -54,7 +54,7 @@ public class JournalTrace <: DataStructure {
         if (!(other is JournalTrace)) {
             return true
         }
-        if (let Some(other) <- other as JournalTrace) {
+        if (let Some(other) <- (other as JournalTrace)) {
             if (this.messageVal != other.messageVal) {
                 return true
             }

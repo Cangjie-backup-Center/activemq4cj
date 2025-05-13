@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class MarshallerFactory <: OpenWireMarshallerFactory {
     private let dataMarshallers: Array<DataStreamMarshaller> = Array<DataStreamMarshaller>(125,
-        item: DefaultDataStreamMarshaller())
+            repeat: DefaultDataStreamMarshaller())
 
     public init() {
         dataMarshallers[1] = WireFormatInfoMarshaller()

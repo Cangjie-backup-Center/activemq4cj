@@ -44,7 +44,7 @@ public class ProducerAck <: BaseCommand {
         if (!(other is ProducerAck)) {
             return false
         }
-        if (let Some(other) <- other as ProducerAck) {
+        if (let Some(other) <- (other as ProducerAck)) {
             if (this.producerId != other.producerId) {
                 return false
             }
@@ -59,7 +59,7 @@ public class ProducerAck <: BaseCommand {
         if (!(other is ProducerAck)) {
             return true
         }
-        if (let Some(other) <- other as ProducerAck) {
+        if (let Some(other) <- (other as ProducerAck)) {
             if (this.producerId != other.producerId) {
                 return true
             }

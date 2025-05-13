@@ -96,7 +96,7 @@ public class SubscriptionInfo <: DataStructure {
         if (!(other is SubscriptionInfo)) {
             return false
         }
-        if (let Some(other) <- other as SubscriptionInfo) {
+        if (let Some(other) <- (other as SubscriptionInfo)) {
             if (this.subscribedDestinationVal != other.subscribedDestinationVal) {
                 return false
             }
@@ -128,7 +128,7 @@ public class SubscriptionInfo <: DataStructure {
         if (!(other is SubscriptionInfo)) {
             return true
         }
-        if (let Some(other) <- other as SubscriptionInfo) {
+        if (let Some(other) <- (other as SubscriptionInfo)) {
             if (this.subscribedDestinationVal != other.subscribedDestinationVal) {
                 return true
             }

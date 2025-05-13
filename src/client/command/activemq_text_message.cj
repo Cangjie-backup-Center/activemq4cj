@@ -82,7 +82,7 @@ public open class ActiveMQTextMessage <: ActiveMQMessage & TextMessage {
         if (!(other is ActiveMQTextMessage)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQTextMessage) {
+        if (let Some(other) <- (other as ActiveMQTextMessage)) {
             if (this.textVal != other.textVal) {
                 return false
             }
@@ -98,7 +98,7 @@ public open class ActiveMQTextMessage <: ActiveMQMessage & TextMessage {
         if (!(other is ActiveMQTextMessage)) {
             return true
         }
-        if (let Some(other) <- other as ActiveMQTextMessage) {
+        if (let Some(other) <- (other as ActiveMQTextMessage)) {
             if (this.textVal != other.textVal) {
                 return true
             }

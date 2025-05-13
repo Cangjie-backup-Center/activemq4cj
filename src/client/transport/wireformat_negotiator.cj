@@ -66,7 +66,7 @@ public class WireFormatNegotiator <: TransportFilter {
     }
 
     public override func onCommand(command: Command): Unit {
-        if (let Some(wireformatInfo) <- command as WireFormatInfo) {
+        if (let Some(wireformatInfo) <- (command as WireFormatInfo)) {
             if (logger.isDebugEnabled()) {
                 logger.debug("Receive: ${wireformatInfo}")
             }

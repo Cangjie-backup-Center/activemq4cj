@@ -1,0 +1,11 @@
+.cache
+.vscode/
+hyperion
+*_internal
+**/build
+**/.cjpm-history
+**/*macrocall
+**/module-lock.json
+**/cjpm.lock
+**/unittest
+.idea/

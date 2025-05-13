@@ -77,7 +77,7 @@ public class AdvisoryConsumer <: ActiveMQDispatcher {
 
         if (let Some(message) <- md.message) {
             if (let Some(ds) <- message.dataStructure) {
-                if (let Some(destinationInfo) <- ds as DestinationInfo) {
+                if (let Some(destinationInfo) <- (ds as DestinationInfo)) {
                     processDestinationInfo(destinationInfo)
                 } else {
                     if (logger.isDebugEnabled()) {
@@ -90,7 +90,7 @@ public class AdvisoryConsumer <: ActiveMQDispatcher {
 
     private func processDestinationInfo(dinfo: DestinationInfo): Unit {
         if (let Some(dest) <- dinfo.destination) {
-            if (let Some(tempDest) <- dest as ActiveMQTempDestination) {
+            if (let Some(tempDest) <- (dest as ActiveMQTempDestination)) {
                 var tempDestCopy: ?ActiveMQTempDestination = tempDest
                 if (dinfo.operationType == DestinationInfo.ADD_OPERATION_TYPE) {
                     if (let Some(connection) <- tempDest.connection) {
@@ -99,7 +99,7 @@ public class AdvisoryConsumer <: ActiveMQDispatcher {
                         }
                     }
                     if (let Some(tempDestCopy) <- tempDestCopy) {
-                        connection.activeTempDestinations.put(tempDestCopy)
+                        connection.activeTempDestinations.add(tempDestCopy)
                     }
                 } else if (dinfo.operationType == DestinationInfo.REMOVE_OPERATION_TYPE) {
                     connection.activeTempDestinations.remove(tempDest)
@@ -112,7 +112,7 @@ public class AdvisoryConsumer <: ActiveMQDispatcher {
         if (!(other is AdvisoryConsumer)) {
             return false
         }
-        if (let Some(other) <- other as AdvisoryConsumer) {
+        if (let Some(other) <- (other as AdvisoryConsumer)) {
             if (this.info != other.info) {
                 return false
             }
@@ -124,7 +124,7 @@ public class AdvisoryConsumer <: ActiveMQDispatcher {
         if (!(other is AdvisoryConsumer)) {
             return true
         }
-        if (let Some(other) <- other as AdvisoryConsumer) {
+        if (let Some(other) <- (other as AdvisoryConsumer)) {
             if (this.info != other.info) {
                 return true
             }

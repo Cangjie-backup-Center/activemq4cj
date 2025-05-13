@@ -23,34 +23,34 @@
 package activemq4cj.client.openwire.v12
 
 public class ConnectionIdMarshaller <: BaseDataStreamMarshaller {
-    // +------+-----------+
+// +------+-----------+
     // | type | value     |
     // +------+-----------+                             
     // | Byte |   String  |    
     // +------+-----------+  
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(connectionId) <- object as ConnectionId) {
+        if (let Some(connectionId) <- (object as ConnectionId)) {
             super.looseMarshal(connectionId, dataOut)
             looseMarshalString(connectionId.value, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(connectionId) <- data as ConnectionId) {
+        if (let Some(connectionId) <- (data as ConnectionId)) {
             super.looseUnmarshal(connectionId, dataIn)
             connectionId.value = looseUnmarshalString(dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(connectionId) <- object as ConnectionId) {
+        if (let Some(connectionId) <- (object as ConnectionId)) {
             super.tightMarshal(connectionId, dataOut, bs)
             tightMarshalString(connectionId.value, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(connectionId) <- data as ConnectionId) {
+        if (let Some(connectionId) <- (data as ConnectionId)) {
             super.tightUnmarshal(connectionId, dataIn, bs)
             connectionId.value = tightUnmarshalString(dataIn, bs)
         }
@@ -63,21 +63,21 @@ public class ConnectionIdMarshaller <: BaseDataStreamMarshaller {
 
 public class ConnectionInfoMarshaller <: BaseCommandMarshaller {
 
-    //                                                           [==if not null is 1=========]    
+    //                                                           [==if not null is 1=========]
     // +------+------+-----------+------------------+----------+ [ +-------+--------------+  ] +-----------+---------+----------+------------+---------------------+-----------+
     // | size | type | commandId | responseRequired | not null | [ |  type | value        |  ] |  clientId |Password | UserName | BrokerPath |BrokerMasterConnector|Manageable |
-    // +------+------+-----------+------------------+----------+ [ +-------+--------------+  ] +-----------+---------+----------+------------+---------------------+-----------+  ==>                                          
-    // | Int32| Byte |   Int32   |   Byte           | Byte     | [ |  Byte |  String      |  ] |  String   | String  |  String  |  ByteArray | Bool                |    Bool   |    
-    // +------+------+-----------+------------------+----------+ [ +-------+--------------+  ] +-----------+---------+----------+------------+---------------------+-----------+                                  
+    // +------+------+-----------+------------------+----------+ [ +-------+--------------+  ] +-----------+---------+----------+------------+---------------------+-----------+  ==>
+    // | Int32| Byte |   Int32   |   Byte           | Byte     | [ |  Byte |  String      |  ] |  String   | String  |  String  |  ByteArray | Bool                |    Bool   |
+    // +------+------+-----------+------------------+----------+ [ +-------+--------------+  ] +-----------+---------+----------+------------+---------------------+-----------+
     //                                                           [=========connectionId======]
     //     +--------------+---------------+-------------------+-----------+
-    //     | ClientMaster | FaultTolerant | FailoverReconnect | ClientIp  | 
-    // ==> +--------------+---------------+-------------------+-----------+                                          
+    //     | ClientMaster | FaultTolerant | FailoverReconnect | ClientIp  |
+    // ==> +--------------+---------------+-------------------+-----------+
     //     | Bool         | Bool          |   Bool            |   String  |
-    //     +--------------+---------------+-------------------+-----------+ 
+    //     +--------------+---------------+-------------------+-----------+
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(connectionInfo) <- object as ConnectionInfo) {
+        if (let Some(connectionInfo) <- (object as ConnectionInfo)) {
             super.looseMarshal(connectionInfo, dataOut)
             looseMarshalCachedObject<ConnectionId>(connectionInfo.connectionId, dataOut)
             looseMarshalString(connectionInfo.clientId, dataOut)
@@ -94,7 +94,7 @@ public class ConnectionInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(connectionInfo) <- data as ConnectionInfo) {
+        if (let Some(connectionInfo) <- (data as ConnectionInfo)) {
             super.looseUnmarshal(connectionInfo, dataIn)
             connectionInfo.connectionId = looseUnmarsalCachedObject<ConnectionId>(dataIn)
             connectionInfo.clientId = looseUnmarshalString(dataIn)
@@ -102,7 +102,7 @@ public class ConnectionInfoMarshaller <: BaseCommandMarshaller {
             connectionInfo.userName = looseUnmarshalString(dataIn)
             if (MarshallingSupport.getBool(dataIn)) {
                 let size = Int64(dataIn.getInt16())
-                let brokerPath = Array<BrokerId>(size, item: BrokerId())
+                let brokerPath = Array<BrokerId>(size, repeat: BrokerId())
                 for (j in 0..size) {
                     if (let Some(brokerId) <- looseUnmarsalNestedObject<BrokerId>(dataIn)) {
                         brokerPath[j] = brokerId
@@ -120,7 +120,7 @@ public class ConnectionInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(connectionInfo) <- object as ConnectionInfo) {
+        if (let Some(connectionInfo) <- (object as ConnectionInfo)) {
             super.tightMarshal(connectionInfo, dataOut, bs)
             tightMarshalCachedObject<ConnectionId>(connectionInfo.connectionId, dataOut, bs)
             tightMarshalString(connectionInfo.clientId, dataOut, bs)
@@ -137,7 +137,7 @@ public class ConnectionInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(connectionInfo) <- data as ConnectionInfo) {
+        if (let Some(connectionInfo) <- (data as ConnectionInfo)) {
             super.tightUnmarshal(connectionInfo, dataIn, bs)
             connectionInfo.connectionId = tightUnmarsalCachedObject<ConnectionId>(dataIn, bs)
             connectionInfo.clientId = tightUnmarshalString(dataIn, bs)
@@ -145,7 +145,7 @@ public class ConnectionInfoMarshaller <: BaseCommandMarshaller {
             connectionInfo.userName = tightUnmarshalString(dataIn, bs)
             if (bs.readBool()) {
                 let size = Int64(dataIn.getInt16())
-                let brokerPath = Array<BrokerId>(size, item: BrokerId())
+                let brokerPath = Array<BrokerId>(size, repeat: BrokerId())
                 for (j in 0..size) {
                     if (let Some(brokerId) <- tightUnmarshalNestedObject<BrokerId>(dataIn, bs)) {
                         brokerPath[j] = brokerId

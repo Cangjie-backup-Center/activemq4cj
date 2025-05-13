@@ -86,7 +86,7 @@ public class MessagePull <: BaseCommand {
         if (!(other is MessagePull)) {
             return false
         }
-        if (let Some(other) <- other as MessagePull) {
+        if (let Some(other) <- (other as MessagePull)) {
             if (this.consumerIdVal != other.consumerIdVal) {
                 return false
             }
@@ -118,7 +118,7 @@ public class MessagePull <: BaseCommand {
         if (!(other is MessagePull)) {
             return true
         }
-        if (let Some(other) <- other as MessagePull) {
+        if (let Some(other) <- (other as MessagePull)) {
             if (this.consumerIdVal != other.consumerIdVal) {
                 return true
             }

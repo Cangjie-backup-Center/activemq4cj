@@ -31,7 +31,7 @@ public class WireFormatInfoMarshaller <: BaseDataStreamMarshaller {
     // +---------+------+------------------+----------+-------------------+---------------------+-----------+---------------+ 
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(wireFormatInfo) <- object as WireFormatInfo) {
+        if (let Some(wireFormatInfo) <- (object as WireFormatInfo)) {
             wireFormatInfo.beforeMarshall()
             dataOut.putByte(wireFormatInfo.getDataStructureType())
             dataOut.put(wireFormatInfo.magic)
@@ -41,7 +41,7 @@ public class WireFormatInfoMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(wireFormatInfo) <- data as WireFormatInfo) {
+        if (let Some(wireFormatInfo) <- (data as WireFormatInfo)) {
             dataIn.get(wireFormatInfo.magic)
             wireFormatInfo.version = dataIn.getInt32()
             wireFormatInfo.marshalledProperties = looseUnmarshalByteArray(dataIn)

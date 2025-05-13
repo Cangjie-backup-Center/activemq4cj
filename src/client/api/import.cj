@@ -22,8 +22,8 @@
  */
 package activemq4cj.client.api
 
-internal import encoding.url.URL
-internal import net.tls.TlsClientConfig
+internal import stdx.encoding.url.URL
+internal import stdx.net.tls.TlsClientConfig
 internal import std.collection.concurrent.ConcurrentHashMap
 internal import std.collection.HashMap
 internal import std.io.IOException

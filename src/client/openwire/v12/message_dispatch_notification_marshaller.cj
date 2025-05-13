@@ -33,7 +33,7 @@ public class MessageDispatchNotificationMarshaller <: BaseCommandMarshaller {
     //                                                              [=========ConsumerId================]               [========ActiveMQDestination========]                                      [========MessageId==================]
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(messageDispatchNotification) <- object as MessageDispatchNotification) {
+        if (let Some(messageDispatchNotification) <- (object as MessageDispatchNotification)) {
             super.looseMarshal(messageDispatchNotification, dataOut)
             looseMarshalCachedObject<ConsumerId>(messageDispatchNotification.consumerId, dataOut)
             looseMarshalCachedObject<ActiveMQDestination>(messageDispatchNotification.destination, dataOut)
@@ -43,7 +43,7 @@ public class MessageDispatchNotificationMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(messageDispatchNotification) <- data as MessageDispatchNotification) {
+        if (let Some(messageDispatchNotification) <- (data as MessageDispatchNotification)) {
             super.looseUnmarshal(messageDispatchNotification, dataIn)
             messageDispatchNotification.consumerId = looseUnmarsalCachedObject<ConsumerId>(dataIn)
             messageDispatchNotification.destination = looseUnmarsalCachedObject<ActiveMQDestination>(dataIn)
@@ -53,7 +53,7 @@ public class MessageDispatchNotificationMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messageDispatchNotification) <- object as MessageDispatchNotification) {
+        if (let Some(messageDispatchNotification) <- (object as MessageDispatchNotification)) {
             super.tightMarshal(messageDispatchNotification, dataOut, bs)
             tightMarshalCachedObject<ConsumerId>(messageDispatchNotification.consumerId, dataOut, bs)
             tightMarshalCachedObject<ActiveMQDestination>(messageDispatchNotification.destination, dataOut, bs)
@@ -63,7 +63,7 @@ public class MessageDispatchNotificationMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messageDispatchNotification) <- data as MessageDispatchNotification) {
+        if (let Some(messageDispatchNotification) <- (data as MessageDispatchNotification)) {
             super.tightUnmarshal(messageDispatchNotification, dataIn, bs)
             messageDispatchNotification.consumerId = tightUnmarsalCachedObject<ConsumerId>(dataIn, bs)
             messageDispatchNotification.destination = tightUnmarsalCachedObject<ActiveMQDestination>(dataIn, bs)

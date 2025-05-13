@@ -27,7 +27,7 @@ package activemq4cj.client.openwire.v12
  */
 public abstract class BaseCommandMarshaller <: BaseDataStreamMarshaller {
     public open func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(object) <- object as Command) {
+        if (let Some(object) <- (object as Command)) {
             super.looseMarshal(object, dataOut)
             //commandId
             dataOut.putInt32(object.commandId)
@@ -37,14 +37,14 @@ public abstract class BaseCommandMarshaller <: BaseDataStreamMarshaller {
     }
 
     public open func looseUnmarshal(object: DataStructure, dataIn: ByteBuffer) {
-        if (let Some(command) <- object as Command) {
+        if (let Some(command) <- (object as Command)) {
             command.commandId = dataIn.getInt32()
             command.responseRequired = MarshallingSupport.getBool(dataIn)
         }
     }
 
     public open func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(object) <- object as Command) {
+        if (let Some(object) <- (object as Command)) {
             super.tightMarshal(object, dataOut, bs)
             //commandId
             dataOut.putInt32(object.commandId)
@@ -54,7 +54,7 @@ public abstract class BaseCommandMarshaller <: BaseDataStreamMarshaller {
     }
 
     public open func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(command) <- data as Command) {
+        if (let Some(command) <- (data as Command)) {
             command.commandId = dataIn.getInt32()
             command.responseRequired = bs.readBool()
         }

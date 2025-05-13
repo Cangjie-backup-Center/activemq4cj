@@ -27,4 +27,3 @@ internal import std.sync.AtomicBool
 internal import std.sync.Monitor
 internal import std.sync.ReentrantReadWriteMutex
 internal import std.time.DateTime
-internal import std.time.Duration

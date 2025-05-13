@@ -30,7 +30,7 @@ public class ConsumerIdMarshaller <: BaseDataStreamMarshaller {
     // +-------+--------------+-------+-----------+
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(consumerId) <- object as ConsumerId) {
+        if (let Some(consumerId) <- (object as ConsumerId)) {
             super.looseMarshal(consumerId, dataOut)
             looseMarshalString(consumerId.connectionId, dataOut)
             dataOut.putInt64(consumerId.sessionId)
@@ -39,7 +39,7 @@ public class ConsumerIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(consumerId) <- data as ConsumerId) {
+        if (let Some(consumerId) <- (data as ConsumerId)) {
             consumerId.connectionId = looseUnmarshalString(dataIn)
             consumerId.sessionId = dataIn.getInt64()
             consumerId.value = dataIn.getInt64()
@@ -47,7 +47,7 @@ public class ConsumerIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(consumerId) <- object as ConsumerId) {
+        if (let Some(consumerId) <- (object as ConsumerId)) {
             super.tightMarshal(consumerId, dataOut, bs)
             tightMarshalString(consumerId.connectionId, dataOut, bs)
             tightMarshalLong(consumerId.sessionId, dataOut, bs)
@@ -56,7 +56,7 @@ public class ConsumerIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(consumerId) <- data as ConsumerId) {
+        if (let Some(consumerId) <- (data as ConsumerId)) {
             super.tightUnmarshal(consumerId, dataIn, bs)
             consumerId.connectionId = tightUnmarshalString(dataIn, bs)
             consumerId.sessionId = tightUnmarshalLong(dataIn, bs)
@@ -74,14 +74,14 @@ public class ConsumerInfoMarshaller <: BaseCommandMarshaller {
     //                                                           [=======if not null is 1=======================]                         [==if not null is 1==]
     // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+----------+ [ +------+---------+ ]  +------------+
     // | size | type | commandId | responseRequired | not null | [ |  type | connectionId | value | sessionId | ] |  browser | not null | [ | type | Name    | ]  |prefetchSize|
-    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+----------+ [ +------+---------+ ]  +------------+  ==>                                          
-    // | Int32| Byte |   Int32   |   Byte           | Byte     | [ |  Byte |  String      | Int64 | Int64     | ] |  Bool    | Byte     | [ | Byte | String  | ]  |Int32       |    
-    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+----------+ [ +------+---------+ ]  +------------+                                
+    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+----------+ [ +------+---------+ ]  +------------+  ==>
+    // | Int32| Byte |   Int32   |   Byte           | Byte     | [ |  Byte |  String      | Int64 | Int64     | ] |  Bool    | Byte     | [ | Byte | String  | ]  |Int32       |
+    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+----------+ [ +------+---------+ ]  +------------+
     //                                                           [========ConsumerId============================]                         [===ActiveMQTopic====]
     //                                                                                                                                                          [==if not null is 1=============================]
     //     +----------------------------+---------------+----------+-------------------+---------+-----------+-------------+----------+------------+----------+ [ +------+----------+------------+------------+ ]
-    //     | maximumPendingMessageLimit | dispatchAsync | selector | subscriptionName  | noLocal | exclusive | retroactive | priority | brokerPath | not null | [ | type | BrokerId | messageTTL | consumerTTL| ]                                  
-    // ==> +----------------------------+---------------+----------+-------------------+---------+-----------+-------------+----------+------------+----------| [ +------+----------+------------+------------+ ] ==>                                       
+    //     | maximumPendingMessageLimit | dispatchAsync | selector | subscriptionName  | noLocal | exclusive | retroactive | priority | brokerPath | not null | [ | type | BrokerId | messageTTL | consumerTTL| ]
+    // ==> +----------------------------+---------------+----------+-------------------+---------+-----------+-------------+----------+------------+----------| [ +------+----------+------------+------------+ ] ==>
     //     | Int32                      | Bool          | String   |   String          | Bool    | Bool      | Bool        | Byte     | ByteArray  | Byte     | [ | Byte | BROKER_ID| Int32      |  Int32     | ]
     //     +----------------------------+---------------+----------+-------------------+---------+-----------+-------------+----------+------------+----------| [ +------+----------+------------+------------+ ]
     //                                                                                                                                                          [===============================================]
@@ -92,7 +92,7 @@ public class ConsumerInfoMarshaller <: BaseCommandMarshaller {
     //     +---------------------+----------------------+-------------+----------------------+
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(consumerInfo) <- object as ConsumerInfo) {
+        if (let Some(consumerInfo) <- (object as ConsumerInfo)) {
             super.looseMarshal(consumerInfo, dataOut)
             looseMarshalCachedObject<ConsumerId>(consumerInfo.consumerId, dataOut)
             MarshallingSupport.putBool(consumerInfo.browser, dataOut)
@@ -117,7 +117,7 @@ public class ConsumerInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(consumerInfo) <- data as ConsumerInfo) {
+        if (let Some(consumerInfo) <- (data as ConsumerInfo)) {
             super.looseUnmarshal(consumerInfo, dataIn)
             consumerInfo.consumerId = looseUnmarsalCachedObject<ConsumerId>(dataIn)
             consumerInfo.browser = MarshallingSupport.getBool(dataIn)
@@ -134,7 +134,7 @@ public class ConsumerInfoMarshaller <: BaseCommandMarshaller {
             consumerInfo.priority = UInt8(dataIn.getInt8())
             if (MarshallingSupport.getBool(dataIn)) {
                 let size = Int64(dataIn.getInt16())
-                let brokerPath = Array<BrokerId>(size, item: BrokerId())
+                let brokerPath = Array<BrokerId>(size, repeat: BrokerId())
                 for (j in 0..size) {
                     if (let Some(brokerId) <- looseUnmarsalNestedObject<BrokerId>(dataIn)) {
                         brokerPath[j] = brokerId
@@ -148,7 +148,7 @@ public class ConsumerInfoMarshaller <: BaseCommandMarshaller {
             consumerInfo.noRangeAcks = MarshallingSupport.getBool(dataIn)
             if (MarshallingSupport.getBool(dataIn)) {
                 let size = Int64(dataIn.getInt16())
-                let consumerIds = Array<ConsumerId>(size, item: ConsumerId())
+                let consumerIds = Array<ConsumerId>(size, repeat: ConsumerId())
                 for (j in 0..size) {
                     if (let Some(consumerId) <- looseUnmarsalNestedObject<ConsumerId>(dataIn)) {
                         consumerIds[j] = consumerId
@@ -160,7 +160,7 @@ public class ConsumerInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(consumerInfo) <- object as ConsumerInfo) {
+        if (let Some(consumerInfo) <- (object as ConsumerInfo)) {
             super.tightMarshal(consumerInfo, dataOut, bs)
             tightMarshalCachedObject<ConsumerId>(consumerInfo.consumerId, dataOut, bs)
             bs.writeBool(consumerInfo.browser)
@@ -185,7 +185,7 @@ public class ConsumerInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(consumerInfo) <- data as ConsumerInfo) {
+        if (let Some(consumerInfo) <- (data as ConsumerInfo)) {
             super.tightUnmarshal(consumerInfo, dataIn, bs)
             consumerInfo.consumerId = tightUnmarsalCachedObject<ConsumerId>(dataIn, bs)
             consumerInfo.browser = bs.readBool()
@@ -202,7 +202,7 @@ public class ConsumerInfoMarshaller <: BaseCommandMarshaller {
             consumerInfo.priority = UInt8(dataIn.getInt8())
             if (bs.readBool()) {
                 let size = Int64(dataIn.getInt16())
-                let brokerPath = Array<BrokerId>(size, item: BrokerId())
+                let brokerPath = Array<BrokerId>(size, repeat: BrokerId())
                 for (j in 0..size) {
                     if (let Some(brokerId) <- tightUnmarshalNestedObject<BrokerId>(dataIn, bs)) {
                         brokerPath[j] = brokerId
@@ -216,7 +216,7 @@ public class ConsumerInfoMarshaller <: BaseCommandMarshaller {
             consumerInfo.noRangeAcks = bs.readBool()
             if (bs.readBool()) {
                 let size = Int64(dataIn.getInt16())
-                let consumerIds = Array<ConsumerId>(size, item: ConsumerId())
+                let consumerIds = Array<ConsumerId>(size, repeat: ConsumerId())
                 for (j in 0..size) {
                     if (let Some(consumerId) <- tightUnmarshalNestedObject<ConsumerId>(dataIn, bs)) {
                         consumerIds[j] = consumerId

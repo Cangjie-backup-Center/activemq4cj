@@ -22,8 +22,14 @@
  */
 package activemq4cj.client.util
 
+import std.posix.*
+
 public class IdGenerator {
+    @When[os != "Windows"]
     private static let hostName = gethostname()
+
+    @When[os == "Windows"]
+    private static let hostName = "${Random().nextUInt16()}"
     private static var instanceCount: AtomicInt32 = AtomicInt32(0)
     private static let UNIQUE_STUB: String
     private var seed: String

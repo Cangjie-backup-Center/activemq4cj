@@ -30,7 +30,7 @@ public class BitSet {
 
     public init() {
         //默认只给64位，这样可以与Java客户端在窗口控制达到相同的效果
-        words = Array<Int64>(1, item: 0)
+        words = Array<Int64>(1, repeat: 0)
     }
 
     private static func wordIndex(bitIndex: Int64): Int64 {
