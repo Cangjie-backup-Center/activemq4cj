@@ -22,8 +22,8 @@
  */
 package activemq4cj.client.transport
 
-internal import encoding.url.URL
-internal import encoding.url.Form
+internal import stdx.encoding.url.URL
+internal import stdx.encoding.url.Form
 internal import std.collection.HashMap
 internal import std.collection.HashSet
 internal import std.collection.Map
@@ -34,7 +34,6 @@ internal import std.convert.Parsable
 internal import std.fs.File
 internal import std.fs.FSException
 internal import std.math.MathExtension
-internal import std.math.min
 internal import std.io.IOException
 internal import std.reflect.TypeInfo
 internal import std.sync.AtomicBool
@@ -47,7 +46,7 @@ internal import std.sync.ReentrantMutex
 internal import std.sync.ReentrantReadWriteMutex
 internal import std.sync.SyncCounter
 internal import std.sync.Timer
-internal import std.time.{DateTime, Duration}
+internal import std.time.DateTime
 internal import activemq4cj.client.api.*
 internal import activemq4cj.client.command.BrokerInfo
 internal import activemq4cj.client.command.Command

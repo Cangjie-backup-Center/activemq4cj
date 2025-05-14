@@ -31,7 +31,7 @@ public class DiscoveryEventMarshaller <: BaseDataStreamMarshaller {
     //   +------+---------------+--------------+
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(discoveryEvent) <- object as DiscoveryEvent) {
+        if (let Some(discoveryEvent) <- (object as DiscoveryEvent)) {
             super.looseMarshal(discoveryEvent, dataOut)
             looseMarshalString(discoveryEvent.serviceName, dataOut)
             looseMarshalString(discoveryEvent.brokerName, dataOut)
@@ -39,14 +39,14 @@ public class DiscoveryEventMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(discoveryEvent) <- data as DiscoveryEvent) {
+        if (let Some(discoveryEvent) <- (data as DiscoveryEvent)) {
             discoveryEvent.serviceName = looseUnmarshalString(dataIn)
             discoveryEvent.brokerName = looseUnmarshalString(dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(discoveryEvent) <- object as DiscoveryEvent) {
+        if (let Some(discoveryEvent) <- (object as DiscoveryEvent)) {
             super.tightMarshal(discoveryEvent, dataOut, bs)
             tightMarshalString(discoveryEvent.serviceName, dataOut, bs)
             tightMarshalString(discoveryEvent.brokerName, dataOut, bs)
@@ -54,7 +54,7 @@ public class DiscoveryEventMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(discoveryEvent) <- data as DiscoveryEvent) {
+        if (let Some(discoveryEvent) <- (data as DiscoveryEvent)) {
             super.tightUnmarshal(discoveryEvent, dataIn, bs)
             discoveryEvent.serviceName = tightUnmarshalString(dataIn, bs)
             discoveryEvent.brokerName = tightUnmarshalString(dataIn, bs)

@@ -31,20 +31,20 @@ public class ActiveMQMessageTransformation {
     }
 
     public static func transformMessage(message: CJMSMessage, connection: ActiveMQConnection): ActiveMQMessage {
-        if (let Some(message) <- message as ActiveMQMessage) {
+        if (let Some(message) <- (message as ActiveMQMessage)) {
             return message
         } else {
             var activemqMessage: ActiveMQMessage = ActiveMQMessage()
             activemqMessage.connection = connection
 
-            if (let Some(bytesMessage) <- message as BytesMessage) {
+            if (let Some(bytesMessage) <- (message as BytesMessage)) {
                 let msg: ActiveMQBytesMessage = ActiveMQBytesMessage()
                 bytesMessage.reset()
                 for (i in 0..bytesMessage.getBodyLength()) {
                     msg.writeByte(bytesMessage.readByte())
                 }
                 activemqMessage = msg
-            } else if (let Some(mapMessage) <- message as MapMessage) {
+            } else if (let Some(mapMessage) <- (message as MapMessage)) {
                 let msg: ActiveMQMapMessage = ActiveMQMapMessage()
                 if (let Some(names) <- mapMessage.getMapNames()) {
                     for (name in names) {
@@ -52,12 +52,12 @@ public class ActiveMQMessageTransformation {
                     }
                 }
                 activemqMessage = msg
-            } else if (let Some(objectMessage) <- message as ObjectMessage) {
+            } else if (let Some(objectMessage) <- (message as ObjectMessage)) {
                 let msg: ActiveMQObjectMessage = ActiveMQObjectMessage()
                 msg.object = objectMessage.object
                 msg.storeContent()
                 activemqMessage = msg
-            } else if (let Some(streamMessage) <- message as StreamMessage) {
+            } else if (let Some(streamMessage) <- (message as StreamMessage)) {
                 streamMessage.reset()
                 let msg: ActiveMQStreamMessage = ActiveMQStreamMessage()
                 while (true) {
@@ -68,11 +68,11 @@ public class ActiveMQMessageTransformation {
                     }
                 }
                 activemqMessage = msg
-            } else if (let Some(textMessage) <- message as TextMessage) {
+            } else if (let Some(textMessage) <- (message as TextMessage)) {
                 let msg: ActiveMQTextMessage = ActiveMQTextMessage()
                 msg.text = textMessage.text
                 activemqMessage = msg
-            } else if (let Some(blobMessage) <- message as BlobMessage) {
+            } else if (let Some(blobMessage) <- (message as BlobMessage)) {
                 let msg: ActiveMQBlobMessage = ActiveMQBlobMessage()
                 msg.setURL(blobMessage.getURL())
                 activemqMessage = msg

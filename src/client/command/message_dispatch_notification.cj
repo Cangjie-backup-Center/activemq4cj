@@ -77,7 +77,7 @@ public class MessageDispatchNotification <: BaseCommand {
             return false
         }
 
-        if (let Some(other) <- other as MessageDispatchNotification) {
+        if (let Some(other) <- (other as MessageDispatchNotification)) {
             if (this.consumerIdVal != other.consumerIdVal) {
                 return false
             }
@@ -106,7 +106,7 @@ public class MessageDispatchNotification <: BaseCommand {
             return true
         }
 
-        if (let Some(other) <- other as MessageDispatchNotification) {
+        if (let Some(other) <- (other as MessageDispatchNotification)) {
             if (this.consumerIdVal != other.consumerIdVal) {
                 return true
             }

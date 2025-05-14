@@ -70,7 +70,7 @@ public abstract class BaseCommand <: Command {
     }
 
     public open operator func ==(other: DataStructure): Bool {
-        if (let Some(other) <- other as BaseCommand) {
+        if (let Some(other) <- (other as BaseCommand)) {
             if (commandId != other.commandId) {
                 return false
             }
@@ -83,7 +83,7 @@ public abstract class BaseCommand <: Command {
     }
 
     public open operator func !=(other: DataStructure): Bool {
-        if (let Some(other) <- other as BaseCommand) {
+        if (let Some(other) <- (other as BaseCommand)) {
             if (commandId != other.commandId) {
                 return true
             }

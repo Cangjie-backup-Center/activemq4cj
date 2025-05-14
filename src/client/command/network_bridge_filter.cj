@@ -66,7 +66,7 @@ public class NetworkBridgeFilter <: DataStructure {
         if (!(other is NetworkBridgeFilter)) {
             return false
         }
-        if (let Some(other) <- other as NetworkBridgeFilter) {
+        if (let Some(other) <- (other as NetworkBridgeFilter)) {
             if (let Some(networkBrokerId) <- this.networkBrokerIdVal) {
                 if (let Some(otherNetworkBrokerId) <- other.networkBrokerIdVal) {
                     if (networkBrokerId != otherNetworkBrokerId) {
@@ -96,7 +96,7 @@ public class NetworkBridgeFilter <: DataStructure {
         if (!(other is NetworkBridgeFilter)) {
             return true
         }
-        if (let Some(other) <- other as NetworkBridgeFilter) {
+        if (let Some(other) <- (other as NetworkBridgeFilter)) {
             if (let Some(networkBrokerId) <- this.networkBrokerIdVal) {
                 if (let Some(otherNetworkBrokerId) <- other.networkBrokerIdVal) {
                     if (networkBrokerId != otherNetworkBrokerId) {

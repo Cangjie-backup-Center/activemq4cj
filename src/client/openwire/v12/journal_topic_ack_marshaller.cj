@@ -33,7 +33,7 @@ public class JournalTopicAckMarshaller <: BaseDataStreamMarshaller {
     //                       [=======ActiveMQDestination=========]                [============MessageId==============]                                                                     [===========TransactionId===========]
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(journalTopicAck) <- object as JournalTopicAck) {
+        if (let Some(journalTopicAck) <- (object as JournalTopicAck)) {
             super.looseMarshal(journalTopicAck, dataOut)
             looseMarshalNestedObject<ActiveMQDestination>(journalTopicAck.destination, dataOut)
             looseMarshalNestedObject<MessageId>(journalTopicAck.messageId, dataOut)
@@ -45,7 +45,7 @@ public class JournalTopicAckMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(journalTopicAck) <- data as JournalTopicAck) {
+        if (let Some(journalTopicAck) <- (data as JournalTopicAck)) {
             super.looseUnmarshal(journalTopicAck, dataIn)
             journalTopicAck.destination = looseUnmarsalNestedObject<ActiveMQDestination>(dataIn)
             journalTopicAck.messageId = looseUnmarsalNestedObject<MessageId>(dataIn)
@@ -57,7 +57,7 @@ public class JournalTopicAckMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(journalTopicAck) <- object as JournalTopicAck) {
+        if (let Some(journalTopicAck) <- (object as JournalTopicAck)) {
             super.tightMarshal(journalTopicAck, dataOut, bs)
             tightMarshalNestedObject<ActiveMQDestination>(journalTopicAck.destination, dataOut, bs)
             tightMarshalNestedObject<MessageId>(journalTopicAck.messageId, dataOut, bs)
@@ -69,7 +69,7 @@ public class JournalTopicAckMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(journalTopicAck) <- data as JournalTopicAck) {
+        if (let Some(journalTopicAck) <- (data as JournalTopicAck)) {
             super.tightUnmarshal(journalTopicAck, dataIn, bs)
             journalTopicAck.destination = tightUnmarshalNestedObject<ActiveMQDestination>(dataIn, bs)
             journalTopicAck.messageId = tightUnmarshalNestedObject<MessageId>(dataIn, bs)

@@ -86,7 +86,7 @@ public class ReplayCommand <: BaseCommand {
         if (!(other is ReplayCommand)) {
             return false
         }
-        if (let Some(other) <- other as ReplayCommand) {
+        if (let Some(other) <- (other as ReplayCommand)) {
             if (this.producerIdVal != other.producerIdVal) {
                 return false
             }
@@ -113,7 +113,7 @@ public class ReplayCommand <: BaseCommand {
         if (!(other is ReplayCommand)) {
             return true
         }
-        if (let Some(other) <- other as ReplayCommand) {
+        if (let Some(other) <- (other as ReplayCommand)) {
             if (this.producerIdVal != other.producerIdVal) {
                 return true
             }

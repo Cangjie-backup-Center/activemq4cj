@@ -575,7 +575,7 @@ public class ActiveMQStreamMessage <: ActiveMQMessage & StreamMessage {
     }
 
     public override func writeBytes(value: Array<Byte>, offset: Int32, length: Int32): Unit {
-        let data = Array<Byte>(Int64(length), item: 0)
+        let data = Array<Byte>(Int64(length), repeat: 0)
         value.copyTo(data, Int64(offset), 0, Int64(length))
         writeBytes(data)
     }
@@ -626,7 +626,7 @@ public class ActiveMQStreamMessage <: ActiveMQMessage & StreamMessage {
                 }
                 if (dataType == MarshallingSupport.BYTE_ARRAY_TYPE) {
                     let len = dataIn.getInt32()
-                    let value = Array<Byte>(Int64(len), item: 0)
+                    let value = Array<Byte>(Int64(len), repeat: 0)
                     dataIn.get(value)
                     return value
                 }
@@ -640,37 +640,37 @@ public class ActiveMQStreamMessage <: ActiveMQMessage & StreamMessage {
     public func writeObject(value: Any): Unit {
         initializeWriting()
         if (let Some(dataOut) <- dataOut) {
-            if (let Some(value) <- value as Option<Any>) {
+            if (let Some(value) <- (value as Option<Any>)) {
                 if (value.isNone()) {
                     dataOut.putByte(UInt8(MarshallingSupport.NULL))
                 }
-            } else if (let Some(str) <- value as String) {
+            } else if (let Some(str) <- (value as String)) {
                 writeString(str)
-            } else if (let Some(char) <- value as Rune) {
+            } else if (let Some(char) <- (value as Rune)) {
                 writeChar(char)
-            } else if (let Some(bool) <- value as Bool) {
+            } else if (let Some(bool) <- (value as Bool)) {
                 writeBool(bool)
-            } else if (let Some(byte) <- value as Byte) {
+            } else if (let Some(byte) <- (value as Byte)) {
                 writeByte(byte)
-            } else if (let Some(i8) <- value as Int8) {
+            } else if (let Some(i8) <- (value as Int8)) {
                 writeByte(Convert.convertToUInt8(i8))
-            } else if (let Some(i16) <- value as Int16) {
+            } else if (let Some(i16) <- (value as Int16)) {
                 writeInt16(i16)
-            } else if (let Some(u16) <- value as UInt16) {
+            } else if (let Some(u16) <- (value as UInt16)) {
                 writeInt16(Convert.convertToInt16(u16))
-            } else if (let Some(i32) <- value as Int32) {
+            } else if (let Some(i32) <- (value as Int32)) {
                 writeInt32(i32)
-            } else if (let Some(u32) <- value as UInt32) {
+            } else if (let Some(u32) <- (value as UInt32)) {
                 writeInt32(Convert.convertToInt32(u32))
-            } else if (let Some(i64) <- value as Int64) {
+            } else if (let Some(i64) <- (value as Int64)) {
                 writeInt64(i64)
-            } else if (let Some(u64) <- value as UInt64) {
+            } else if (let Some(u64) <- (value as UInt64)) {
                 writeInt64(Convert.convertToInt64(u64))
-            } else if (let Some(f32) <- value as Float32) {
+            } else if (let Some(f32) <- (value as Float32)) {
                 writeFloat32(f32)
-            } else if (let Some(f64) <- value as Float64) {
+            } else if (let Some(f64) <- (value as Float64)) {
                 writeFloat64(f64)
-            } else if (let Some(bytes) <- value as Array<Byte>) {
+            } else if (let Some(bytes) <- (value as Array<Byte>)) {
                 writeBytes(bytes)
             } else {
                 throw MessageFormatException("Unsupported Object type")
@@ -697,7 +697,7 @@ public class ActiveMQStreamMessage <: ActiveMQMessage & StreamMessage {
         if (!(other is ActiveMQStreamMessage)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQStreamMessage) {
+        if (let Some(other) <- (other as ActiveMQStreamMessage)) {
             if (!super.checkEquals(other)) {
                 return false
             }
@@ -709,7 +709,7 @@ public class ActiveMQStreamMessage <: ActiveMQMessage & StreamMessage {
         if (!(other is ActiveMQStreamMessage)) {
             return true
         }
-        if (let Some(other) <- other as ActiveMQStreamMessage) {
+        if (let Some(other) <- (other as ActiveMQStreamMessage)) {
             if (!super.checkEquals(other)) {
                 return true
             }

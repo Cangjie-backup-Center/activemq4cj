@@ -33,7 +33,7 @@ public class MessageIdMarshaller <: BaseDataStreamMarshaller {
     //                                 [========producerId============================]              
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(messageId) <- object as MessageId) {
+        if (let Some(messageId) <- (object as MessageId)) {
             super.looseMarshal(messageId, dataOut)
             looseMarshalString(messageId.textView, dataOut)
             looseMarshalCachedObject<ProducerId>(messageId.producerId, dataOut)
@@ -43,7 +43,7 @@ public class MessageIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(messageId) <- data as MessageId) {
+        if (let Some(messageId) <- (data as MessageId)) {
             super.looseUnmarshal(messageId, dataIn)
             messageId.textView = looseUnmarshalString(dataIn)
             messageId.producerId = looseUnmarsalCachedObject<ProducerId>(dataIn)
@@ -53,7 +53,7 @@ public class MessageIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messageId) <- object as MessageId) {
+        if (let Some(messageId) <- (object as MessageId)) {
             super.tightMarshal(messageId, dataOut, bs)
             tightMarshalString(messageId.textView, dataOut, bs)
             tightMarshalCachedObject<ProducerId>(messageId.producerId, dataOut, bs)
@@ -63,7 +63,7 @@ public class MessageIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messageId) <- data as MessageId) {
+        if (let Some(messageId) <- (data as MessageId)) {
             super.tightUnmarshal(messageId, dataIn, bs)
             messageId.textView = tightUnmarshalString(dataIn, bs)
             messageId.producerId = tightUnmarsalCachedObject<ProducerId>(dataIn, bs)
@@ -81,46 +81,46 @@ public abstract class MessageMarshaller <: BaseCommandMarshaller {
 
     //                             [=======if not null is 1=======================]              [==if not null is 1=================]              [==========if not null is 1============]
     // +-------+------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+------------------------+ ] +----------+ [ +------+---------------------------+ ]
-    // | size  | type | not null | [ |  type | connectionId | value | sessionId | ] | not null | [ | type | command-specific-fields| ] | not null | [ | type | command-specific-fields   | ] 
-    // +-------+------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+------------------------+ ] +----------+ [ +------+---------------------------+ ]   ==>                               
+    // | size  | type | not null | [ |  type | connectionId | value | sessionId | ] | not null | [ | type | command-specific-fields| ] | not null | [ | type | command-specific-fields   | ]
+    // +-------+------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+------------------------+ ] +----------+ [ +------+---------------------------+ ]   ==>
     // | Int32 | Byte | Byte     | [ |  Byte |  String      | Int64 | Int64     | ] | Byte     | [ | Byte |  variable sized        | ] | Byte     | [ | Byte |   variable sized          | ]
-    // +-------+------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+------------------------+ ] +----------+ [ +------+---------------------------+ ]                    
+    // +-------+------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+------------------------+ ] +----------+ [ +------+---------------------------+ ]
     //                             [========producerId============================]              [=========ActiveMQDestination=======]              [============TransactionId=============]
 
     //                   [==if not null is 1==================]              [==========if not null is 1============]              [==========if not null is 1============]
     //      +----------+ [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+
     //      | not null | [ | type | command-specific-fields | ] | not null | [ | type | command-specific-fields   | ] | not null | [ | type | command-specific-fields   | ] | groupID  |
-    // ==>  +----------+ [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+  ==>                              
+    // ==>  +----------+ [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+  ==>
     //      | Byte     | [ | Byte | variable sized          | ] | Byte     | [ | Byte |   variable sized          | ] | Byte     | [ | Byte |   variable sized          | ] | String   |
-    //      +----------+ [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+                   
+    //      +----------+ [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+ [ +------+---------------------------+ ] +----------+
     //                   [=======ActiveMQDestination==========]              [==============MessageId===============]              [============TransactionId=============]
 
     //                                                                                      [==if not null is 1==================]
     //      +---------------+---------------+------------+----------+----------+----------+ [ +------+-------------------------+ ] +-----------+--------+-----------+----------------------+----------+
     //      | groupSequence | correlationId | persistent |expiration| priority | not null | [ | type | command-specific-fields | ] | timestamp | type   | content   | marshalledProperties | not null |
-    // ==>  +---------------+---------------+------------+----------+----------+----------+ [ +------+-------------------------+ ] +-----------+--------+-----------+----------------------+----------+  ==>                              
+    // ==>  +---------------+---------------+------------+----------+----------+----------+ [ +------+-------------------------+ ] +-----------+--------+-----------+----------------------+----------+  ==>
     //      | Int32         | String        | Bool       | Int64    | Byte     | Byte     | [ | Byte | variable sized          | ] | Int64     | String | ByteArray |   ByteArray          | Byte     |
-    //      +---------------+---------------+------------+----------+----------+----------+ [ +------+-------------------------+ ] +-----------+--------+-----------+----------------------+----------+                   
+    //      +---------------+---------------+------------+----------+----------+----------+ [ +------+-------------------------+ ] +-----------+--------+-----------+----------------------+----------+
     //                                                                                      [=======ActiveMQDestination==========]
 
-    //      [==if not null is 1==================]              [==========if not null is 1============]                
+    //      [==if not null is 1==================]              [==========if not null is 1============]
     //      [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +------------+-------------------+-------------+----------+--------+--------------------+
     //      [ | type | command-specific-fields | ] | not null | [ | type | command-specific-fields   | ] | compressed | redeliveryCounter | brokerPath  | arrival  | userID | recievedByDFBridge |
-    // ==>  [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +------------+-------------------+-------------+----------+--------+--------------------+  ==>                              
-    //      [ | Byte | variable sized          | ] | Byte     | [ | Byte |   variable sized          | ] | Bool       |    Int32          |  ByteArray  | Int64    | String | Bool               |        
-    //      [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +------------+-------------------+------------ +----------+--------+--------------------+                   
-    //      [============DataStructure===========]              [==============ConsumerId==============]              
+    // ==>  [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +------------+-------------------+-------------+----------+--------+--------------------+  ==>
+    //      [ | Byte | variable sized          | ] | Byte     | [ | Byte |   variable sized          | ] | Bool       |    Int32          |  ByteArray  | Int64    | String | Bool               |
+    //      [ +------+-------------------------+ ] +----------+ [ +------+---------------------------+ ] +------------+-------------------+------------ +----------+--------+--------------------+
+    //      [============DataStructure===========]              [==============ConsumerId==============]
 
-    //                                                                                    
+    //
     //      +-----------+-----------+--------------+--------------+---------------------------+
     //      | droppable | cluster   | brokerInTime | brokerOutTime| jmsXGroupFirstForConsumer |
-    // ==>  +-----------+-----------+--------------+--------------+---------------------------+                              
+    // ==>  +-----------+-----------+--------------+--------------+---------------------------+
     //      | Bool      | ByteArray | Int64        | Int64        |       Bool                |
-    //      +-----------+-----------+--------------+--------------+---------------------------+                   
+    //      +-----------+-----------+--------------+--------------+---------------------------+
     //
 
     public open func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(message) <- object as Message) {
+        if (let Some(message) <- (object as Message)) {
             super.looseMarshal(message, dataOut)
             message.beforeMarshall()
             looseMarshalCachedObject<ProducerId>(message.producerId, dataOut)
@@ -157,7 +157,7 @@ public abstract class MessageMarshaller <: BaseCommandMarshaller {
     }
 
     public open func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(message) <- data as Message) {
+        if (let Some(message) <- (data as Message)) {
             super.looseUnmarshal(message, dataIn)
             message.producerId = looseUnmarsalCachedObject<ProducerId>(dataIn)
             message.destination = looseUnmarsalCachedObject<ActiveMQDestination>(dataIn)
@@ -182,7 +182,7 @@ public abstract class MessageMarshaller <: BaseCommandMarshaller {
             message.redeliveryCounter = dataIn.getInt32()
             if (MarshallingSupport.getBool(dataIn)) {
                 let size = dataIn.getInt16()
-                let brokerPath = Array<BrokerId>(Int64(size), item: BrokerId())
+                let brokerPath = Array<BrokerId>(Int64(size), repeat: BrokerId())
                 for (i in 0..size) {
                     if (let Some(brokerId) <- looseUnmarsalNestedObject<BrokerId>(dataIn)) {
                         brokerPath[Int64(i)] = brokerId
@@ -196,7 +196,7 @@ public abstract class MessageMarshaller <: BaseCommandMarshaller {
             message.droppable = MarshallingSupport.getBool(dataIn)
             if (MarshallingSupport.getBool(dataIn)) {
                 let size = dataIn.getInt16()
-                let brokerPath = Array<BrokerId>(Int64(size), item: BrokerId())
+                let brokerPath = Array<BrokerId>(Int64(size), repeat: BrokerId())
                 for (i in 0..size) {
                     if (let Some(brokerId) <- looseUnmarsalNestedObject<BrokerId>(dataIn)) {
                         brokerPath[Int64(i)] = brokerId
@@ -211,7 +211,7 @@ public abstract class MessageMarshaller <: BaseCommandMarshaller {
     }
 
     public open func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(message) <- object as Message) {
+        if (let Some(message) <- (object as Message)) {
             super.tightMarshal(message, dataOut, bs)
             message.beforeMarshall()
             tightMarshalCachedObject<ProducerId>(message.producerId, dataOut, bs)
@@ -248,7 +248,7 @@ public abstract class MessageMarshaller <: BaseCommandMarshaller {
     }
 
     public open func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(message) <- data as Message) {
+        if (let Some(message) <- (data as Message)) {
             super.tightUnmarshal(message, dataIn, bs)
             message.producerId = tightUnmarsalCachedObject<ProducerId>(dataIn, bs)
             message.destination = tightUnmarsalCachedObject<ActiveMQDestination>(dataIn, bs)
@@ -273,7 +273,7 @@ public abstract class MessageMarshaller <: BaseCommandMarshaller {
             message.redeliveryCounter = dataIn.getInt32()
             if (bs.readBool()) {
                 let size = dataIn.getInt16()
-                let brokerPath = Array<BrokerId>(Int64(size), item: BrokerId())
+                let brokerPath = Array<BrokerId>(Int64(size), repeat: BrokerId())
                 for (i in 0..size) {
                     if (let Some(b) <- tightUnmarshalNestedObject<BrokerId>(dataIn, bs)) {
                         brokerPath[Int64(i)] = b
@@ -287,7 +287,7 @@ public abstract class MessageMarshaller <: BaseCommandMarshaller {
             message.droppable = bs.readBool()
             if (bs.readBool()) {
                 let size = dataIn.getInt16()
-                let brokerPath = Array<BrokerId>(Int64(size), item: BrokerId())
+                let brokerPath = Array<BrokerId>(Int64(size), repeat: BrokerId())
                 for (i in 0..size) {
                     if (let Some(b) <- tightUnmarshalNestedObject<BrokerId>(dataIn, bs)) {
                         brokerPath[Int64(i)] = b
@@ -304,25 +304,25 @@ public abstract class MessageMarshaller <: BaseCommandMarshaller {
 
 public open class ActiveMQMessageMarshaller <: MessageMarshaller {
     public open func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(activeMQMessage) <- object as ActiveMQMessage) {
+        if (let Some(activeMQMessage) <- (object as ActiveMQMessage)) {
             super.looseMarshal(activeMQMessage, dataOut)
         }
     }
 
     public open func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(activeMQMessage) <- data as ActiveMQMessage) {
+        if (let Some(activeMQMessage) <- (data as ActiveMQMessage)) {
             super.looseUnmarshal(activeMQMessage, dataIn)
         }
     }
 
     public open func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQMessage) <- object as ActiveMQMessage) {
+        if (let Some(activeMQMessage) <- (object as ActiveMQMessage)) {
             super.tightMarshal(activeMQMessage, dataOut, bs)
         }
     }
 
     public open func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQMessage) <- data as ActiveMQMessage) {
+        if (let Some(activeMQMessage) <- (data as ActiveMQMessage)) {
             super.tightUnmarshal(activeMQMessage, dataIn, bs)
         }
     }
@@ -334,26 +334,26 @@ public open class ActiveMQMessageMarshaller <: MessageMarshaller {
 
 public class ActiveMQTextMessageMarshaller <: ActiveMQMessageMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(activeMQTextMessage) <- object as ActiveMQTextMessage) {
+        if (let Some(activeMQTextMessage) <- (object as ActiveMQTextMessage)) {
             super.looseMarshal(activeMQTextMessage, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(activeMQTextMessage) <- data as ActiveMQTextMessage) {
+        if (let Some(activeMQTextMessage) <- (data as ActiveMQTextMessage)) {
             super.looseUnmarshal(activeMQTextMessage, dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQTextMessage) <- object as ActiveMQTextMessage) {
+        if (let Some(activeMQTextMessage) <- (object as ActiveMQTextMessage)) {
             activeMQTextMessage.storeContent()
             super.tightMarshal(activeMQTextMessage, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQTextMessage) <- data as ActiveMQTextMessage) {
+        if (let Some(activeMQTextMessage) <- (data as ActiveMQTextMessage)) {
             super.tightUnmarshal(activeMQTextMessage, dataIn, bs)
         }
     }
@@ -365,25 +365,25 @@ public class ActiveMQTextMessageMarshaller <: ActiveMQMessageMarshaller {
 
 public class ActiveMQObjectMessageMarshaller <: ActiveMQMessageMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(activeMQObjectMessage) <- object as ActiveMQObjectMessage) {
+        if (let Some(activeMQObjectMessage) <- (object as ActiveMQObjectMessage)) {
             super.looseMarshal(activeMQObjectMessage, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(activeMQObjectMessage) <- data as ActiveMQObjectMessage) {
+        if (let Some(activeMQObjectMessage) <- (data as ActiveMQObjectMessage)) {
             super.looseUnmarshal(activeMQObjectMessage, dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQObjectMessage) <- object as ActiveMQObjectMessage) {
+        if (let Some(activeMQObjectMessage) <- (object as ActiveMQObjectMessage)) {
             super.tightMarshal(activeMQObjectMessage, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQObjectMessage) <- data as ActiveMQObjectMessage) {
+        if (let Some(activeMQObjectMessage) <- (data as ActiveMQObjectMessage)) {
             super.tightUnmarshal(activeMQObjectMessage, dataIn, bs)
         }
     }
@@ -395,25 +395,25 @@ public class ActiveMQObjectMessageMarshaller <: ActiveMQMessageMarshaller {
 
 public class ActiveMQBytesMessageMarshaller <: ActiveMQMessageMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(activeMQBytesMessage) <- object as ActiveMQBytesMessage) {
+        if (let Some(activeMQBytesMessage) <- (object as ActiveMQBytesMessage)) {
             super.looseMarshal(activeMQBytesMessage, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(activeMQBytesMessage) <- data as ActiveMQBytesMessage) {
+        if (let Some(activeMQBytesMessage) <- (data as ActiveMQBytesMessage)) {
             super.looseUnmarshal(activeMQBytesMessage, dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQBytesMessage) <- object as ActiveMQBytesMessage) {
+        if (let Some(activeMQBytesMessage) <- (object as ActiveMQBytesMessage)) {
             super.tightMarshal(activeMQBytesMessage, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQBytesMessage) <- data as ActiveMQBytesMessage) {
+        if (let Some(activeMQBytesMessage) <- (data as ActiveMQBytesMessage)) {
             super.tightUnmarshal(activeMQBytesMessage, dataIn, bs)
         }
     }
@@ -425,25 +425,25 @@ public class ActiveMQBytesMessageMarshaller <: ActiveMQMessageMarshaller {
 
 public class ActiveMQMapMessageMarshaller <: ActiveMQMessageMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(activeMQMapMessage) <- object as ActiveMQMapMessage) {
+        if (let Some(activeMQMapMessage) <- (object as ActiveMQMapMessage)) {
             super.looseMarshal(activeMQMapMessage, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(activeMQMapMessage) <- data as ActiveMQMapMessage) {
+        if (let Some(activeMQMapMessage) <- (data as ActiveMQMapMessage)) {
             super.looseUnmarshal(activeMQMapMessage, dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQMapMessage) <- object as ActiveMQMapMessage) {
+        if (let Some(activeMQMapMessage) <- (object as ActiveMQMapMessage)) {
             super.tightMarshal(activeMQMapMessage, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQMapMessage) <- data as ActiveMQMapMessage) {
+        if (let Some(activeMQMapMessage) <- (data as ActiveMQMapMessage)) {
             super.tightUnmarshal(activeMQMapMessage, dataIn, bs)
         }
     }
@@ -455,7 +455,7 @@ public class ActiveMQMapMessageMarshaller <: ActiveMQMessageMarshaller {
 
 public class ActiveMQBlobMessageMarshaller <: ActiveMQMessageMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(activeMQBlobMessage) <- object as ActiveMQBlobMessage) {
+        if (let Some(activeMQBlobMessage) <- (object as ActiveMQBlobMessage)) {
             super.looseMarshal(activeMQBlobMessage, dataOut)
             looseMarshalString(activeMQBlobMessage.remoteBlobUrl, dataOut)
             looseMarshalString(activeMQBlobMessage.mimeType, dataOut)
@@ -464,7 +464,7 @@ public class ActiveMQBlobMessageMarshaller <: ActiveMQMessageMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(activeMQBlobMessage) <- data as ActiveMQBlobMessage) {
+        if (let Some(activeMQBlobMessage) <- (data as ActiveMQBlobMessage)) {
             super.looseUnmarshal(activeMQBlobMessage, dataIn)
             activeMQBlobMessage.remoteBlobUrl = looseUnmarshalString(dataIn)
             activeMQBlobMessage.mimeType = looseUnmarshalString(dataIn)
@@ -473,7 +473,7 @@ public class ActiveMQBlobMessageMarshaller <: ActiveMQMessageMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQBlobMessage) <- object as ActiveMQBlobMessage) {
+        if (let Some(activeMQBlobMessage) <- (object as ActiveMQBlobMessage)) {
             super.tightMarshal(activeMQBlobMessage, dataOut, bs)
             tightMarshalString(activeMQBlobMessage.remoteBlobUrl, dataOut, bs)
             tightMarshalString(activeMQBlobMessage.mimeType, dataOut, bs)
@@ -482,7 +482,7 @@ public class ActiveMQBlobMessageMarshaller <: ActiveMQMessageMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQBlobMessage) <- data as ActiveMQBlobMessage) {
+        if (let Some(activeMQBlobMessage) <- (data as ActiveMQBlobMessage)) {
             super.tightUnmarshal(activeMQBlobMessage, dataIn, bs)
             activeMQBlobMessage.remoteBlobUrl = tightUnmarshalString(dataIn, bs)
             activeMQBlobMessage.mimeType = tightUnmarshalString(dataIn, bs)
@@ -497,25 +497,25 @@ public class ActiveMQBlobMessageMarshaller <: ActiveMQMessageMarshaller {
 
 public class ActiveMQStreamMessageMarshaller <: ActiveMQMessageMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(activeMQStreamMessage) <- object as ActiveMQStreamMessage) {
+        if (let Some(activeMQStreamMessage) <- (object as ActiveMQStreamMessage)) {
             super.looseMarshal(activeMQStreamMessage, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(activeMQStreamMessage) <- data as ActiveMQStreamMessage) {
+        if (let Some(activeMQStreamMessage) <- (data as ActiveMQStreamMessage)) {
             super.looseUnmarshal(activeMQStreamMessage, dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQStreamMessage) <- object as ActiveMQStreamMessage) {
+        if (let Some(activeMQStreamMessage) <- (object as ActiveMQStreamMessage)) {
             super.tightMarshal(activeMQStreamMessage, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(activeMQStreamMessage) <- data as ActiveMQStreamMessage) {
+        if (let Some(activeMQStreamMessage) <- (data as ActiveMQStreamMessage)) {
             super.tightUnmarshal(activeMQStreamMessage, dataIn, bs)
         }
     }

@@ -33,7 +33,7 @@ public class LocalTransactionIdMarshaller <: BaseDataStreamMarshaller {
     //                                 [=========connectionId======]
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(localTransactionId) <- object as LocalTransactionId) {
+        if (let Some(localTransactionId) <- (object as LocalTransactionId)) {
             super.looseMarshal(localTransactionId, dataOut)
             dataOut.putInt64(localTransactionId.value)
             looseMarshalCachedObject<ConnectionId>(localTransactionId.connectionId, dataOut)
@@ -41,7 +41,7 @@ public class LocalTransactionIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(localTransactionId) <- data as LocalTransactionId) {
+        if (let Some(localTransactionId) <- (data as LocalTransactionId)) {
             super.looseUnmarshal(localTransactionId, dataIn)
             localTransactionId.value = dataIn.getInt64()
             localTransactionId.connectionId = looseUnmarsalCachedObject<ConnectionId>(dataIn)
@@ -49,7 +49,7 @@ public class LocalTransactionIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(localTransactionId) <- object as LocalTransactionId) {
+        if (let Some(localTransactionId) <- (object as LocalTransactionId)) {
             super.tightMarshal(localTransactionId, dataOut, bs)
             tightMarshalLong(localTransactionId.value, dataOut, bs)
             tightMarshalCachedObject<ConnectionId>(localTransactionId.connectionId, dataOut, bs)
@@ -57,7 +57,7 @@ public class LocalTransactionIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(localTransactionId) <- data as LocalTransactionId) {
+        if (let Some(localTransactionId) <- (data as LocalTransactionId)) {
             super.tightUnmarshal(localTransactionId, dataIn, bs)
             localTransactionId.value = tightUnmarshalLong(dataIn, bs)
             localTransactionId.connectionId = tightUnmarsalCachedObject<ConnectionId>(dataIn, bs)
@@ -70,16 +70,16 @@ public class LocalTransactionIdMarshaller <: BaseDataStreamMarshaller {
 }
 
 public class XATransactionIdMarshaller <: BaseDataStreamMarshaller {
-    //                                 
-    // +------+----------+-----------------+---------------------+ 
-    // | type | formatId | branchQualifier | globalTransactionId | 
-    // +------+----------+-----------------+---------------------+                                           
-    // | Byte |  Int32   | ByteArray       | ByteArray           |  
-    // +------+----------+-----------------+---------------------+                                
-    //                               
+    //
+    // +------+----------+-----------------+---------------------+
+    // | type | formatId | branchQualifier | globalTransactionId |
+    // +------+----------+-----------------+---------------------+
+    // | Byte |  Int32   | ByteArray       | ByteArray           |
+    // +------+----------+-----------------+---------------------+
+    //
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(xaTransactionId) <- object as XATransactionId) {
+        if (let Some(xaTransactionId) <- (object as XATransactionId)) {
             super.looseMarshal(xaTransactionId, dataOut)
             dataOut.putInt32(xaTransactionId.formatId)
             looseMarshalByteArray(xaTransactionId.globalTransactionId, dataOut)
@@ -88,7 +88,7 @@ public class XATransactionIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(xaTransactionId) <- data as XATransactionId) {
+        if (let Some(xaTransactionId) <- (data as XATransactionId)) {
             super.looseUnmarshal(xaTransactionId, dataIn)
             xaTransactionId.formatId = dataIn.getInt32()
             xaTransactionId.globalTransactionId = looseUnmarshalByteArray(dataIn)
@@ -97,7 +97,7 @@ public class XATransactionIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(xaTransactionId) <- object as XATransactionId) {
+        if (let Some(xaTransactionId) <- (object as XATransactionId)) {
             super.tightMarshal(xaTransactionId, dataOut, bs)
             dataOut.putInt32(xaTransactionId.formatId)
             tightMarshalByteArray(xaTransactionId.globalTransactionId, dataOut, bs)
@@ -106,7 +106,7 @@ public class XATransactionIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(xaTransactionId) <- data as XATransactionId) {
+        if (let Some(xaTransactionId) <- (data as XATransactionId)) {
             super.tightUnmarshal(xaTransactionId, dataIn, bs)
             xaTransactionId.formatId = dataIn.getInt32()
             xaTransactionId.globalTransactionId = tightUnmarshalByteArray(dataIn, bs)
@@ -124,13 +124,13 @@ public class TransactionInfoMarshaller <: BaseCommandMarshaller {
     //                                                           [===if not null is 1==]              [===========if not null is 1============]
     // +------+------+-----------+------------------+----------+ [ +-------+---------+ ] +----------+ [ +------+----------------------------+ ]  +------+
     // | size | type | commandId | responseRequired | not null | [ |  type | value   | ] | not null | [ | type | command-specific-fields    | ]  | type |
-    // +------+------+-----------+------------------+----------+ [ +-------+---------+-] +----------+ [ +------+----------------------------+ ]  +------+                                   
-    // | Int32| Byte |   Int32   |   Byte           | Byte     | [ |  Byte |  String | ] | Byte     | [ | Byte | variable sized             | ]  | Byte |    
-    // +------+------+-----------+------------------+----------+ [ +-------+---------+-] +----------+ [ +------+----------------------------+ ]  +------+                             
+    // +------+------+-----------+------------------+----------+ [ +-------+---------+-] +----------+ [ +------+----------------------------+ ]  +------+
+    // | Int32| Byte |   Int32   |   Byte           | Byte     | [ |  Byte |  String | ] | Byte     | [ | Byte | variable sized             | ]  | Byte |
+    // +------+------+-----------+------------------+----------+ [ +-------+---------+-] +----------+ [ +------+----------------------------+ ]  +------+
     //                                                           [=====ConnectionId====]              [=====TransactionId=====================]
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(transactionInfo) <- object as TransactionInfo) {
+        if (let Some(transactionInfo) <- (object as TransactionInfo)) {
             super.looseMarshal(transactionInfo, dataOut)
             looseMarshalCachedObject<ConnectionId>(transactionInfo.connectionId, dataOut)
             looseMarshalCachedObject<TransactionId>(transactionInfo.transactionId, dataOut)
@@ -139,7 +139,7 @@ public class TransactionInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(transactionInfo) <- data as TransactionInfo) {
+        if (let Some(transactionInfo) <- (data as TransactionInfo)) {
             super.looseUnmarshal(transactionInfo, dataIn)
             transactionInfo.connectionId = looseUnmarsalCachedObject<ConnectionId>(dataIn)
             transactionInfo.transactionId = looseUnmarsalCachedObject<TransactionId>(dataIn)
@@ -148,7 +148,7 @@ public class TransactionInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(transactionInfo) <- object as TransactionInfo) {
+        if (let Some(transactionInfo) <- (object as TransactionInfo)) {
             super.tightMarshal(transactionInfo, dataOut, bs)
             tightMarshalCachedObject<ConnectionId>(transactionInfo.connectionId, dataOut, bs)
             tightMarshalCachedObject<TransactionId>(transactionInfo.transactionId, dataOut, bs)
@@ -157,7 +157,7 @@ public class TransactionInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(transactionInfo) <- data as TransactionInfo) {
+        if (let Some(transactionInfo) <- (data as TransactionInfo)) {
             super.tightUnmarshal(transactionInfo, dataIn, bs)
             transactionInfo.connectionId = tightUnmarsalCachedObject<ConnectionId>(dataIn, bs)
             transactionInfo.transactionId = tightUnmarsalCachedObject<TransactionId>(dataIn, bs)

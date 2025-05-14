@@ -165,19 +165,19 @@ public abstract class ActiveMQDestination <: DataStructure & Destination & Equat
     }
 
     public static func transform(dest: Destination): ActiveMQDestination {
-        if (let Some(destination) <- dest as ActiveMQDestination) {
+        if (let Some(destination) <- (dest as ActiveMQDestination)) {
             return destination
         }
-        if (let Some(queue) <- dest as Queue) {
+        if (let Some(queue) <- (dest as Queue)) {
             return ActiveMQQueue(queue.getQueueName())
         }
-        if (let Some(topic) <- dest as Topic) {
+        if (let Some(topic) <- (dest as Topic)) {
             return ActiveMQTopic(topic.getTopicName())
         }
-        if (let Some(temporaryQueue) <- dest as TemporaryQueue) {
+        if (let Some(temporaryQueue) <- (dest as TemporaryQueue)) {
             return ActiveMQTempQueue(temporaryQueue.getQueueName())
         }
-        if (let Some(temporaryTopic) <- dest as TemporaryTopic) {
+        if (let Some(temporaryTopic) <- (dest as TemporaryTopic)) {
             return ActiveMQTempTopic(temporaryTopic.getTopicName())
         }
         throw CJMSException("Could not transform the destination into a ActiveMQ destination: ${dest}")
@@ -229,7 +229,7 @@ public abstract class ActiveMQDestination <: DataStructure & Destination & Equat
 
     public func setDLQ(val: Bool): Unit {
         if (let Some(options) <- optionsVal) {
-            options.put(IS_DLQ, val.toString())
+            options.add(IS_DLQ, val.toString())
         } else {
             optionsVal = HashMap<String, ?String>()
             setDLQ(val)
@@ -249,7 +249,7 @@ public abstract class ActiveMQDestination <: DataStructure & Destination & Equat
         if (!(other is ActiveMQDestination)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQDestination) {
+        if (let Some(other) <- (other as ActiveMQDestination)) {
             if (this.nameVal != other.nameVal) {
                 return false
             }
@@ -543,7 +543,7 @@ public class DestinationInfo <: BaseCommand {
         if (!(other is DestinationInfo)) {
             return false
         }
-        if (let Some(other) <- other as DestinationInfo) {
+        if (let Some(other) <- (other as DestinationInfo)) {
             if (let Some(connectionId) <- connectionIdVal) {
                 if (let Some(otherConnectionId) <- other.connectionIdVal) {
                     if (connectionId != otherConnectionId) {
@@ -605,7 +605,7 @@ public class DestinationInfo <: BaseCommand {
         if (!(other is DestinationInfo)) {
             return true
         }
-        if (let Some(other) <- other as DestinationInfo) {
+        if (let Some(other) <- (other as DestinationInfo)) {
             if (let Some(connectionId) <- connectionIdVal) {
                 if (let Some(otherConnectionId) <- other.connectionIdVal) {
                     if (connectionId != otherConnectionId) {

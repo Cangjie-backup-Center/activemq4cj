@@ -22,10 +22,10 @@
  */
 package activemq4cj.client.filter
 
-public open class DestinationMap<T> where T <: Equatable<T> & Hashable {
-    protected static let ANY_DESCENDENT: String = ">"
-    protected static let ANY_CHILD: String = "*"
+protected let ANY_DESCENDENT: String = ">"
+protected let ANY_CHILD: String = "*"
 
+public open class DestinationMap<T> where T <: Equatable<T> & Hashable {
     public let monitor = Monitor()
 
     private var queueRootNode: DestinationMapNode<T> = DestinationMapNode(None)
@@ -46,7 +46,7 @@ public open class DestinationMap<T> where T <: Equatable<T> & Hashable {
                 for (i in 0..destinations.size) {
                     let childDestination: ActiveMQDestination = destinations[i]
                     let value = unsynchronizedGet(childDestination)
-                    answer.putAll(value)
+                    answer.add(all: value)
                 }
                 return answer
             }
@@ -107,7 +107,7 @@ public open class DestinationMap<T> where T <: Equatable<T> & Hashable {
         if (key.isComposite()) {
             if (let Some(destinations) <- key.getCompositeDestinations()) {
                 for (destination in destinations) {
-                    rc.putAll(removeAll(destination))
+                    rc.add(all: removeAll(destination))
                 }
                 return rc
             }

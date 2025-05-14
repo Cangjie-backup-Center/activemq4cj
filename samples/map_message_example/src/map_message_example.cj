@@ -43,7 +43,7 @@ main(): Unit {
 
                 let message = consumer.receive()
                 if (let Some(msg) <- message) {
-                    if (let Some(msg) <- msg as ActiveMQMapMessage) {
+                    if (let Some(msg) <- (msg as ActiveMQMapMessage)) {
                         println("flag: ${msg.getBool("flag")}")
                         println("f32: ${msg.getFloat32("f32")}")
                     }

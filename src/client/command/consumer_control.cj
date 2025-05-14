@@ -106,7 +106,7 @@ public class ConsumerControl <: BaseCommand {
         if (!(other is ConsumerControl)) {
             return false
         }
-        if (let Some(other) <- other as ConsumerControl) {
+        if (let Some(other) <- (other as ConsumerControl)) {
             if (this.consumerIdVal != other.consumerIdVal) {
                 return false
             }
@@ -146,7 +146,7 @@ public class ConsumerControl <: BaseCommand {
         if (!(other is ConsumerControl)) {
             return true
         }
-        if (let Some(other) <- other as ConsumerControl) {
+        if (let Some(other) <- (other as ConsumerControl)) {
             if (this.consumerIdVal != other.consumerIdVal) {
                 return true
             }

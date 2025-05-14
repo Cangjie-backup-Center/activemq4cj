@@ -91,7 +91,7 @@ public class ConsumerId <: DataStructure & Equatable<ConsumerId> & Hashable {
         if (!(other is ConsumerId)) {
             return false
         }
-        if (let Some(other) <- other as ConsumerId) {
+        if (let Some(other) <- (other as ConsumerId)) {
             if (this.connectionIdVal != other.connectionIdVal) {
                 return false
             }
@@ -122,7 +122,7 @@ public class ConsumerId <: DataStructure & Equatable<ConsumerId> & Hashable {
         if (!(other is ConsumerId)) {
             return true
         }
-        if (let Some(other) <- other as ConsumerId) {
+        if (let Some(other) <- (other as ConsumerId)) {
             if (this.connectionIdVal != other.connectionIdVal) {
                 return true
             }
@@ -394,7 +394,7 @@ public class ConsumerInfo <: BaseCommand {
         if (!(other is ConsumerInfo)) {
             return false
         }
-        if (let Some(other) <- other as ConsumerInfo) {
+        if (let Some(other) <- (other as ConsumerInfo)) {
             if (this.consumerIdVal != other.consumerIdVal) {
                 return false
             }
@@ -517,7 +517,7 @@ public class ConsumerInfo <: BaseCommand {
         if (!(other is ConsumerInfo)) {
             return true
         }
-        if (let Some(other) <- other as ConsumerInfo) {
+        if (let Some(other) <- (other as ConsumerInfo)) {
             if (this.consumerIdVal != other.consumerIdVal) {
                 return true
             }

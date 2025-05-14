@@ -44,7 +44,7 @@ main(): Unit {
 
                 let message = consumer.receive()
                 if (let Some(msg) <- message) {
-                    if (let Some(msg) <- msg as ActiveMQStreamMessage) {
+                    if (let Some(msg) <- (msg as ActiveMQStreamMessage)) {
                         println("bool: ${msg.readBool()}")
                         println("char: ${msg.readChar()}")
                         println("i32: ${msg.readInt32()}")

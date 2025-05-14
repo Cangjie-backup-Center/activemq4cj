@@ -24,28 +24,28 @@ package activemq4cj.client.openwire.v12
 
 public class ControlCommandMarshaller <: BaseCommandMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(controlCommand) <- object as ControlCommand) {
+        if (let Some(controlCommand) <- (object as ControlCommand)) {
             super.looseMarshal(controlCommand, dataOut)
             looseMarshalString(controlCommand.command, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(controlCommand) <- data as ControlCommand) {
+        if (let Some(controlCommand) <- (data as ControlCommand)) {
             super.looseUnmarshal(controlCommand, dataIn)
             controlCommand.command = looseUnmarshalString(dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(controlCommand) <- object as ControlCommand) {
+        if (let Some(controlCommand) <- (object as ControlCommand)) {
             super.tightMarshal(controlCommand, dataOut, bs)
             tightMarshalString(controlCommand.command, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(controlCommand) <- data as ControlCommand) {
+        if (let Some(controlCommand) <- (data as ControlCommand)) {
             super.tightUnmarshal(controlCommand, dataIn, bs)
             controlCommand.command = tightUnmarshalString(dataIn, bs)
         }

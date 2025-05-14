@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class RemoveInfoMarshaller <: BaseCommandMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(removeInfo) <- object as RemoveInfo) {
+        if (let Some(removeInfo) <- (object as RemoveInfo)) {
             super.looseMarshal(removeInfo, dataOut)
             looseMarshalCachedObject<DataStructure>(removeInfo.objectId, dataOut)
             dataOut.putInt64(removeInfo.lastDeliveredSequenceId)
@@ -32,7 +32,7 @@ public class RemoveInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(removeInfo) <- data as RemoveInfo) {
+        if (let Some(removeInfo) <- (data as RemoveInfo)) {
             super.looseUnmarshal(removeInfo, dataIn)
             removeInfo.objectId = looseUnmarsalCachedObject<DataStructure>(dataIn)
             removeInfo.lastDeliveredSequenceId = dataIn.getInt64()
@@ -40,7 +40,7 @@ public class RemoveInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(removeInfo) <- object as RemoveInfo) {
+        if (let Some(removeInfo) <- (object as RemoveInfo)) {
             super.tightMarshal(removeInfo, dataOut, bs)
             tightMarshalCachedObject<DataStructure>(removeInfo.objectId, dataOut, bs)
             tightMarshalLong(removeInfo.lastDeliveredSequenceId, dataOut, bs)
@@ -48,7 +48,7 @@ public class RemoveInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(removeInfo) <- data as RemoveInfo) {
+        if (let Some(removeInfo) <- (data as RemoveInfo)) {
             super.tightUnmarshal(removeInfo, dataIn, bs)
             removeInfo.objectId = tightUnmarsalCachedObject<DataStructure>(dataIn, bs)
             removeInfo.lastDeliveredSequenceId = tightUnmarshalLong(dataIn, bs)

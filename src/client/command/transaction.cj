@@ -87,7 +87,7 @@ public class LocalTransactionId <: TransactionId {
         if (!(other is LocalTransactionId)) {
             return false
         }
-        if (let Some(other) <- other as LocalTransactionId) {
+        if (let Some(other) <- (other as LocalTransactionId)) {
             if (!checkEquals(other)) {
                 return false
             }
@@ -99,7 +99,7 @@ public class LocalTransactionId <: TransactionId {
         if (!(other is LocalTransactionId)) {
             return true
         }
-        if (let Some(other) <- other as LocalTransactionId) {
+        if (let Some(other) <- (other as LocalTransactionId)) {
             if (!checkEquals(other)) {
                 return true
             }
@@ -111,7 +111,7 @@ public class LocalTransactionId <: TransactionId {
         if (!(other is LocalTransactionId)) {
             return true
         }
-        if (let Some(other) <- other as LocalTransactionId) {
+        if (let Some(other) <- (other as LocalTransactionId)) {
             if (!checkEquals(other)) {
                 return true
             }
@@ -123,7 +123,7 @@ public class LocalTransactionId <: TransactionId {
         if (!(other is LocalTransactionId)) {
             return false
         }
-        if (let Some(other) <- other as LocalTransactionId) {
+        if (let Some(other) <- (other as LocalTransactionId)) {
             if (!checkEquals(other)) {
                 return false
             }
@@ -212,7 +212,7 @@ public class XATransactionId <: TransactionId {
         if (!(other is XATransactionId)) {
             return false
         }
-        if (let Some(other) <- other as XATransactionId) {
+        if (let Some(other) <- (other as XATransactionId)) {
             if (!checkEquals(other)) {
                 return false
             }
@@ -224,7 +224,7 @@ public class XATransactionId <: TransactionId {
         if (!(other is XATransactionId)) {
             return true
         }
-        if (let Some(other) <- other as XATransactionId) {
+        if (let Some(other) <- (other as XATransactionId)) {
             if (!checkEquals(other)) {
                 return true
             }
@@ -236,7 +236,7 @@ public class XATransactionId <: TransactionId {
         if (!(other is XATransactionId)) {
             return false
         }
-        if (let Some(other) <- other as XATransactionId) {
+        if (let Some(other) <- (other as XATransactionId)) {
             if (!checkEquals(other)) {
                 return false
             }
@@ -248,7 +248,7 @@ public class XATransactionId <: TransactionId {
         if (!(other is XATransactionId)) {
             return true
         }
-        if (let Some(other) <- other as XATransactionId) {
+        if (let Some(other) <- (other as XATransactionId)) {
             if (!checkEquals(other)) {
                 return true
             }
@@ -362,7 +362,7 @@ public class TransactionInfo <: BaseCommand {
         if (!(other is TransactionInfo)) {
             return false
         }
-        if (let Some(other) <- other as TransactionInfo) {
+        if (let Some(other) <- (other as TransactionInfo)) {
             if (this.transactionTypeVal != other.transactionTypeVal) {
                 return false
             }
@@ -386,7 +386,7 @@ public class TransactionInfo <: BaseCommand {
         if (!(other is TransactionInfo)) {
             return true
         }
-        if (let Some(other) <- other as TransactionInfo) {
+        if (let Some(other) <- (other as TransactionInfo)) {
             if (this.transactionTypeVal != other.transactionTypeVal) {
                 return true
             }

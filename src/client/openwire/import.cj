@@ -25,7 +25,6 @@ package activemq4cj.client.openwire
 internal import std.collection.concurrent.ConcurrentHashMap
 internal import std.collection.HashMap
 internal import std.math.MathExtension
-internal import std.math.min
 internal import std.io.IOException
 internal import std.sync.AtomicInt16
 internal import std.sync.ReentrantMutex

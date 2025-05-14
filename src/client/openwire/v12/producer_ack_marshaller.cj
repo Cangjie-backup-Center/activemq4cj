@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class ProducerAckMarshaller <: BaseCommandMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(producerAck) <- object as ProducerAck) {
+        if (let Some(producerAck) <- (object as ProducerAck)) {
             super.looseMarshal(producerAck, dataOut)
             looseMarshalNestedObject(producerAck.producerId, dataOut)
             dataOut.putInt32(producerAck.size)
@@ -32,7 +32,7 @@ public class ProducerAckMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(producerAck) <- data as ProducerAck) {
+        if (let Some(producerAck) <- (data as ProducerAck)) {
             super.looseUnmarshal(producerAck, dataIn)
             producerAck.producerId = looseUnmarsalNestedObject<ProducerId>(dataIn)
             producerAck.size = dataIn.getInt32()
@@ -40,7 +40,7 @@ public class ProducerAckMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(producerAck) <- object as ProducerAck) {
+        if (let Some(producerAck) <- (object as ProducerAck)) {
             super.tightMarshal(producerAck, dataOut, bs)
             tightMarshalNestedObject<ProducerId>(producerAck.producerId, dataOut, bs)
             dataOut.putInt32(producerAck.size)
@@ -48,7 +48,7 @@ public class ProducerAckMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(producerAck) <- data as ProducerAck) {
+        if (let Some(producerAck) <- (data as ProducerAck)) {
             super.tightUnmarshal(producerAck, dataIn, bs)
             producerAck.producerId = tightUnmarshalNestedObject<ProducerId>(dataIn, bs)
             producerAck.size = dataIn.getInt32()

@@ -37,7 +37,7 @@ public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
 
     public func enqueue(message: MessageDispatch): Unit {
         synchronized(monitor) {
-            getList(message).append(message)
+            getList(message).addLast(message)
             this.sizeVal++
             monitor.notify()
         }
@@ -45,7 +45,7 @@ public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
 
     public func enqueueFirst(message: MessageDispatch): Unit {
         synchronized(monitor) {
-            getList(message).prepend(message)
+            getList(message).addFirst(message)
             this.sizeVal++
             monitor.notify()
         }
@@ -175,7 +175,7 @@ public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
                 let list = lists[x]
                 if (!list.isEmpty()) {
                     this.sizeVal--
-                    return list.popFirst()
+                    return list.removeFirst()
                 }
             }
         }

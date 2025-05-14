@@ -34,14 +34,14 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
 
     public func enqueue(message: MessageDispatch): Unit {
         synchronized(monitor) {
-            this.list.append(message)
+            this.list.addLast(message)
             monitor.notify()
         }
     }
 
     public func enqueueFirst(message: MessageDispatch): Unit {
         synchronized(monitor) {
-            this.list.prepend(message)
+            this.list.addLast(message)
             monitor.notify()
         }
     }
@@ -65,7 +65,7 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
             if (closed || !running || list.isEmpty()) {
                 return None
             }
-            return list.popFirst()
+            return list.removeFirst()
         }
     }
 
@@ -74,7 +74,7 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
             if (closed || !running || list.isEmpty()) {
                 return None
             }
-            return list.popFirst()
+            return list.removeFirst()
         }
     }
 

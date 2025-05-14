@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class ReplayCommandMarshaller <: BaseCommandMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(replayCommand) <- object as ReplayCommand) {
+        if (let Some(replayCommand) <- (object as ReplayCommand)) {
             super.looseMarshal(replayCommand, dataOut)
             dataOut.putInt32(replayCommand.firstNakNumber)
             dataOut.putInt32(replayCommand.lastNakNumber)
@@ -32,7 +32,7 @@ public class ReplayCommandMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(replayCommand) <- data as ReplayCommand) {
+        if (let Some(replayCommand) <- (data as ReplayCommand)) {
             super.looseUnmarshal(replayCommand, dataIn)
             replayCommand.firstNakNumber = dataIn.getInt32()
             replayCommand.lastNakNumber = dataIn.getInt32()
@@ -40,7 +40,7 @@ public class ReplayCommandMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(replayCommand) <- object as ReplayCommand) {
+        if (let Some(replayCommand) <- (object as ReplayCommand)) {
             super.tightMarshal(replayCommand, dataOut, bs)
             dataOut.putInt32(replayCommand.firstNakNumber)
             dataOut.putInt32(replayCommand.lastNakNumber)
@@ -48,7 +48,7 @@ public class ReplayCommandMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(replayCommand) <- data as ReplayCommand) {
+        if (let Some(replayCommand) <- (data as ReplayCommand)) {
             super.tightUnmarshal(replayCommand, dataIn, bs)
             replayCommand.firstNakNumber = dataIn.getInt32()
             replayCommand.lastNakNumber = dataIn.getInt32()

@@ -58,7 +58,7 @@ public open class Response <: BaseCommand & ToString {
         if (!(other is Response)) {
             return false
         }
-        if (let Some(other) <- other as Response) {
+        if (let Some(other) <- (other as Response)) {
             if (!checkEquals(other)) {
                 return false
             }
@@ -70,7 +70,7 @@ public open class Response <: BaseCommand & ToString {
         if (!(other is Response)) {
             return true
         }
-        if (let Some(other) <- other as Response) {
+        if (let Some(other) <- (other as Response)) {
             if (!checkEquals(other)) {
                 return true
             }

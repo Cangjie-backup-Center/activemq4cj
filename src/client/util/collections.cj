@@ -25,7 +25,7 @@ package activemq4cj.client.util
 public class Collections {
     public static func addAll<T>(src: Collection<T>, dest: LinkedList<T>) {
         for (element in src) {
-            dest.append(element)
+            dest.addLast(element)
         }
     }
 

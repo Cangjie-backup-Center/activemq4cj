@@ -139,7 +139,7 @@ public class ActiveMQQueueBrowser <: Iterator<CJMSMessage> & QueueBrowser {
 
     public prop queue: Queue {
         get() {
-            if (let Some(queue) <- destination as Queue) {
+            if (let Some(queue) <- (destination as Queue)) {
                 return queue
             }
             throw InvalidDestinationException("The destination is not a Queue")

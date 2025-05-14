@@ -33,7 +33,7 @@ main(): Unit {
 
         try (session = connection.createSession()) {
             let blobMessage = session.createBlobMessage()
-            if (let Some(blobMessage) <- blobMessage as ActiveMQBlobMessage) {
+            if (let Some(blobMessage) <- (blobMessage as ActiveMQBlobMessage)) {
                 blobMessage.remoteBlobUrl = "192.168.8.251"
             }
 
@@ -44,7 +44,7 @@ main(): Unit {
 
                 let message = consumer.receive()
                 if (let Some(msg) <- message) {
-                    if (let Some(msg) <- msg as ActiveMQBlobMessage) {
+                    if (let Some(msg) <- (msg as ActiveMQBlobMessage)) {
                         println("remoteBlobUrl: ${msg.remoteBlobUrl}")
                     }
                 }

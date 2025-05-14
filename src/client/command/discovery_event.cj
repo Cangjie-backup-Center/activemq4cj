@@ -56,7 +56,7 @@ public class DiscoveryEvent <: DataStructure {
         if (!(other is DiscoveryEvent)) {
             return false
         }
-        if (let Some(other) <- other as DiscoveryEvent) {
+        if (let Some(other) <- (other as DiscoveryEvent)) {
             if (this.serviceNameVal != other.serviceNameVal) {
                 return false
             }
@@ -72,7 +72,7 @@ public class DiscoveryEvent <: DataStructure {
         if (!(other is DiscoveryEvent)) {
             return true
         }
-        if (let Some(other) <- other as DiscoveryEvent) {
+        if (let Some(other) <- (other as DiscoveryEvent)) {
             if (this.serviceNameVal != other.serviceNameVal) {
                 return true
             }

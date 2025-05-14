@@ -22,22 +22,21 @@
  */
 package activemq4cj.client.command
 
-internal import compress.zlib.CompressOutputStream
-internal import compress.zlib.DecompressOutputStream
-internal import encoding.json.JsonValue
-internal import encoding.json.ToJson
-internal import encoding.url.URL
-internal import serialization.serialization.*
+internal import stdx.compress.zlib.CompressOutputStream
+internal import stdx.compress.zlib.DecompressOutputStream
+internal import stdx.encoding.json.JsonValue
+internal import stdx.encoding.json.ToJson
+internal import stdx.encoding.url.URL
+internal import stdx.serialization.serialization.*
 internal import std.collection.LinkedList
 internal import std.collection.HashMap
 internal import std.collection.HashSet
 internal import std.convert.Parsable
-internal import std.io.ByteArrayStream
+internal import std.io.ByteBuffer as ByteArrayStream
 internal import std.reflect.TypeInfo
 internal import std.sync.AtomicInt64
 internal import std.sync.ReentrantMutex
 internal import std.time.DateTime
-internal import std.time.Duration
 internal import activemq4cj.client.api.*
 internal import activemq4cj.client.util.Convert
 internal import activemq4cj.client.util.ExceptionHelper

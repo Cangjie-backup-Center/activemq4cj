@@ -51,7 +51,7 @@ public class TransactionContext {
 
     public func addSynchronization(s: Synchronization): Unit {
         if (let Some(synchronizations) <- synchronizations) {
-            synchronizations.append(s)
+            synchronizations.addLast(s)
         } else {
             synchronizations = LinkedList<Synchronization>()
             addSynchronization(s)

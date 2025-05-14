@@ -188,6 +188,6 @@ public class OpenWireContext <: Equatable<OpenWireContext> & Hashable & ToString
     }
 
     public override func toString(): String {
-        return "OpenWireContext{version= ${ versionVal}, cacheEnabled= ${cacheEnabledVal}, stackTraceEnabled= ${stackTraceEnabledVal}, tightEncodingEnabled= ${tightEncodingEnabledVal} , sizePrefixDisabled= ${sizePrefixDisabledVal}, maxFrameSize= ${maxFrameSizeVal}, maxFrameSizeEnabled= ${maxFrameSizeEnabled}}"
+        return "OpenWireContext{version= ${versionVal}, cacheEnabled= ${cacheEnabledVal}, stackTraceEnabled= ${stackTraceEnabledVal}, tightEncodingEnabled= ${tightEncodingEnabledVal} , sizePrefixDisabled= ${sizePrefixDisabledVal}, maxFrameSize= ${maxFrameSizeVal}, maxFrameSizeEnabled= ${maxFrameSizeEnabled}}"
     }
 }

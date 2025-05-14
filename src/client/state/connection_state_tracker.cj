@@ -26,7 +26,7 @@ public class ConnectionStateTracker <: CommandVisitorAdapter {
     private static let logger = LoggerFactory.getLogger("ConnectionStateTracker")
 
     private let connectionStates: ConcurrentHashMap<ConnectionId, ConnectionState> = ConcurrentHashMap<ConnectionId, ConnectionState>(
-        )
+    )
 
     private let messageCache: MessageCache
 
@@ -44,9 +44,9 @@ public class ConnectionStateTracker <: CommandVisitorAdapter {
     public func track(command: Command): ?Response {
         var result = command.visit(this)
         if (trackMessages) {
-            if (let Some(message) <- command as Message) {
+            if (let Some(message) <- (command as Message)) {
                 messageCache.currentCacheSize += message.getSize()
-            } else if (let Some(messagePull) <- command as MessagePull) {
+            } else if (let Some(messagePull) <- (command as MessagePull)) {
                 messageCache.currentCacheSize += MessageCache.MESSAGE_PULL_SIZE
             }
         }
@@ -78,7 +78,7 @@ public class ConnectionStateTracker <: CommandVisitorAdapter {
         //重放追踪的消息
         logger.log(LogLevel.DEBUG, "replay commands: ")
         for ((k, v) in messageCache) {
-            if (let Some(baseCommand) <- v as BaseCommand) {
+            if (let Some(baseCommand) <- (v as BaseCommand)) {
                 logger.log(LogLevel.DEBUG, baseCommand.toString())
             }
 
@@ -110,7 +110,7 @@ public class ConnectionStateTracker <: CommandVisitorAdapter {
             }
             infoToSend.prefetchSize = 0
             logger.debug(
-                "restore consumer: ${infoToSend.consumerId} in pull mode pending recovery, overriding prefetch: ${consumerInfo.prefetchSize}"
+                    "restore consumer: ${infoToSend.consumerId} in pull mode pending recovery, overriding prefetch: ${consumerInfo.prefetchSize}"
             )
         }
         logger.debug("restore consumer: ${infoToSend.consumerId}")
@@ -121,9 +121,9 @@ public class ConnectionStateTracker <: CommandVisitorAdapter {
         var toRollback = LinkedList<TransactionInfo>()
         for ((k, transactionState) in connectionState.transctions) {
             if (let Some(lastCommand) <- transactionState.commands.last) {
-                if (let Some(transactionInfo) <- lastCommand as TransactionInfo) {
+                if (let Some(transactionInfo) <- (lastCommand as TransactionInfo)) {
                     if (transactionInfo.transactionType == TransactionInfo.COMMIT_ONE_PHASE) {
-                        toRollback.append(transactionInfo)
+                        toRollback.addLast(transactionInfo)
                         continue
                     }
                 }
@@ -285,7 +285,7 @@ public class ConnectionStateTracker <: CommandVisitorAdapter {
             }
         } else if (trackMessages) {
             if (let Some(messageId) <- message.messageId) {
-                messageCache.put(messageId.toString(), message.copy())
+                messageCache.add(messageId.toString(), message.copy())
             }
         }
         return None
@@ -293,7 +293,7 @@ public class ConnectionStateTracker <: CommandVisitorAdapter {
 
     public override func processMessagePull(messagePull: MessagePull): ?Response {
         var id = "${messagePull.destination}::${messagePull.consumerId}"
-        messageCache.put(id, messagePull)
+        messageCache.add(id, messagePull)
         return None
     }
 
@@ -458,11 +458,11 @@ class ExceptionResponseCheckAction <: ResponseCallback {
 
     public override func onResponse(command: Command): Unit {
         if (command is ExceptionResponse) {
-            if (let Some(consumerInfo) <- tracked as ConsumerInfo) {
+            if (let Some(consumerInfo) <- (tracked as ConsumerInfo)) {
                 if (let Some(consumerId) <- consumerInfo.consumerId) {
                     visitor.processRemoveConsumer(consumerId, 0)
                 }
-            } else if (let Some(producerInfo) <- tracked as ProducerInfo) {
+            } else if (let Some(producerInfo) <- (tracked as ProducerInfo)) {
                 if (let Some(producerId) <- producerInfo.producerId) {
                     visitor.processRemoveProducer(producerId)
                 }

@@ -96,7 +96,7 @@ public class JournalTopicAck <: DataStructure {
         if (!(other is JournalTopicAck)) {
             return false
         }
-        if (let Some(other) <- other as JournalTopicAck) {
+        if (let Some(other) <- (other as JournalTopicAck)) {
             if (this.destinationVal != other.destinationVal) {
                 return false
             }
@@ -128,7 +128,7 @@ public class JournalTopicAck <: DataStructure {
         if (!(other is JournalTopicAck)) {
             return true
         }
-        if (let Some(other) <- other as JournalTopicAck) {
+        if (let Some(other) <- (other as JournalTopicAck)) {
             if (this.destinationVal != other.destinationVal) {
                 return false
             }

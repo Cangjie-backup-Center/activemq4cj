@@ -99,7 +99,7 @@ public class TestUtils {
             configWireFormatFactory(wireFormatFactory, wireformat.asObject())
         }
         let format = wireFormatFactory.createWireFormat()
-        if (let Some(openWireFormat) <- format as OpenWireFormat) {
+        if (let Some(openWireFormat) <- (format as OpenWireFormat)) {
             if (let Some(preferedWireFormatInfo) <- openWireFormat.getPreferedWireFormatInfo()) {
                 openWireFormat.renegotiateWireFormat(preferedWireFormatInfo)
             }
@@ -148,7 +148,7 @@ public class TestUtils {
         let size = file.length
 
         try {
-            let buffer = Array<Byte>(size, item: 0)
+            let buffer = Array<Byte>(size, repeat:  0)
 
             var readCount = 0
             var totalReadCount = 0
@@ -321,7 +321,7 @@ public class TestUtils {
 
     private static func getValue(jsonValue: JsonValue): String {
         match (jsonValue.kind()) {
-            case JsString => if (let Some(jsonStr) <- jsonValue as JsonString) {
+            case JsString => if (let Some(jsonStr) <- (jsonValue as JsonString)) {
                 return jsonStr.getValue()
             } else {
                 throw ActiveMQException("Only JsString type is accept")

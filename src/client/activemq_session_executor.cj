@@ -50,11 +50,13 @@ public class ActiveMQSessionExecutor <: Runnable {
     public func wakeup(): Unit {
         if (session.sessionAsyncDispatch) {
             if (this.taskRunner.load().isNone()) {
-                this.taskRunner.compareAndSwap(
-                    None,
-                    ThreadPoolFactory.createThreadPool(0, ActiveMQConnection.DEFAULT_THREAD_POOL_SIZE,
-                        ActiveMQConnection.DEFAULT_QUEUE_SIZE, Duration.minute * 2)
-                )
+                this
+                    .taskRunner
+                    .compareAndSwap(
+                        None,
+                        ThreadPoolFactory.createThreadPool(0, ActiveMQConnection.DEFAULT_THREAD_POOL_SIZE,
+                            ActiveMQConnection.DEFAULT_QUEUE_SIZE, Duration.minute * 2)
+                    )
             }
             if (let Some(taskRunner) <- taskRunner.load()) {
                 synchronized(runnableMutex) {

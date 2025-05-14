@@ -56,7 +56,7 @@ public class ConnectionError <: BaseCommand {
         if (!(other is ConnectionError)) {
             return false
         }
-        if (let Some(other) <- other as ConnectionError) {
+        if (let Some(other) <- (other as ConnectionError)) {
             if (this.connectionIdVal != other.connectionIdVal) {
                 return false
             }
@@ -76,7 +76,7 @@ public class ConnectionError <: BaseCommand {
         if (!(other is ConnectionError)) {
             return true
         }
-        if (let Some(other) <- other as ConnectionError) {
+        if (let Some(other) <- (other as ConnectionError)) {
             if (this.connectionIdVal != other.connectionIdVal) {
                 return true
             }
@@ -124,7 +124,7 @@ public class ExceptionResponse <: Response {
         if (!(other is ExceptionResponse)) {
             return false
         }
-        if (let Some(other) <- other as ExceptionResponse) {
+        if (let Some(other) <- (other as ExceptionResponse)) {
             if (this.exceptionVal != other.exceptionVal) {
                 return false
             }
@@ -140,7 +140,7 @@ public class ExceptionResponse <: Response {
         if (!(other is ExceptionResponse)) {
             return true
         }
-        if (let Some(other) <- other as ExceptionResponse) {
+        if (let Some(other) <- (other as ExceptionResponse)) {
             if (this.exceptionVal != other.exceptionVal) {
                 return true
             }

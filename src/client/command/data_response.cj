@@ -42,7 +42,7 @@ public class DataResponse <: Response {
         if (!(other is DataResponse)) {
             return false
         }
-        if (let Some(other) <- other as DataResponse) {
+        if (let Some(other) <- (other as DataResponse)) {
             if (this.dataVal != other.dataVal) {
                 return false
             }
@@ -58,7 +58,7 @@ public class DataResponse <: Response {
         if (!(other is DataResponse)) {
             return true
         }
-        if (let Some(other) <- other as DataResponse) {
+        if (let Some(other) <- (other as DataResponse)) {
             if (this.dataVal != other.dataVal) {
                 return true
             }

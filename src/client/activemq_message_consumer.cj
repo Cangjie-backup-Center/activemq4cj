@@ -152,8 +152,9 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
         this.info.optimizedAcknowledge = this.optimizeAcknowledgeVal
         this.failoverRedeliveryWaitPeriodVal = session.connection.consumerFailoverRedeliveryWaitPeriod
         this.nonBlockingRedeliveryVal = session.connection.nonBlockingRedelivery
-        this.transactedIndividualAck = session.connection.transactedIndividualAck || this.nonBlockingRedeliveryVal ||
-            session.connection.messagePrioritySupported
+        this.transactedIndividualAck = session.connection.transactedIndividualAck || this.nonBlockingRedeliveryVal || session
+            .connection
+            .messagePrioritySupported
         this.consumerExpiryCheckEnabledVal = session.connection.consumerExpiryCheckEnabled
     }
 
@@ -204,7 +205,7 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
                             //发送到DLQ
                             poisonAck(
                                 messageDispatch,
-                                "Dispatch[${ messageDispatch.redeliveryCounter}] to ${consumerId} exceeds redelivery policy limit: ${redeliveryPolicy.maximumRedeliveries}"
+                                "Dispatch[${messageDispatch.redeliveryCounter}] to ${consumerId} exceeds redelivery policy limit: ${redeliveryPolicy.maximumRedeliveries}"
                             )
                             return
                         }
@@ -325,7 +326,7 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
                     logger.debug("${consumerId} received with excessive redelivered: ${md}")
                     poisonAck(
                         md,
-                        "Dispatch[${ md.redeliveryCounter}] to ${consumerId} exceeds redelivery policy limit: ${redeliveryPolicy.maximumRedeliveries}"
+                        "Dispatch[${md.redeliveryCounter}] to ${consumerId} exceeds redelivery policy limit: ${redeliveryPolicy.maximumRedeliveries}"
                     )
 
                     if (timeout > Duration.Zero) {
@@ -374,8 +375,8 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
     }
 
     private func redeliveryExceeded(md: MessageDispatch): Bool {
-        if (session.getTransacted() && redeliveryPolicy.preDispatchCheck && redeliveryPolicy.maximumRedeliveries !=
-            RedeliveryPolicy.NO_MAXIMUM_REDELIVERIES && md.redeliveryCounter > redeliveryPolicy.maximumRedeliveries) {
+        if (session.getTransacted() && redeliveryPolicy.preDispatchCheck && redeliveryPolicy.maximumRedeliveries != RedeliveryPolicy
+            .NO_MAXIMUM_REDELIVERIES && md.redeliveryCounter > redeliveryPolicy.maximumRedeliveries) {
             if (let Some(message) <- md.message) {
                 return message.getProperty("redeliveryDelay").isNone()
             }
@@ -488,7 +489,7 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
 
     private func createActiveMQMessage(md: MessageDispatch): ?ActiveMQMessage {
         if (let Some(message) <- md.message) {
-            if (let Some(msg) <- message.copy() as ActiveMQMessage) {
+            if (let Some(msg) <- (message.copy() as ActiveMQMessage)) {
                 var m: ActiveMQMessage = msg
                 // 消息通过MessageTransformer进行转换
                 if (let Some(messageTransformer) <- messageTransformer) {
@@ -529,7 +530,7 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
 
         if (!isAutoAcknowledgeBatch()) {
             synchronized(deliveredMessagesMutex) {
-                deliveredMessages.prepend(md)
+                deliveredMessages.addFirst(md)
             }
             if (session.getTransacted()) {
                 if (transactedIndividualAck) {
@@ -569,8 +570,8 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
                             if (optimizeAcknowledge) {
                                 ackCounter++
                                 if (Float64(ackCounter + deliveredCounter) >= Float64(info.prefetchSize) * 0.65 || (optimizeAcknowledgeTimeOut >
-                                    0 && Duration.since(optimizeAckTimestamp) > optimizeAcknowledgeTimeOut * Duration.
-                                    millisecond)) {
+                                    0 && DateTime.now() - optimizeAckTimestamp > optimizeAcknowledgeTimeOut * Duration
+                                    .millisecond)) {
                                     var ack: ?MessageAck = makeAckForAllDeliveredMessages(MessageAck.STANDARD_ACK_TYPE)
                                     if (let Some(ack) <- ack) {
                                         deliveredMessages.clear()
@@ -741,7 +742,7 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
                         sleep(failoverRedeliveryWaitPeriod / 4)
                     }
                 }
-            } while (numberNotReplayed > 0 && Duration.since(now) > failoverRedeliveryWaitPeriod)
+            } while (numberNotReplayed > 0 && DateTime.now() - now > failoverRedeliveryWaitPeriod)
         }
     }
 
@@ -798,7 +799,7 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
                     synchronized(deliveredMessagesMutex) {
                         var i = 0
                         while (i < deliveredMessages.size && i < ackCounter) {
-                            var md = deliveredMessages.popLast()
+                            var md = deliveredMessages.removeLast()
                             if (let Some(md) <- md) {
                                 if (let Some(message) <- md.message) {
                                     session.connection.rollbackDuplicate(this, message)
@@ -966,7 +967,7 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
             if (let Some(message) <- md.message) {
                 if (key == message.messageId) {
                     session.connection.rollbackDuplicate(this, message)
-                    toDelete.append(md)
+                    toDelete.addLast(md)
                 }
             }
         }
@@ -1273,16 +1274,17 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
             if (this.optimizeAcknowledge && this.optimizedAckScheduledAckInterval > 0) {
                 this.optimizedAckTimer = Timer.repeat(Duration.millisecond * value, Duration.millisecond * value,
                     {
-                    => try {
-                        if (optimizeAcknowledge && !unconsumedMessages.isClosed()) {
-                            logger.info(
-                                "Consumer:${consumerId} is performing scheduled delivery of outstanding optimized Acks")
-                            deliverAcks()
+                        => try {
+                            if (optimizeAcknowledge && !unconsumedMessages.isClosed()) {
+                                logger.info(
+                                    "Consumer:${consumerId} is performing scheduled delivery of outstanding optimized Acks"
+                                )
+                                deliverAcks()
+                            }
+                        } catch (e: Exception) {
+                            logger.debug("Optimized Ack Task caught exception during ack", e);
                         }
-                    } catch (e: Exception) {
-                        logger.debug("Optimized Ack Task caught exception during ack", e);
-                    }
-                })
+                    })
             }
         }
     }
@@ -1336,7 +1338,7 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
         if (!(other is ActiveMQMessageConsumer)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQMessageConsumer) {
+        if (let Some(other) <- (other as ActiveMQMessageConsumer)) {
             if (this.info != other.info) {
                 return false
             }
@@ -1348,7 +1350,7 @@ public open class ActiveMQMessageConsumer <: ActiveMQDispatcher & MessageConsume
         if (!(other is ActiveMQMessageConsumer)) {
             return true
         }
-        if (let Some(other) <- other as ActiveMQMessageConsumer) {
+        if (let Some(other) <- (other as ActiveMQMessageConsumer)) {
             if (this.info != other.info) {
                 return true
             }
@@ -1400,7 +1402,7 @@ class PreviouslyDeliveredMap {
     }
 
     public func put(key: MessageId, value: PreviouslyDelivered): Unit {
-        this.map.put(key, value)
+        this.map.add(key, value)
     }
 
     public func get(key: MessageId): ?PreviouslyDelivered {

@@ -53,7 +53,7 @@ public class ConnectionId <: DataStructure & Equatable<ConnectionId> {
         if (!(other is ConnectionId)) {
             return false
         }
-        if (let Some(other) <- other as ConnectionId) {
+        if (let Some(other) <- (other as ConnectionId)) {
             if (this.valueVal != other.valueVal) {
                 return false
             }
@@ -65,7 +65,7 @@ public class ConnectionId <: DataStructure & Equatable<ConnectionId> {
         if (!(other is ConnectionId)) {
             return true
         }
-        if (let Some(other) <- other as ConnectionId) {
+        if (let Some(other) <- (other as ConnectionId)) {
             if (this.valueVal != other.valueVal) {
                 return true
             }
@@ -238,7 +238,7 @@ public class ConnectionInfo <: BaseCommand {
         if (!(other is ConnectionInfo)) {
             return false
         }
-        if (let Some(other) <- other as ConnectionInfo) {
+        if (let Some(other) <- (other as ConnectionInfo)) {
             if (let Some(connectionId) <- this.connectionIdVal) {
                 if (let Some(otherConnectionId) <- other.connectionIdVal) {
                     if (connectionId != otherConnectionId) {
@@ -299,7 +299,7 @@ public class ConnectionInfo <: BaseCommand {
         if (!(other is ConnectionInfo)) {
             return true
         }
-        if (let Some(other) <- other as ConnectionInfo) {
+        if (let Some(other) <- (other as ConnectionInfo)) {
             if (let Some(connectionId) <- this.connectionIdVal) {
                 if (let Some(otherConnectionId) <- other.connectionIdVal) {
                     if (connectionId != otherConnectionId) {

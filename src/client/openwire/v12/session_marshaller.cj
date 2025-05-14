@@ -31,7 +31,7 @@ public class SessionIdMarshaller <: BaseDataStreamMarshaller {
     // +------+--------------+-------+
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(sessionId) <- object as SessionId) {
+        if (let Some(sessionId) <- (object as SessionId)) {
             super.looseMarshal(sessionId, dataOut)
             looseMarshalString(sessionId.connectionId, dataOut)
             dataOut.putInt64(sessionId.value)
@@ -39,7 +39,7 @@ public class SessionIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(sessionId) <- data as SessionId) {
+        if (let Some(sessionId) <- (data as SessionId)) {
             super.looseUnmarshal(sessionId, dataIn)
             sessionId.connectionId = looseUnmarshalString(dataIn)
             sessionId.value = dataIn.getInt64()
@@ -47,7 +47,7 @@ public class SessionIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(sessionId) <- object as SessionId) {
+        if (let Some(sessionId) <- (object as SessionId)) {
             super.tightMarshal(sessionId, dataOut, bs)
             tightMarshalString(sessionId.connectionId, dataOut, bs)
             tightMarshalLong(sessionId.value, dataOut, bs)
@@ -55,7 +55,7 @@ public class SessionIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(sessionId) <- data as SessionId) {
+        if (let Some(sessionId) <- (data as SessionId)) {
             super.tightUnmarshal(sessionId, dataIn, bs)
             sessionId.connectionId = tightUnmarshalString(dataIn, bs)
             sessionId.value = tightUnmarshalLong(dataIn, bs)
@@ -68,37 +68,37 @@ public class SessionIdMarshaller <: BaseDataStreamMarshaller {
 }
 
 public class SessionInfoMarshaller <: BaseCommandMarshaller {
-    //                                                           [=======if not null is 1===========] 
+    //                                                           [=======if not null is 1===========]
     // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+ ]
     // | size | type | commandId | responseRequired | not null | [ |  type | connectionId | value | ]
-    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+ ]                                     
+    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+ ]
     // | Int32| Byte |   Int32   |   Byte           | Byte     | [ |  Byte |  String      | Int64 | ]
     // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+ ]
     //                                                           [========SessionId=================]
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(sessionInfo) <- object as SessionInfo) {
+        if (let Some(sessionInfo) <- (object as SessionInfo)) {
             super.looseMarshal(sessionInfo, dataOut)
             looseMarshalCachedObject<SessionId>(sessionInfo.sessionId, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(sessionInfo) <- data as SessionInfo) {
+        if (let Some(sessionInfo) <- (data as SessionInfo)) {
             super.looseUnmarshal(sessionInfo, dataIn)
             sessionInfo.sessionId = looseUnmarsalCachedObject<SessionId>(dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(sessionInfo) <- object as SessionInfo) {
+        if (let Some(sessionInfo) <- (object as SessionInfo)) {
             super.tightMarshal(sessionInfo, dataOut, bs)
             tightMarshalCachedObject<SessionId>(sessionInfo.sessionId, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(sessionInfo) <- data as SessionInfo) {
+        if (let Some(sessionInfo) <- (data as SessionInfo)) {
             super.tightUnmarshal(sessionInfo, dataIn, bs)
             sessionInfo.sessionId = tightUnmarsalCachedObject<SessionId>(dataIn, bs)
         }

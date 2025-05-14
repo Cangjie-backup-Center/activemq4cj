@@ -126,7 +126,7 @@ public class ConnectionControl <: BaseCommand {
         if (!(other is ConnectionControl)) {
             return false
         }
-        if (let Some(other) <- other as ConnectionControl) {
+        if (let Some(other) <- (other as ConnectionControl)) {
             if (this.suspendVal != other.suspendVal) {
                 return false
             }
@@ -170,7 +170,7 @@ public class ConnectionControl <: BaseCommand {
         if (!(other is ConnectionControl)) {
             return true
         }
-        if (let Some(other) <- other as ConnectionControl) {
+        if (let Some(other) <- (other as ConnectionControl)) {
             if (this.suspendVal != other.suspendVal) {
                 return true
             }

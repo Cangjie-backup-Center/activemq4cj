@@ -82,7 +82,7 @@ public class ActiveMQBlobMessage <: ActiveMQMessage & BlobMessage {
         if (!(other is ActiveMQBlobMessage)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQBlobMessage) {
+        if (let Some(other) <- (other as ActiveMQBlobMessage)) {
             if (!super.checkEquals(other)) {
                 return false
             }
@@ -94,7 +94,7 @@ public class ActiveMQBlobMessage <: ActiveMQMessage & BlobMessage {
         if (!(other is ActiveMQBlobMessage)) {
             return true
         }
-        if (let Some(other) <- other as ActiveMQBlobMessage) {
+        if (let Some(other) <- (other as ActiveMQBlobMessage)) {
             if (!super.checkEquals(other)) {
                 return true
             }

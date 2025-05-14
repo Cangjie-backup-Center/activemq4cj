@@ -26,7 +26,7 @@ public class ConnectionState {
     private let infoVal: ConnectionInfo
 
     private let transctionsVal: ConcurrentHashMap<TransactionId, TransactionState> = ConcurrentHashMap<TransactionId, TransactionState>(
-        )
+    )
     private let sessionsVal: ConcurrentHashMap<SessionId, SessionState> = ConcurrentHashMap<SessionId, SessionState>()
     private let tempDestinationsVal: LinkedList<DestinationInfo> = LinkedList<DestinationInfo>()
 
@@ -70,7 +70,7 @@ public class ConnectionState {
     }
 
     public func addTempDestination(dest: DestinationInfo) {
-        tempDestinationsVal.append(dest)
+        tempDestinationsVal.addLast(dest)
     }
 
     public func removeTempDestination(dest: ActiveMQDestination) {

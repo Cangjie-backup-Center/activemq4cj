@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class MessageDispatchMarshaller <: BaseCommandMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(messageDispatch) <- object as MessageDispatch) {
+        if (let Some(messageDispatch) <- (object as MessageDispatch)) {
             super.looseMarshal(messageDispatch, dataOut)
             looseMarshalCachedObject<ConsumerId>(messageDispatch.consumerId, dataOut)
             looseMarshalCachedObject<ActiveMQDestination>(messageDispatch.destination, dataOut)
@@ -34,7 +34,7 @@ public class MessageDispatchMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(messageDispatch) <- data as MessageDispatch) {
+        if (let Some(messageDispatch) <- (data as MessageDispatch)) {
             super.looseUnmarshal(messageDispatch, dataIn)
             messageDispatch.consumerId = looseUnmarsalCachedObject<ConsumerId>(dataIn)
             messageDispatch.destination = looseUnmarsalCachedObject<ActiveMQDestination>(dataIn)
@@ -44,7 +44,7 @@ public class MessageDispatchMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messageDispatch) <- object as MessageDispatch) {
+        if (let Some(messageDispatch) <- (object as MessageDispatch)) {
             super.tightMarshal(messageDispatch, dataOut, bs)
             tightMarshalCachedObject<ConsumerId>(messageDispatch.consumerId, dataOut, bs)
             tightMarshalCachedObject<ActiveMQDestination>(messageDispatch.destination, dataOut, bs)
@@ -54,7 +54,7 @@ public class MessageDispatchMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messageDispatch) <- data as MessageDispatch) {
+        if (let Some(messageDispatch) <- (data as MessageDispatch)) {
             super.tightUnmarshal(messageDispatch, dataIn, bs)
             messageDispatch.consumerId = tightUnmarsalCachedObject<ConsumerId>(dataIn, bs)
             messageDispatch.destination = tightUnmarsalCachedObject<ActiveMQDestination>(dataIn, bs)

@@ -60,7 +60,7 @@ public class Usage {
         synchronized(mtx) {
             if (this.percentUsage >= 100 && isStarted()) {
                 let start = DateTime.now()
-                while (this.percentUsage >= 100 && Duration.since(start) < timeout) {
+                while (this.percentUsage >= 100 && DateTime.now() - start < timeout) {
                     mtx.wait(timeout: timeout)
                 }
             }

@@ -153,8 +153,10 @@ public class ActiveMQMessageProducer <: ActiveMQMessageProducerSupport & Resourc
             producerWindow.waitForSpace()
         }
 
-        this.session.send(this, dest, message, deliveryMode, priority, timeToLive, disableMessageID,
-            disableMessageTimestamp, producerWindow, sendTimeout, onComplete)
+        this
+            .session
+            .send(this, dest, message, deliveryMode, priority, timeToLive, disableMessageID, disableMessageTimestamp,
+                producerWindow, sendTimeout, onComplete)
     }
 
     public prop destination: Destination {

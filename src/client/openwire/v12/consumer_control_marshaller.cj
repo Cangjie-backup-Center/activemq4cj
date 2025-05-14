@@ -33,7 +33,7 @@ public class ConsumerControlMarshaller <: BaseCommandMarshaller {
     //                                                              [=========ActiveMQDestination=======]                       [=========ConsumerId================]
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(consumerControl) <- object as ConsumerControl) {
+        if (let Some(consumerControl) <- (object as ConsumerControl)) {
             super.looseMarshal(consumerControl, dataOut)
             looseMarshalNestedObject<ActiveMQDestination>(consumerControl.destination, dataOut)
             MarshallingSupport.putBool(consumerControl.close, dataOut)
@@ -46,7 +46,7 @@ public class ConsumerControlMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(consumerControl) <- data as ConsumerControl) {
+        if (let Some(consumerControl) <- (data as ConsumerControl)) {
             super.looseUnmarshal(consumerControl, dataIn)
             consumerControl.destination = looseUnmarsalNestedObject<ActiveMQDestination>(dataIn)
             consumerControl.close = MarshallingSupport.getBool(dataIn)
@@ -59,7 +59,7 @@ public class ConsumerControlMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(consumerControl) <- object as ConsumerControl) {
+        if (let Some(consumerControl) <- (object as ConsumerControl)) {
             super.tightMarshal(consumerControl, dataOut, bs)
             tightMarshalNestedObject<ActiveMQDestination>(consumerControl.destination, dataOut, bs)
             bs.writeBool(consumerControl.close)
@@ -72,7 +72,7 @@ public class ConsumerControlMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(consumerControl) <- data as ConsumerControl) {
+        if (let Some(consumerControl) <- (data as ConsumerControl)) {
             super.tightUnmarshal(consumerControl, dataIn, bs)
             consumerControl.destination = tightUnmarshalNestedObject<ActiveMQDestination>(dataIn, bs)
             consumerControl.close = bs.readBool()

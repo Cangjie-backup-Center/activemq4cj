@@ -53,7 +53,7 @@ public class BrokerId <: DataStructure {
         if (!(other is BrokerId)) {
             return false
         }
-        if (let Some(other) <- other as BrokerId) {
+        if (let Some(other) <- (other as BrokerId)) {
             if (this.valueVal != other.valueVal) {
                 return false
             }
@@ -65,7 +65,7 @@ public class BrokerId <: DataStructure {
         if (!(other is BrokerId)) {
             return true
         }
-        if (let Some(other) <- other as BrokerId) {
+        if (let Some(other) <- (other as BrokerId)) {
             if (this.valueVal != other.valueVal) {
                 return true
             }
@@ -222,7 +222,7 @@ public class BrokerInfo <: BaseCommand {
         if (!(other is BrokerInfo)) {
             return false
         }
-        if (let Some(other) <- other as BrokerInfo) {
+        if (let Some(other) <- (other as BrokerInfo)) {
             if (let Some(brokerId) <- this.brokerIdVal) {
                 if (let Some(otherBrokerId) <- other.brokerIdVal) {
                     if (brokerId != otherBrokerId) {
@@ -307,7 +307,7 @@ public class BrokerInfo <: BaseCommand {
         if (!(other is BrokerInfo)) {
             return true
         }
-        if (let Some(other) <- other as BrokerInfo) {
+        if (let Some(other) <- (other as BrokerInfo)) {
             if (let Some(brokerId) <- this.brokerIdVal) {
                 if (let Some(otherBrokerId) <- other.brokerIdVal) {
                     if (brokerId != otherBrokerId) {

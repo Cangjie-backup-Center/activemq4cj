@@ -31,7 +31,7 @@ public class ConnectionControlMarshaller <: BaseCommandMarshaller {
     // +------+------+-----------+------------------+-------+-------+--------------+--------+---------+----------------+------------+---------------------+-----------+    
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(connectionControl) <- object as ConnectionControl) {
+        if (let Some(connectionControl) <- (object as ConnectionControl)) {
             super.looseMarshal(connectionControl, dataOut)
             MarshallingSupport.putBool(connectionControl.close, dataOut)
             MarshallingSupport.putBool(connectionControl.exit, dataOut)
@@ -46,7 +46,7 @@ public class ConnectionControlMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(connectionControl) <- data as ConnectionControl) {
+        if (let Some(connectionControl) <- (data as ConnectionControl)) {
             super.looseUnmarshal(connectionControl, dataIn)
             connectionControl.close = MarshallingSupport.getBool(dataIn)
             connectionControl.exit = MarshallingSupport.getBool(dataIn)
@@ -61,7 +61,7 @@ public class ConnectionControlMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(connectionControl) <- object as ConnectionControl) {
+        if (let Some(connectionControl) <- (object as ConnectionControl)) {
             super.tightMarshal(connectionControl, dataOut, bs)
             bs.writeBool(connectionControl.close)
             bs.writeBool(connectionControl.exit)
@@ -76,7 +76,7 @@ public class ConnectionControlMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(connectionControl) <- data as ConnectionControl) {
+        if (let Some(connectionControl) <- (data as ConnectionControl)) {
             super.tightUnmarshal(connectionControl, dataIn, bs)
             connectionControl.close = bs.readBool()
             connectionControl.exit = bs.readBool()

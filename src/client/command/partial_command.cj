@@ -80,7 +80,7 @@ public open class PartialCommand <: Command {
         if (!(other is PartialCommand)) {
             return false
         }
-        if (let Some(other) <- other as PartialCommand) {
+        if (let Some(other) <- (other as PartialCommand)) {
             if (!checkEquals(other)) {
                 return false
             }
@@ -92,7 +92,7 @@ public open class PartialCommand <: Command {
         if (!(other is PartialCommand)) {
             return true
         }
-        if (let Some(other) <- other as PartialCommand) {
+        if (let Some(other) <- (other as PartialCommand)) {
             if (!checkEquals(other)) {
                 return true
             }
@@ -134,7 +134,7 @@ public class LastPartialCommand <: PartialCommand {
         if (!(other is LastPartialCommand)) {
             return false
         }
-        if (let Some(other) <- other as LastPartialCommand) {
+        if (let Some(other) <- (other as LastPartialCommand)) {
             if (!super.checkEquals(other)) {
                 return false
             }
@@ -146,7 +146,7 @@ public class LastPartialCommand <: PartialCommand {
         if (!(other is LastPartialCommand)) {
             return true
         }
-        if (let Some(other) <- other as LastPartialCommand) {
+        if (let Some(other) <- (other as LastPartialCommand)) {
             if (!super.checkEquals(other)) {
                 return true
             }

@@ -1,14 +1,29 @@
 [dependencies]
-  hyperion = {git = "https://gitcode.com/Cangjie-TPC/hyperion.git", branch = "master", version = "2.0.0"}
+  hyperion = {git = "https://gitcode.com/Cangjie-TPC/hyperion.git", branch = "Branch_cj0.60.5", version = "2.0.0"}
 
 [package]
-vendor = "Beijing Baolande Software Corporation"
-cjc-version ="0.53.4"
-compile-option ="-g -O0"
-description ="ActiveMQ Cangjie SDK Implementation"
-link-option =""
-name = "activemq4cj"
-output-type ="static"
-version ="0.1.0"
-package-configuration ={}
-scripts = {}
+  vendor = "Beijing Baolande Software Corporation"
+  cjc-version ="0.60.5"
+  compile-option ="-g -O0"
+  override-compile-option = "-Woff unused"
+  description ="ActiveMQ Cangjie SDK Implementation"
+  link-option =""
+  name = "activemq4cj"
+  output-type ="static"
+  version ="0.1.0"
+  package-configuration ={}
+  scripts = {}
+
+
+# 需要将stdx依赖路径添加到环境变量CANGJIE_STDX_PATH中
+
+[target]
+  [target.x86_64-unknown-linux-gnu]
+    [target.x86_64-unknown-linux-gnu.bin-dependencies]
+      path-option = ["${CANGJIE_STDX_PATH}"]
+  [target.x86_64-apple-darwin]
+    [target.x86_64-apple-darwin.bin-dependencies]
+      path-option = ["${CANGJIE_STDX_PATH}"]
+  [target.x86_64-w64-mingw32]
+    [target.x86_64-w64-mingw32.bin-dependencies]
+      path-option = ["${CANGJIE_STDX_PATH}"]

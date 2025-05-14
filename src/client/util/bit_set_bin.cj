@@ -78,9 +78,9 @@ public class BitSetBin {
             if (bin >= maxNumberOfBins) {
                 var overShoot = bin - maxNumberOfBins + 1
                 while (overShoot > 0) {
-                    list.popFirst()
+                    list.removeFirst()
                     firstIndex += BitSet.INT64_SIZE
-                    list.append(BitSet())
+                    list.addLast(BitSet())
                     overShoot--
                 }
 

@@ -31,9 +31,9 @@ public class ActiveMQSession <: ActiveMQDispatcher & Session {
     protected let connection: ActiveMQConnection
 
     private let producers: ConcurrentHashMap<ProducerId, ActiveMQMessageProducer> = ConcurrentHashMap<ProducerId, ActiveMQMessageProducer>(
-        )
+    )
     protected let consumers: ConcurrentHashMap<ConsumerId, ActiveMQMessageConsumer> = ConcurrentHashMap<ConsumerId, ActiveMQMessageConsumer>(
-        )
+    )
     private let sendMutex = Monitor()
 
     private var started: AtomicBool = AtomicBool(false)
@@ -434,7 +434,7 @@ public class ActiveMQSession <: ActiveMQDispatcher & Session {
             msg.connection = connection
 
             //消息设置为只读
-            if (let Some(msg) <- msg as ActiveMQMessage) {
+            if (let Some(msg) <- (msg as ActiveMQMessage)) {
                 msg.onSend()
             }
 
@@ -443,8 +443,8 @@ public class ActiveMQSession <: ActiveMQDispatcher & Session {
             }
 
             //异步发送，异步发送会返回producerAck，通过producerAck对生产者进行流量控制
-            if (onComplete.isNone() && sendTimeout <= 0 && !msg.responseRequired && !connection.alwaysSyncSend && (!msg.
-                persistent || connection.useAsyncSend || txid.isSome())) {
+            if (onComplete.isNone() && sendTimeout <= 0 && !msg.responseRequired && !connection.alwaysSyncSend && (!msg
+                .persistent || connection.useAsyncSend || txid.isSome())) {
                 this.connection.asyncSendPacket(msg)
                 if (let Some(producerWindow) <- producerWindow) {
                     producerWindow.increaseUsage(msg.getSize())
@@ -473,7 +473,7 @@ public class ActiveMQSession <: ActiveMQDispatcher & Session {
     public override func createTemporaryQueue(): TemporaryQueue {
         checkClosed()
         let temporaryDestination = connection.createTempDestination(false)
-        if (let Some(temporaryQueue) <- temporaryDestination as TemporaryQueue) {
+        if (let Some(temporaryQueue) <- (temporaryDestination as TemporaryQueue)) {
             return temporaryQueue
         }
         throw ActiveMQException("Failed to create TemporaryQueue")
@@ -482,7 +482,7 @@ public class ActiveMQSession <: ActiveMQDispatcher & Session {
     public override func createTemporaryTopic(): TemporaryTopic {
         checkClosed()
         let temporaryDestination = connection.createTempDestination(true)
-        if (let Some(temporaryTopic) <- temporaryDestination as TemporaryTopic) {
+        if (let Some(temporaryTopic) <- (temporaryDestination as TemporaryTopic)) {
             return temporaryTopic
         }
         throw ActiveMQException("Failed to create TemporaryQueue")
@@ -725,7 +725,7 @@ public class ActiveMQSession <: ActiveMQDispatcher & Session {
         if (!(other is ActiveMQSession)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQSession) {
+        if (let Some(other) <- (other as ActiveMQSession)) {
             if (this.sessionInfo != other.sessionInfo) {
                 return false
             }
@@ -737,7 +737,7 @@ public class ActiveMQSession <: ActiveMQDispatcher & Session {
         if (!(other is ActiveMQSession)) {
             return true
         }
-        if (let Some(other) <- other as ActiveMQSession) {
+        if (let Some(other) <- (other as ActiveMQSession)) {
             if (this.sessionInfo != other.sessionInfo) {
                 return true
             }
