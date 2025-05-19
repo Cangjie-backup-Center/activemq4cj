@@ -32,6 +32,7 @@ internal import std.collection.LinkedList
 internal import std.convert.Parsable
 internal import std.math.max
 internal import std.io.IOException
+@When[os == "Linux"]
 internal import std.os.posix.gethostname
 internal import std.random.Random
 internal import std.reflect.*
