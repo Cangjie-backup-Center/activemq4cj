@@ -41,7 +41,7 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
 
     public func enqueueFirst(message: MessageDispatch): Unit {
         synchronized(monitor) {
-            this.list.addLast(message)
+            this.list.addFirst(message)
             monitor.notify()
         }
     }

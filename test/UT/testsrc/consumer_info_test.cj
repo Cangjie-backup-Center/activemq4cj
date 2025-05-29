@@ -39,7 +39,7 @@ public class ConsumerInfoTest {
         connection.start()
         connection.createSession()
         let expected: DataStructure = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.syncSendPacket(command)
         }
         let format = format.getOrThrow()

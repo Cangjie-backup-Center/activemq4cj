@@ -41,7 +41,7 @@ public class CJMSProducerTest {
                 try (consumer = session.createConsumer(destination)) {
                     let message = consumer.receive(Duration.millisecond * 1000)
                     if (let Some(message) <- message) {
-                        if (let Some(textMessage) <- message as TextMessage) {
+                        if (let Some(textMessage) <- (message as TextMessage)) {
                             @Assert(textMessage.text == Some(text))
                         }
                     }
@@ -69,8 +69,8 @@ public class CJMSProducerTest {
             connection.start()
             let message = consumer.receive(Duration.millisecond * 1000)
             if (let Some(message) <- message) {
-                if (let Some(bytesMessage) <- message as BytesMessage) {
-                    var array = Array<Byte>(s.size, item: 0)
+                if (let Some(bytesMessage) <- (message as BytesMessage)) {
+                    var array = Array<Byte>(s.size, repeat: 0)
                     bytesMessage.readBytes(array)
                     @Assert(String.fromUtf8(array), s)
                 }
@@ -97,7 +97,7 @@ public class CJMSProducerTest {
             connection.start()
             let message = consumer.receive(Duration.millisecond * 1000)
             if (let Some(message) <- message) {
-                if (let Some(objectMessage) <- message as ObjectMessage) {
+                if (let Some(objectMessage) <- (message as ObjectMessage)) {
                     if (let Some(dm) <- objectMessage.object) {
                         @Assert(Person.deserialize(dm) is Person)
                     } else {
@@ -115,19 +115,17 @@ public class CJMSProducerTest {
         let destination = ActiveMQQueue("testCJMSProducerSend")
         let replyTo = ActiveMQQueue("testReplyTo")
 
-        var producer: CJMSProducer
-        try (context = factory.createContext(AcknowledgeMode.AUTO_ACKNOWLEDGE)) {
-            producer = context.createProducer()
-            producer.setCJMSReplyTo(replyTo)
-            producer.setCJMSCorrelationID("correlationId")
-            producer.setCJMSType("groupA")
-            producer.setDisableMessageTimestamp(true)
-            producer.setTimeToLive(100000)
+        var context = factory.createContext(AcknowledgeMode.AUTO_ACKNOWLEDGE)
+        var producer = context.createProducer()
+        producer.setCJMSReplyTo(replyTo)
+        producer.setCJMSCorrelationID("correlationId")
+        producer.setCJMSType("groupA")
+        producer.setDisableMessageTimestamp(true)
+        producer.setTimeToLive(100000)
 
-            var map: HashMap<String, Any> = HashMap<String, Any>()
-            map.put("foo", "bar")
-            producer.send(destination, map)
-        }
+        var map: HashMap<String, Any> = HashMap<String, Any>()
+        map.add("foo", "bar")
+        producer.send(destination, map)
 
         try (connection = factory.createConnection()) {
             let session = connection.createSession(AcknowledgeMode.AUTO_ACKNOWLEDGE)
@@ -136,8 +134,8 @@ public class CJMSProducerTest {
             connection.start()
             let message = consumer.receive(Duration.millisecond * 1000)
             if (let Some(message) <- message) {
-                if (let Some(mapMessage) <- message as MapMessage) {
-                    if (let Some(queue) <- mapMessage.getCJMSReplyTo().getOrThrow() as Queue) {
+                if (let Some(mapMessage) <- (message as MapMessage)) {
+                    if (let Some(queue) <- (mapMessage.getCJMSReplyTo().getOrThrow() as Queue)) {
                         @Assert(queue.getQueueName(), replyTo.name)
                     } else {
                         @Assert(false)
@@ -147,6 +145,8 @@ public class CJMSProducerTest {
                     @Assert(mapMessage.getString("foo"), "bar")
                 }
             }
+        } finally {
+            context.close()
         }
     }
 

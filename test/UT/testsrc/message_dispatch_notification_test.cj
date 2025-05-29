@@ -45,11 +45,11 @@ public class MessageDispatchNotificationTest {
         let producer = session.createProducer(destination)
         let message = session.createTextMessage("text")
         producer.send(message)
-        if (let Some(message) <- message as ActiveMQTextMessage) {
+        if (let Some(message) <- (message as ActiveMQTextMessage)) {
             this.messageId = message.messageId
         }
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.syncSendPacket(command)
         }
         let format = format.getOrThrow()
@@ -72,7 +72,7 @@ public class MessageDispatchNotificationTest {
     public func createConsumerId(): ?ConsumerId {
         let session = connection.getOrThrow().createSession()
         let consumer = session.createConsumer(destination)
-        if (let Some(consumer) <- consumer as ActiveMQMessageConsumer) {
+        if (let Some(consumer) <- (consumer as ActiveMQMessageConsumer)) {
             return consumer.consumerId
         }
         return None

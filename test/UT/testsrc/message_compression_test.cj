@@ -61,7 +61,7 @@ public class MessageCompressionTest {
         sendTestBytesMessage(factory, TEXT)
         var message = receiveTestBytesMessage(factory).getOrThrow()
         var compressedSize = message.content.getOrThrow().size
-        var bytes = Array<Byte>(TEXT.size, item: 0)
+        var bytes = Array<Byte>(TEXT.size, repeat: 0)
         message.readBytes(bytes)
 
         var rcvString = String.fromUtf8(bytes)

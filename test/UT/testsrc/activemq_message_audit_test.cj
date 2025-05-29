@@ -59,7 +59,7 @@ public class ActiveMQMessageAuditTest {
         var list: LinkedList<String> = LinkedList<String>()
         for (i in 0..count) {
             var id: String = idGenerator.generateId()
-            list.append(id)
+            list.addLast(id)
             @Assert(!audit.isDuplicate(id))
         }
 
@@ -86,7 +86,7 @@ public class ActiveMQMessageAuditTest {
             id.producerSequenceId = i
             var msg: ActiveMQMessage = ActiveMQMessage()
             msg.messageId = id
-            list.append(msg)
+            list.addLast(msg)
             @Assert(!audit.isDuplicate(msg))
         }
 
@@ -111,7 +111,7 @@ public class ActiveMQMessageAuditTest {
                 @Assert(audit.isInOrder(id))
             }
             if (i > 1 && i % 2 != 0) {
-                list.append(id)
+                list.addLast(id)
             }
         }
         for (id in list) {

@@ -38,7 +38,7 @@ public class JournalQueueAckTest {
     @TestCase
     public func testMarshallAndUnmarshallIsTheSame() {
         let expected = createObject()
-        if (let Some(baseCommand) <- expected as BaseCommand) {
+        if (let Some(baseCommand) <- (expected as BaseCommand)) {
             connection.getOrThrow().syncSendPacket(baseCommand)
         }
         let format = format.getOrThrow()
@@ -64,7 +64,7 @@ public class JournalQueueAckTest {
         let messageDispatch = MessageDispatch()
         let session = connection.getOrThrow().createSession()
         let consumer = session.createConsumer(destination)
-        if (let Some(consumer) <- consumer as ActiveMQMessageConsumer) {
+        if (let Some(consumer) <- (consumer as ActiveMQMessageConsumer)) {
             messageDispatch.consumerId = consumer.consumerId
         }
         messageDispatch.destination = destination

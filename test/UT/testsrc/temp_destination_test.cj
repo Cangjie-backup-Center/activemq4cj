@@ -107,7 +107,7 @@ public class TempDestinationTest {
             var producer = session.createProducer(queue)
             producer.deliveryMode = DeliveryMode.NON_PERSISTENT
 
-            var data = Array<Byte>(dataSize, item: 0)
+            var data = Array<Byte>(dataSize, repeat: 0)
             for (i in 0..count) {
                 var message = session.createBytesMessage()
                 message.writeBytes(data)
@@ -263,7 +263,7 @@ public class TempDestinationTest {
             connection.start()
 
             for (i in 0..25) {
-                listTempQueues.append(session.createTemporaryQueue())
+                listTempQueues.addLast(session.createTemporaryQueue())
             }
         }
     }

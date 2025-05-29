@@ -447,9 +447,9 @@ public class DestinationMapTest {
     protected func assertMapValue(destinationName: String, expected1: String, expected2: String, expected3: String) {
         let destination = createDestination(destinationName)
         let list = ArrayList<String>()
-        list.append(expected1)
-        list.append(expected2)
-        list.append(expected3)
+        list.add(expected1)
+        list.add(expected2)
+        list.add(expected3)
         assertMapValue(destination, list)
     }
 
@@ -457,10 +457,10 @@ public class DestinationMapTest {
         expected4: String) {
         let destination = createDestination(destinationName)
         let list = ArrayList<String>()
-        list.append(expected1)
-        list.append(expected2)
-        list.append(expected3)
-        list.append(expected4)
+        list.add(expected1)
+        list.add(expected2)
+        list.add(expected3)
+        list.add(expected4)
         assertMapValue(destination, list)
     }
 
@@ -468,11 +468,11 @@ public class DestinationMapTest {
         expected4: String, expected5: String) {
         let destination = createDestination(destinationName)
         let list = ArrayList<String>()
-        list.append(expected1)
-        list.append(expected2)
-        list.append(expected3)
-        list.append(expected4)
-        list.append(expected5)
+        list.add(expected1)
+        list.add(expected2)
+        list.add(expected3)
+        list.add(expected4)
+        list.add(expected5)
         assertMapValue(destination, list)
     }
 
@@ -480,20 +480,20 @@ public class DestinationMapTest {
         expected4: String, expected5: String, expected6: String) {
         let destination = createDestination(destinationName)
         let list = ArrayList<String>()
-        list.append(expected1)
-        list.append(expected2)
-        list.append(expected3)
-        list.append(expected4)
-        list.append(expected5)
-        list.append(expected6)
+        list.add(expected1)
+        list.add(expected2)
+        list.add(expected3)
+        list.add(expected4)
+        list.add(expected5)
+        list.add(expected6)
         assertMapValue(destination, list)
     }
 
     protected func assertMapValue(destinationName: String, expected1: String, expected2: String) {
         let destination = createDestination(destinationName)
         let list = ArrayList<String>()
-        list.append(expected1)
-        list.append(expected2)
+        list.add(expected1)
+        list.add(expected2)
         assertMapValue(destination, list)
     }
 
@@ -503,7 +503,7 @@ public class DestinationMapTest {
         let actualArray = actualSet.toArray()
         let valueList = ArrayList<String>(actualArray.size)
         for (entry in actualArray) {
-            valueList.append(entry.getValue())
+            valueList.add(entry.getValue())
         }
         valueList.sort(stable: true)
         @Assert(valueList == expected)

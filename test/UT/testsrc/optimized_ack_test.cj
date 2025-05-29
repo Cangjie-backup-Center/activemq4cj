@@ -34,7 +34,7 @@ public class OptimizedAckTest {
 
         var connectionFactory = ActiveMQConnectionFactory(brokerURL)
         var conn = connectionFactory.createConnection()
-        if (let Some(activemqConn) <- conn as ActiveMQConnection) {
+        if (let Some(activemqConn) <- (conn as ActiveMQConnection)) {
             activemqConn.optimizeAcknowledge = true
             activemqConn.optimizeAcknowledgeTimeOut = 0
 

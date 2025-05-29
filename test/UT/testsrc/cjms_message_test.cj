@@ -50,7 +50,7 @@ public class CJMSMessageTest {
         @Assert(message.isSome())
 
         if (let Some(message) <- message) {
-            if (let Some(textMessage) <- message as TextMessage) {
+            if (let Some(textMessage) <- (message as TextMessage)) {
                 @Assert("hello, Cangjie", textMessage.text)
             }
         }
@@ -88,7 +88,7 @@ public class CJMSMessageTest {
         @Assert(message.isSome())
 
         if (let Some(message) <- message) {
-            if (let Some(bytesMessage) <- message as BytesMessage) {
+            if (let Some(bytesMessage) <- (message as BytesMessage)) {
                 @Assert(false, bytesMessage.readBool())
                 @Assert(8, bytesMessage.readByte())
                 @Assert(16, bytesMessage.readInt16())
@@ -101,7 +101,7 @@ public class CJMSMessageTest {
                 @Assert(3.2, bytesMessage.readFloat32())
                 @Assert(6.4, bytesMessage.readFloat64())
                 @Assert("Cangjie", bytesMessage.readString())
-                let c = Array<Byte>(b.size, item: 0)
+                let c = Array<Byte>(b.size, repeat: 0)
                 bytesMessage.readBytes(c)
                 @Assert(b, c)
             }
@@ -130,7 +130,7 @@ public class CJMSMessageTest {
         @Assert(message.isSome())
 
         if (let Some(message) <- message) {
-            if (let Some(bytesMessage) <- message as BytesMessage) {
+            if (let Some(bytesMessage) <- (message as BytesMessage)) {
                 @Assert(16, bytesMessage.getBodyLength())
             }
         }
@@ -146,9 +146,9 @@ public class CJMSMessageTest {
         let consumer = session.createConsumer(destination)
         let producer = session.createProducer(destination)
 
-        if (let Some(session) <- session as ActiveMQSession) {
+        if (let Some(session) <- (session as ActiveMQSession)) {
             let blobMessage = session.createBlobMessage()
-            if (let Some(message) <- blobMessage as ActiveMQBlobMessage) {
+            if (let Some(message) <- (blobMessage as ActiveMQBlobMessage)) {
                 message.remoteBlobUrl = "http://foo.bar.com"
             }
             producer.send(blobMessage)
@@ -158,7 +158,7 @@ public class CJMSMessageTest {
         @Assert(message.isSome())
 
         if (let Some(message) <- message) {
-            if (let Some(blobMessage) <- message as BlobMessage) {
+            if (let Some(blobMessage) <- (message as BlobMessage)) {
                 let url = blobMessage.getURL()
                 @Assert(url.isSome())
                 if (let Some(url) <- url) {
@@ -188,7 +188,7 @@ public class CJMSMessageTest {
         @Assert(message.isSome())
 
         if (let Some(message) <- message) {
-            if (let Some(objectMessage) <- message as ObjectMessage) {
+            if (let Some(objectMessage) <- (message as ObjectMessage)) {
                 let dm = objectMessage.object
                 @Assert(dm.isSome())
                 if (let Some(dm) <- dm) {
@@ -231,7 +231,7 @@ public class CJMSMessageTest {
         @Assert(message.isSome())
 
         if (let Some(message) <- message) {
-            if (let Some(streamMessage) <- message as StreamMessage) {
+            if (let Some(streamMessage) <- (message as StreamMessage)) {
                 @Assert(false, streamMessage.readBool())
                 @Assert(8, streamMessage.readByte())
                 @Assert(16, streamMessage.readInt16())
@@ -244,7 +244,7 @@ public class CJMSMessageTest {
                 @Assert(3.2, streamMessage.readFloat32())
                 @Assert(6.4, streamMessage.readFloat64())
                 @Assert("Cangjie", streamMessage.readString())
-                let c = Array<Byte>(b.size, item: 0)
+                let c = Array<Byte>(b.size, repeat: 0)
                 streamMessage.readBytes(c)
                 @Assert(b, c)
             }
@@ -284,7 +284,7 @@ public class CJMSMessageTest {
         @Assert(message.isSome())
 
         if (let Some(message) <- message) {
-            if (let Some(mapMessage) <- message as MapMessage) {
+            if (let Some(mapMessage) <- (message as MapMessage)) {
                 @Assert(true, mapMessage.getBool("flag"))
                 @Assert(12, mapMessage.getByte("byte"))
                 @Assert(8, mapMessage.getInt8("i8"))
@@ -330,7 +330,7 @@ public class CJMSMessageTest {
         @Assert(message.isSome())
 
         if (let Some(message) <- message) {
-            if (let Some(msg) <- message as CJMSMessage) {
+            if (let Some(msg) <- (message as CJMSMessage)) {
                 @Assert(false, msg.getBoolProperty("b"))
                 @Assert(9, msg.getByteProperty("byte"))
                 @Assert(16, msg.getInt16Property("i16"))

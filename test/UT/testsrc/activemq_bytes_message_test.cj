@@ -38,7 +38,7 @@ public class ActiveMQBytesMessageTest {
     @TestCase
     public func testMarshallAndUnmarshallIsTheSame() {
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.getOrThrow().syncSendPacket(command)
         }
         let format = format.getOrThrow()
@@ -240,7 +240,7 @@ public class ActiveMQBytesMessageTest {
         msg.writeBytes(array)
         msg.reset()
 
-        var test = Array<Byte>(array.size, item: 0)
+        var test = Array<Byte>(array.size, repeat: 0)
         msg.readBytes(test)
         @Assert(test, array)
     }
@@ -317,8 +317,8 @@ public class ActiveMQBytesMessageTest {
             message.writeBool(true)
             message.writeByte(UInt8(1))
             message.writeByte(UInt8(1))
-            message.writeBytes(Array<Byte>(1, item: 0))
-            message.writeBytes(Array<Byte>(2, item: 0))
+            message.writeBytes(Array<Byte>(1, repeat: 0))
+            message.writeBytes(Array<Byte>(2, repeat: 0))
             message.writeChar(r'a')
             message.writeFloat64(1.5)
             message.writeFloat32(Float32(1.5))
@@ -338,8 +338,8 @@ public class ActiveMQBytesMessageTest {
             message.readBool()
             message.readByte()
             message.readByte()
-            message.readBytes(Array<Byte>(1, item: 0))
-            message.readBytes(Array<Byte>(2, item: 0))
+            message.readBytes(Array<Byte>(1, repeat: 0))
+            message.readBytes(Array<Byte>(2, repeat: 0))
             message.readChar()
             message.readFloat64()
             message.readFloat32()
@@ -368,14 +368,14 @@ public class ActiveMQBytesMessageTest {
         }
 
         try {
-            message.writeBytes(Array<Byte>(1, item: 0))
+            message.writeBytes(Array<Byte>(1, repeat: 0))
             @Assert(false)
         } catch (mnwe: MessageNotWriteableException) {
             @Assert(true)
         }
 
         try {
-            message.writeBytes(Array<Byte>(2, item: 0))
+            message.writeBytes(Array<Byte>(2, repeat: 0))
             @Assert(false)
         } catch (mnwe: MessageNotWriteableException) {
             @Assert(true)
@@ -439,8 +439,8 @@ public class ActiveMQBytesMessageTest {
             message.writeBool(true)
             message.writeByte(UInt8(1))
             message.writeByte(UInt8(1))
-            message.writeBytes(Array<Byte>(1, item: 0))
-            message.writeBytes(Array<Byte>(2, item: 0))
+            message.writeBytes(Array<Byte>(1, repeat: 0))
+            message.writeBytes(Array<Byte>(2, repeat: 0))
             message.writeChar(r'a')
             message.writeFloat64(1.5)
             message.writeFloat32(Float32(1.5))
@@ -472,13 +472,13 @@ public class ActiveMQBytesMessageTest {
         }
 
         try {
-            message.readBytes(Array<Byte>(1, item: 0))
+            message.readBytes(Array<Byte>(1, repeat: 0))
             @Assert(false)
         } catch (e: MessageNotReadableException) {
         }
 
         try {
-            message.readBytes(Array<Byte>(2, item: 0))
+            message.readBytes(Array<Byte>(2, repeat: 0))
             @Assert(false)
         } catch (e: MessageNotReadableException) {
         }

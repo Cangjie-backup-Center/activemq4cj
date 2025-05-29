@@ -36,7 +36,7 @@ public class BrokerInfoTest {
     @TestCase
     public func testMarshallAndUnmarshallIsTheSame() {
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.getOrThrow().syncSendPacket(command)
         }
         let format = format.getOrThrow()
@@ -60,7 +60,7 @@ public class BrokerInfoTest {
         brokerInfo.connectionId = 1
         brokerInfo.brokerUploadUrl = "BrokerUploadUrl:5"
         brokerInfo.networkProperties = "NetworkProperties:6"
-        let value: Array<BrokerInfo> = Array<BrokerInfo>(1, item: BrokerInfo())
+        let value: Array<BrokerInfo> = Array<BrokerInfo>(1, repeat: BrokerInfo())
         for (i in 0..value.size) {
             value[i] = BrokerInfo()
         }

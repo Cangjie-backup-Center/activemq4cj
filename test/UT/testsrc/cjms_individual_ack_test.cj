@@ -97,7 +97,7 @@ public class CJMSIndividualAckTest {
             msg = consumer.receive(Duration.millisecond * 1000)
             @Assert(msg.isSome())
             if (let Some(msg) <- msg) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(msg1.text, textMsg.text)
                 } else {
                     @Assert(false)
@@ -107,7 +107,7 @@ public class CJMSIndividualAckTest {
             msg = consumer.receive(Duration.millisecond * 1000)
             @Assert(msg.isSome())
             if (let Some(msg) <- msg) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(msg2.text, textMsg.text)
                 } else {
                     @Assert(false)

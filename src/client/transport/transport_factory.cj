@@ -91,21 +91,21 @@ public abstract class TransportFactory {
 
     protected func createWireFormatFactory(options: HashMap<String, ?String>): WireFormatFactory {
         let wff: OpenWireFormatFactory = OpenWireFormatFactory()
-        //设置参数
-        IntrospectionSupport.setProperties(wff, TypeConversionSupport.convertMap<String>(options))
         //由于反射尚不支持enum类型，所以所有的option类型的变量手动设置
-        if (let Some(host) <- options.get("host")) {
+        if (let Some(host) <- options.remove("host")) {
             wff.host = host
         }
-        if (let Some(providerName) <- options.get("providerName")) {
+        if (let Some(providerName) <- options.remove("providerName")) {
             wff.providerName = providerName
         }
-        if (let Some(platformDetails) <- options.get("platformDetails")) {
+        if (let Some(platformDetails) <- options.remove("platformDetails")) {
             wff.platformDetails = platformDetails
         }
-        if (let Some(providerVersion) <- options.get("providerVersion")) {
+        if (let Some(providerVersion) <- options.remove("providerVersion")) {
             wff.providerVersion = providerVersion
         }
+        //设置参数
+        IntrospectionSupport.setProperties(wff, TypeConversionSupport.convertMap<String>(options))
         return wff
     }
 

@@ -39,7 +39,7 @@ public class TransactionInfoTest {
         //不调用start方法，Broker会出现Context is null异常
         connection.start()
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.syncSendPacket(command)
         }
         let format = format.getOrThrow()

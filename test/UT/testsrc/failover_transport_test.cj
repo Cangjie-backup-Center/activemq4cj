@@ -28,12 +28,13 @@ public class FailoverTransportTest {
     public func testReconnectUnlimited(): Unit {
         var transport = TransportFactory.connect(
             URL.parse(
-            "failover:(tcp://localhost:161617)?useExponentialBackOff=false&reconnectDelay=0&initialReconnectDelay=0"))
+                "failover:(tcp://localhost:161617)?useExponentialBackOff=false&reconnectDelay=0&initialReconnectDelay=0"
+            ))
         transport.transportListener = DefaultTransportListener()
         transport.start()
 
         var target = transport.narrow(TypeInfo.of<FailoverTransport>())
-        if (let Some(ft) <- target as FailoverTransport) {
+        if (let Some(ft) <- (target as FailoverTransport)) {
             while (ft.connectFailures < 1024) {
                 //do nothing
             }
@@ -46,11 +47,11 @@ public class FailoverTransportTest {
     public func testTransportOptions(): Unit {
         var transport = TransportFactory.connect(
             URL.parse(
-            "failover:(tcp://localhost:161617)?priorityBackup=true&warnAfterReconnectAttempts=20&updateURIsSupported=false&trackMessages=true&startupMaxReconnectAttempts=3&backup=true&maxReconnectAttempts=5&maxReconnectDelay=20000&randomize=false&reconnectDelayExponent=3.0&reconnectSupported=false&useExponentialBackOff=false&reconnectDelay=0&initialReconnectDelay=60&maxCacheSize=4096"
-        ))
+                "failover:(tcp://localhost:161617)?priorityBackup=true&warnAfterReconnectAttempts=20&updateURIsSupported=false&trackMessages=true&startupMaxReconnectAttempts=3&backup=true&maxReconnectAttempts=5&maxReconnectDelay=20000&randomize=false&reconnectDelayExponent=3.0&reconnectSupported=false&useExponentialBackOff=false&reconnectDelay=0&initialReconnectDelay=60&maxCacheSize=4096"
+            ))
 
         var target = transport.narrow(TypeInfo.of<FailoverTransport>())
-        if (let Some(ft) <- target as FailoverTransport) {
+        if (let Some(ft) <- (target as FailoverTransport)) {
             @Assert(true, ft.backup)
             @Assert(60, ft.initialReconnectDelay)
             @Assert(4096, ft.maxCacheSize)
@@ -76,7 +77,7 @@ public class FailoverTransportTest {
         transport.start()
 
         var target = transport.narrow(TypeInfo.of<FailoverTransport>())
-        if (let Some(ft) <- target as FailoverTransport) {
+        if (let Some(ft) <- (target as FailoverTransport)) {
             try {
                 ft.oneway(ActiveMQTextMessage())
             } catch (ex: TransportException) {
@@ -95,7 +96,7 @@ public class FailoverTransportTest {
         sleep(Duration.millisecond * 200)
 
         var target = transport.narrow(TypeInfo.of<FailoverTransport>())
-        if (let Some(ft) <- target as FailoverTransport) {
+        if (let Some(ft) <- (target as FailoverTransport)) {
             ft.add(false, ["tcp://localhost:61617", "tcp://localhost:61618"])
         }
         transport.stop()
@@ -110,7 +111,7 @@ public class FailoverTransportTest {
         sleep(Duration.millisecond * 200)
 
         var target = transport.narrow(TypeInfo.of<FailoverTransport>())
-        if (let Some(ft) <- target as FailoverTransport) {
+        if (let Some(ft) <- (target as FailoverTransport)) {
             @Assert(5, ft.connectFailures)
         }
         transport.stop()
@@ -120,14 +121,14 @@ public class FailoverTransportTest {
     public func testBackupsAreCreated(): Unit {
         var transport = TransportFactory.connect(
             URL.parse(
-            "failover:(tcp://127.0.0.0:61616,tcp://127.0.0.1:61617)?randomize=false&backup=true&backupPoolSize=2"))
+                "failover:(tcp://127.0.0.0:61616,tcp://127.0.0.1:61617)?randomize=false&backup=true&backupPoolSize=2"))
         transport.transportListener = DefaultTransportListener()
         transport.start()
 
         sleep(Duration.millisecond * 200)
 
         var target = transport.narrow(TypeInfo.of<FailoverTransport>())
-        if (let Some(ft) <- target as FailoverTransport) {
+        if (let Some(ft) <- (target as FailoverTransport)) {
             @Assert(ft.backup)
             @Assert(ft.backupPoolSize, 2)
             @Assert(ft.getCurrentBackupSize(),1)
@@ -145,8 +146,7 @@ public class FailoverTransportTest {
 
     @TestCase
     public func testUpdateURIsViaFile(): Unit {
-        var updateFile = File("/home/projects/activemqForCJ/test/UT/testsrc/updateURIsFile.txt",
-            OpenOption.CreateOrAppend)
+        var updateFile = File(Path("testsrc/updateURIsFile.txt"), OpenMode.Read)
 
         let connectionFactory = ActiveMQConnectionFactory("admin", "admin",
             "failover:()?updateURIsURL=${updateFile.info.path}")
@@ -164,7 +164,7 @@ public class FailoverTransportTest {
 
                     let message = consumer.receive()
                     if (let Some(msg) <- message) {
-                        if (let Some(msg) <- msg as ActiveMQTextMessage) {
+                        if (let Some(msg) <- (msg as ActiveMQTextMessage)) {
                             @Assert(msg.text, text)
                         }
                     }

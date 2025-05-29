@@ -25,7 +25,7 @@ package object_message_samples
 internal import activemq4cj.client.*
 internal import activemq4cj.client.command.*
 internal import activemq4cj.cjms.*
-internal import serialization.serialization.*
+internal import stdx.serialization.serialization.*
 
 main(): Unit {
     let connectionFactory = ActiveMQConnectionFactory("admin", "admin", "tcp://127.0.0.1:61616")

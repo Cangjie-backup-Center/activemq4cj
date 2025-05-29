@@ -93,7 +93,7 @@ public class CJMSSessionRecoverTest {
     private func doTestAsynchRecover(dest: Destination): Unit {
         let connection = connection.getOrThrow()
         let session = connection.createSession(false, AcknowledgeMode.CLIENT_ACKNOWLEDGE)
-        let errorMessage: Array<String> = Array<String>(1, item: "")
+        let errorMessage: Array<String> = Array<String>(1, repeat: "")
         let doneCountDown = SyncCounter(1)
 
         var consumer = session.createConsumer(dest)
@@ -119,7 +119,7 @@ public class CJMSSessionRecoverTest {
     private func doTestAsynchRecoverWithAutoAck(dest: Destination) {
         let connection = connection.getOrThrow()
         let session = connection.createSession(false, AcknowledgeMode.AUTO_ACKNOWLEDGE)
-        let errorMessage: Array<String> = Array<String>(1, item: "")
+        let errorMessage: Array<String> = Array<String>(1, repeat: "")
         let doneCountDown = SyncCounter(1)
 
         var consumer = session.createConsumer(dest)

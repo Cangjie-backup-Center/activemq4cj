@@ -38,7 +38,7 @@ public class ActiveMQStreamMessageTest {
     @TestCase
     public func testMarshallAndUnmarshallIsTheSame() {
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.getOrThrow().syncSendPacket(command)
         }
         let format = format.getOrThrow()
@@ -163,7 +163,7 @@ public class ActiveMQStreamMessageTest {
 
             msg.reset()
             try {
-                msg.readBytes(Array<Byte>(1, item: 0))
+                msg.readBytes(Array<Byte>(1, repeat: 0))
                 @Assert(false)
             } catch (mfe: MessageFormatException) {
             }
@@ -226,7 +226,7 @@ public class ActiveMQStreamMessageTest {
 
             msg.reset()
             try {
-                msg.readBytes(Array<Byte>(1, item: 0))
+                msg.readBytes(Array<Byte>(1, repeat: 0))
                 @Assert(false)
             } catch (mfe: MessageFormatException) {
             }
@@ -319,7 +319,7 @@ public class ActiveMQStreamMessageTest {
 
             msg.reset()
             try {
-                msg.readBytes(Array<Byte>(1, item: 0))
+                msg.readBytes(Array<Byte>(1, repeat: 0))
                 @Assert(false)
             } catch (mfe: MessageFormatException) {
             }
@@ -410,7 +410,7 @@ public class ActiveMQStreamMessageTest {
 
             msg.reset()
             try {
-                msg.readBytes(Array<Byte>(1, item: 0))
+                msg.readBytes(Array<Byte>(1, repeat: 0))
                 @Assert(false)
             } catch (mfe: MessageFormatException) {
             }
@@ -479,7 +479,7 @@ public class ActiveMQStreamMessageTest {
 
             msg.reset()
             try {
-                msg.readBytes(Array<Byte>(1, item: 0))
+                msg.readBytes(Array<Byte>(1, repeat: 0))
                 @Assert(false)
             } catch (mfe: MessageFormatException) {
             }
@@ -569,7 +569,7 @@ public class ActiveMQStreamMessageTest {
 
             msg.reset()
             try {
-                msg.readBytes(Array<Byte>(1, item: 0))
+                msg.readBytes(Array<Byte>(1, repeat: 0))
                 @Assert(false)
             } catch (mfe: MessageFormatException) {
             }
@@ -648,7 +648,7 @@ public class ActiveMQStreamMessageTest {
             }
             msg.reset()
             try {
-                msg.readBytes(Array<Byte>(1, item: 0))
+                msg.readBytes(Array<Byte>(1, repeat: 0))
                 @Assert(false)
             } catch (mfe: MessageFormatException) {
             }
@@ -711,7 +711,7 @@ public class ActiveMQStreamMessageTest {
             }
             msg.reset()
             try {
-                msg.readBytes(Array<Byte>(1, item: 0))
+                msg.readBytes(Array<Byte>(1, repeat: 0))
                 @Assert(false)
             } catch (mfe: MessageFormatException) {
             }
@@ -769,7 +769,7 @@ public class ActiveMQStreamMessageTest {
             msg.writeString("777")
             msg.reset()
             try {
-                msg.readBytes(Array<Byte>(3, item: 0))
+                msg.readBytes(Array<Byte>(3, repeat: 0))
                 @Assert(false)
             } catch (e: MessageFormatException) {
             }
@@ -800,14 +800,14 @@ public class ActiveMQStreamMessageTest {
     public func testReadBytes() {
         var msg = ActiveMQStreamMessage()
         try {
-            var test = Array<Byte>(50, item: 0)
+            var test = Array<Byte>(50, repeat: 0)
             for (i in 0..test.size) {
                 test[i] = UInt8(i)
             }
             msg.writeBytes(test)
             msg.reset()
 
-            var valid = Array<Byte>(test.size, item: 0)
+            var valid = Array<Byte>(test.size, repeat: 0)
             msg.readBytes(valid)
             for (i in 0..valid.size) {
                 @Assert(valid[i] == test[i])
@@ -947,7 +947,7 @@ public class ActiveMQStreamMessageTest {
             @Assert(msg.readObject() as Rune == Some(testChar))
             msg.clearBody()
 
-            var data = Array<Byte>(50, item: 0)
+            var data = Array<Byte>(50, repeat: 0)
             for (i in 0..data.size) {
                 data[i] = UInt8(i)
             }
@@ -1016,8 +1016,8 @@ public class ActiveMQStreamMessageTest {
         try {
             message.writeBool(true)
             message.writeByte(UInt8(1))
-            message.writeBytes(Array<Byte>(1, item: 0))
-            message.writeBytes(Array<Byte>(2, item: 0))
+            message.writeBytes(Array<Byte>(1, repeat: 0))
+            message.writeBytes(Array<Byte>(2, repeat: 0))
             message.writeChar(r'a')
             message.writeFloat64(1.5)
             message.writeFloat32(Float32(1.5))
@@ -1033,8 +1033,8 @@ public class ActiveMQStreamMessageTest {
         try {
             message.readBool()
             message.readByte()
-            message.readBytes(Array<Byte>(1, item: 0))
-            message.readBytes(Array<Byte>(2, item: 0))
+            message.readBytes(Array<Byte>(1, repeat: 0))
+            message.readBytes(Array<Byte>(2, repeat: 0))
             message.readChar()
             message.readFloat64()
             message.readFloat32()
@@ -1057,12 +1057,12 @@ public class ActiveMQStreamMessageTest {
         } catch (mnwe: MessageNotWriteableException) {
         }
         try {
-            message.writeBytes(Array<Byte>(1, item: 0))
+            message.writeBytes(Array<Byte>(1, repeat: 0))
             @Assert(false)
         } catch (mnwe: MessageNotWriteableException) {
         }
         try {
-            message.writeBytes(Array<Byte>(2, item: 0))
+            message.writeBytes(Array<Byte>(2, repeat: 0))
             @Assert(false)
         } catch (mnwe: MessageNotWriteableException) {
         }
@@ -1115,8 +1115,8 @@ public class ActiveMQStreamMessageTest {
         try {
             message.writeBool(true)
             message.writeByte(UInt8(1))
-            message.writeBytes(Array<Byte>(1, item: 0))
-            message.writeBytes(Array<Byte>(2, item: 0))
+            message.writeBytes(Array<Byte>(1, repeat: 0))
+            message.writeBytes(Array<Byte>(2, repeat: 0))
             message.writeChar(r'a')
             message.writeFloat64(1.5)
             message.writeFloat32(Float32(1.5))
@@ -1139,12 +1139,12 @@ public class ActiveMQStreamMessageTest {
         } catch (mnwe: MessageNotReadableException) {
         }
         try {
-            message.readBytes(Array<Byte>(1, item: 0))
+            message.readBytes(Array<Byte>(1, repeat: 0))
             @Assert(false)
         } catch (mnwe: MessageNotReadableException) {
         }
         try {
-            message.readBytes(Array<Byte>(2, item: 0))
+            message.readBytes(Array<Byte>(2, repeat: 0))
             @Assert(false)
         } catch (mnwe: MessageNotReadableException) {
         }
@@ -1225,7 +1225,7 @@ public class ActiveMQStreamMessageTest {
 
         let BYTE_LIST: Array<Byte> = [1, 2, 4]
 
-        var readList = Array<Byte>(BYTE_LIST.size - 1, item: 0)
+        var readList = Array<Byte>(BYTE_LIST.size - 1, repeat: 0)
         var emptyList: Array<Byte> = []
 
         message.writeBytes(emptyList)

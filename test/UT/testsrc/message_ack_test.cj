@@ -38,7 +38,7 @@ public class MessageAckTest {
     @TestCase
     public func testMarshallAndUnmarshallIsTheSame() {
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.getOrThrow().syncSendPacket(command)
         }
         let format = format.getOrThrow()
@@ -57,7 +57,7 @@ public class MessageAckTest {
         let messageDispatch = MessageDispatch()
         let session = connection.getOrThrow().createSession()
         let consumer = session.createConsumer(destination)
-        if (let Some(consumer) <- consumer as ActiveMQMessageConsumer) {
+        if (let Some(consumer) <- (consumer as ActiveMQMessageConsumer)) {
             messageDispatch.consumerId = consumer.consumerId
         }
         messageDispatch.destination = destination

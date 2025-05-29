@@ -89,7 +89,7 @@ public class CJMSQueueBrowserTest {
             var msg1 = consumer.receive(Duration.second)
             @Assert(msg1.isSome())
             if (let Some(msg) <- msg1) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(textMsg.text, messages[0].text)
                 }
             }
@@ -97,13 +97,13 @@ public class CJMSQueueBrowserTest {
             var browser = session.createBrowser(queue)
             let iterator = browser.iterator()
             if (let Some(msg) <- iterator.next()) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(textMsg.text, messages[1].text)
                 }
             }
 
             if (let Some(msg) <- iterator.next()) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(textMsg.text, messages[2].text)
                 }
             }
@@ -111,7 +111,7 @@ public class CJMSQueueBrowserTest {
             var msg2 = consumer.receive(Duration.second)
             @Assert(msg2.isSome())
             if (let Some(msg) <- msg2) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(textMsg.text, messages[1].text)
                 }
             }
@@ -119,7 +119,7 @@ public class CJMSQueueBrowserTest {
             var msg3 = consumer.receive(Duration.second)
             @Assert(msg3.isSome())
             if (let Some(msg) <- msg3) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(textMsg.text, messages[2].text)
                 }
             }
@@ -144,7 +144,7 @@ public class CJMSQueueBrowserTest {
             let iterator = browser.iterator()
             for (i in 0..messagesCount) {
                 if (let Some(msg) <- iterator.next()) {
-                    if (let Some(textMsg) <- msg as TextMessage) {
+                    if (let Some(textMsg) <- (msg as TextMessage)) {
                         @Assert(textMsg.text, messages[i].text)
                     }
                 }
@@ -156,7 +156,7 @@ public class CJMSQueueBrowserTest {
                 var msg = consumer.receive(Duration.second)
                 @Assert(msg.isSome())
                 if (let Some(msg) <- msg) {
-                    if (let Some(textMsg) <- msg as TextMessage) {
+                    if (let Some(textMsg) <- (msg as TextMessage)) {
                         @Assert(textMsg.text, messages[i].text)
                     }
                 }
@@ -167,7 +167,7 @@ public class CJMSQueueBrowserTest {
     @TestCase
     public func testLargeNumberOfMessages(): Unit {
         try (connection = TestUtils.createConnection()) {
-            if (let Some(activemqConnection) <- connection as ActiveMQConnection) {
+            if (let Some(activemqConnection) <- (connection as ActiveMQConnection)) {
                 activemqConnection.optimizeAcknowledge = true
             }
 
@@ -196,7 +196,7 @@ public class CJMSQueueBrowserTest {
     @TestCase
     public func testQueueBrowserWith2Consumers(): Unit {
         try (connection = TestUtils.createConnection()) {
-            if (let Some(activemqConnection) <- connection as ActiveMQConnection) {
+            if (let Some(activemqConnection) <- (connection as ActiveMQConnection)) {
                 activemqConnection.alwaysSessionAsync = false
             }
 
@@ -231,7 +231,7 @@ public class CJMSQueueBrowserTest {
                 for (i in 0..numMessages) {
                     var m1 = consumer.receive(Duration.millisecond * 5000)
                     @Assert(m1.isSome())
-                    messages.append(m1)
+                    messages.add(m1)
                 }
 
                 var j = 0
@@ -283,21 +283,21 @@ public class CJMSQueueBrowserTest {
 
             var message: ?CJMSMessage = consumer.receive(Duration.millisecond * 1000)
             if (let Some(msg) <- message) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(textMsg.text, outbound[0].text)
                 }
             }
 
             message = consumer.receive(Duration.millisecond * 1000)
             if (let Some(msg) <- message) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(textMsg.text, outbound[1].text)
                 }
             }
 
             message = consumer.receive(Duration.millisecond * 1000)
             if (let Some(msg) <- message) {
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(textMsg.text, outbound[2].text)
                 }
             }

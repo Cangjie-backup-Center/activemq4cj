@@ -29,7 +29,7 @@ public class LRUCacheTest {
         let lruCache = LRUCache<Int64, Int64>(1000)
         for (i in 0..276827) {
             if (!lruCache.contains(i)) {
-                lruCache.put(i, i)
+                lruCache.add(i, i)
             }
         }
         @Assert(1000, lruCache.size)
@@ -38,13 +38,13 @@ public class LRUCacheTest {
     @TestCase
     public func testEvict(): Unit {
         let lruCache = LRUCache<Int64, Int64>(2)
-        lruCache.put(1, 1)
-        lruCache.put(2, 2)
+        lruCache.add(1, 1)
+        lruCache.add(2, 2)
         lruCache.get(1)
-        lruCache.put(3, 3)
+        lruCache.add(3, 3)
         @Assert(Option<Int64>.None,lruCache.get(2))
 
-        lruCache.put(4, 4)
+        lruCache.add(4, 4)
         @Assert(Option<Int64>.None,lruCache.get(1))
         @Assert(Option<Int64>.Some(3),lruCache.get(3))
         @Assert(Option<Int64>.Some(4),lruCache.get(4))
@@ -53,9 +53,9 @@ public class LRUCacheTest {
     @TestCase
     public func testRemove(): Unit {
         let lruCache = LRUCache<Int64, Int64>(2)
-        lruCache.put(1, 1)
-        lruCache.put(2, 2)
-        lruCache.put(3, 3)
+        lruCache.add(1, 1)
+        lruCache.add(2, 2)
+        lruCache.add(3, 3)
         lruCache.remove(3)
         @Assert(Option<Int64>.None,lruCache.get(3))
         @Assert(Option<Int64>.None,lruCache.get(1))
@@ -66,8 +66,8 @@ public class LRUCacheTest {
     @TestCase
     public func testClear(): Unit {
         let lruCache = LRUCache<Int64, Int64>(2)
-        lruCache.put(1, 1)
-        lruCache.put(2, 2)
+        lruCache.add(1, 1)
+        lruCache.add(2, 2)
         lruCache.clear()
         @Assert(Option<Int64>.None,lruCache.get(1))
         @Assert(Option<Int64>.None,lruCache.get(2))
@@ -78,7 +78,7 @@ public class LRUCacheTest {
     public func testRemoveIf(): Unit {
         let lruCache = LRUCache<Int64, Int64>(10)
         for (i in 0..20) {
-            lruCache.put(i, i)
+            lruCache.add(i, i)
         }
         lruCache.removeIf({k: Int64, v: Int64 => return k > 9})
         @Assert(0,lruCache.size)

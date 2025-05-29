@@ -36,7 +36,7 @@ public class RemoveInfoTest {
     @TestCase
     public func testMarshallAndUnmarshallIsTheSame() {
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.getOrThrow().syncSendPacket(command)
         }
         let format = format.getOrThrow()
@@ -51,7 +51,7 @@ public class RemoveInfoTest {
         let session = connection.getOrThrow().createSession(false, AcknowledgeMode.AUTO_ACKNOWLEDGE)
         let consumer = session.createConsumer(ActiveMQQueue("REMOVE_INFO_TEST"))
         var consumerId: ?ConsumerId = None
-        if (let Some(consumer) <- consumer as ActiveMQMessageConsumer) {
+        if (let Some(consumer) <- (consumer as ActiveMQMessageConsumer)) {
             consumerId = consumer.consumerId
         }
 

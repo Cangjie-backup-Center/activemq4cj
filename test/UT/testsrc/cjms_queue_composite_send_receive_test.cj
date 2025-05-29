@@ -38,7 +38,7 @@ public class CJMSQueueCompositeSendReceiveTest {
                 var msg = consumer1.receive(Duration.millisecond * 1000)
                 @Assert(msg.isSome())
                 if (let Some(msg) <- msg) {
-                    if (let Some(msg) <- msg as TextMessage) {
+                    if (let Some(msg) <- (msg as TextMessage)) {
                         @Assert(msg.text, Some("Hello"))
                     }
                 }
@@ -47,7 +47,7 @@ public class CJMSQueueCompositeSendReceiveTest {
                 msg = consumer2.receive(Duration.millisecond * 1000)
                 @Assert(msg.isSome())
                 if (let Some(msg) <- msg) {
-                    if (let Some(msg) <- msg as TextMessage) {
+                    if (let Some(msg) <- (msg as TextMessage)) {
                         @Assert(msg.text, Some("Hello"))
                     }
                 }

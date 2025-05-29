@@ -39,7 +39,7 @@ public class ActiveMQMapMessageTest {
     @TestCase
     public func testMarshallAndUnmarshallIsTheSame() {
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.getOrThrow().syncSendPacket(command)
         }
         let format = format.getOrThrow()
@@ -102,7 +102,7 @@ public class ActiveMQMapMessageTest {
 
         msg.setBool("bool", true)
         msg.setByte("byte", UInt8(1))
-        msg.setBytes("bytes", Array<Byte>(1, item: 0))
+        msg.setBytes("bytes", Array<Byte>(1, repeat: 0))
         msg.setChar("char", r'a')
         msg.setFloat64("float64", 1.5)
         msg.setFloat32("float", Float32(1.5))
@@ -342,8 +342,8 @@ public class ActiveMQMapMessageTest {
     @TestCase
     public func testGetBytes() {
         var msg = ActiveMQMapMessage()
-        var bytes1 = Array<Byte>(3, item: 0)
-        var bytes2 = Array<Byte>(2, item: 0)
+        var bytes1 = Array<Byte>(3, repeat: 0)
+        var bytes2 = Array<Byte>(2, repeat: 0)
 
         msg.setBytes(this.name, bytes1)
         msg.setBytes("${this.name}2", bytes2)
@@ -364,7 +364,7 @@ public class ActiveMQMapMessageTest {
         var msg = ActiveMQMapMessage()
         var boolValue = true
         var byteValue = UInt8(1)
-        var bytesValue = Array<Byte>(3, item: 0)
+        var bytesValue = Array<Byte>(3, repeat: 0)
         var charValue = r'a'
         var float64Value = Float64(1.5)
         var float32Value = Float32(1.5)
@@ -425,8 +425,8 @@ public class ActiveMQMapMessageTest {
         var msg = ActiveMQMapMessage()
         msg.setBool("bool", true)
         msg.setByte("byte", UInt8(1))
-        msg.setBytes("bytes1", Array<Byte>(1, item: 0))
-        msg.setBytes("bytes2", Array<Byte>(2, item: 0))
+        msg.setBytes("bytes1", Array<Byte>(1, repeat: 0))
+        msg.setBytes("bytes2", Array<Byte>(2, repeat: 0))
         msg.setChar("char", r'a')
         msg.setFloat64("float64", 1.5)
         msg.setFloat32("float32", Float32(1.5))
@@ -494,8 +494,8 @@ public class ActiveMQMapMessageTest {
         var msg = ActiveMQMapMessage()
         msg.setBool("bool", true)
         msg.setByte("byte", UInt8(1))
-        msg.setBytes("bytes", Array<Byte>(1, item: 0))
-        msg.setBytes("bytes2", Array<Byte>(2, item: 0))
+        msg.setBytes("bytes", Array<Byte>(1, repeat: 0))
+        msg.setBytes("bytes2", Array<Byte>(2, repeat: 0))
         msg.setChar("char", r'a')
         msg.setFloat64("float64", 1.5)
         msg.setFloat32("float32", Float32(1.5))
@@ -533,12 +533,12 @@ public class ActiveMQMapMessageTest {
         } catch (mnwe: MessageNotWriteableException) {
         }
         try {
-            msg.setBytes("bytes", Array<Byte>(1, item: 0))
+            msg.setBytes("bytes", Array<Byte>(1, repeat: 0))
             @Assert(false)
         } catch (mnwe: MessageNotWriteableException) {
         }
         try {
-            msg.setBytes("bytes2", Array<Byte>(2, item: 0))
+            msg.setBytes("bytes2", Array<Byte>(2, repeat: 0))
             @Assert(false)
         } catch (mnwe: MessageNotWriteableException) {
         }
@@ -591,8 +591,8 @@ public class ActiveMQMapMessageTest {
 
         msg.setBool("bool", true)
         msg.setByte("byte", UInt8(1))
-        msg.setBytes("bytes", Array<Byte>(1, item: 0))
-        msg.setBytes("bytes2", Array<Byte>(2, item: 0))
+        msg.setBytes("bytes", Array<Byte>(1, repeat: 0))
+        msg.setBytes("bytes2", Array<Byte>(2, repeat: 0))
         msg.setChar("char", r'a')
         msg.setFloat64("float64", 1.5)
         msg.setFloat32("float32", Float32(1.5))

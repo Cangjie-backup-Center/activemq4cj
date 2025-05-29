@@ -22,8 +22,8 @@
  */
 package activemq_client_unit_test
 
-internal import encoding.url.URL
-internal import serialization.serialization.*
+internal import stdx.encoding.url.URL
+internal import stdx.serialization.serialization.*
 internal import std.collection.ArrayList
 internal import std.collection.HashMap
 internal import std.collection.LinkedList

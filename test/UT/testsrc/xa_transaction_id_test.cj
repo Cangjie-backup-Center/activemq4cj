@@ -37,7 +37,7 @@ public class XATransactionIdTest {
     public func testMarshallAndUnmarshallIsTheSame() {
         let connection = connection.getOrThrow()
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.syncSendPacket(command)
         }
         let format = format.getOrThrow()
