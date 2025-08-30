@@ -22,9 +22,9 @@
  */
 package activemq4cj.client
 
-internal import encoding.url.URL
-internal import net.tls.TlsClientConfig
-internal import serialization.serialization.*
+internal import stdx.encoding.url.URL
+internal import stdx.net.tls.TlsClientConfig
+internal import stdx.serialization.serialization.*
 internal import std.collection.ArrayList
 internal import std.collection.concurrent.ArrayBlockingQueue
 internal import std.collection.concurrent.ConcurrentHashMap
@@ -34,8 +34,6 @@ internal import std.collection.Map
 internal import std.collection.LinkedList
 internal import std.convert.Parsable
 internal import std.math.MathExtension
-internal import std.math.max
-internal import std.math.min
 internal import std.io.IOException
 internal import std.random.Random
 internal import std.reflect.InfoNotFoundException
@@ -44,14 +42,13 @@ internal import std.sync.AtomicBool
 internal import std.sync.AtomicInt32
 internal import std.sync.AtomicInt64
 internal import std.sync.AtomicOptionReference
-internal import std.sync.Monitor
+internal import std.sync.Condition
+internal import std.sync.Mutex
 internal import std.sync.ReentrantMutex
 internal import std.sync.ReentrantReadWriteMutex
-internal import std.sync.sleep
 internal import std.sync.SyncCounter
 internal import std.sync.Timer
 internal import std.time.DateTime
-internal import std.time.{Duration, DurationExtension}
 internal import activemq4cj.client.api.*
 internal import activemq4cj.client.command.*
 internal import activemq4cj.client.filter.DestinationMap

@@ -43,9 +43,6 @@ public interface DestinationNode<T> <: Equatable<DestinationNode<T>> & Hashable 
 }
 
 public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<DestinationMapNode<T>> where T <: Equatable<T> & Hashable {
-    protected static let ANY_DESCENDENT: String = DestinationMap<T>.ANY_DESCENDENT
-    protected static let ANY_CHILD: String = DestinationMap<T>.ANY_CHILD
-
     private var parent: ?DestinationMapNode<T> = None
     private let values: LinkedList<DestinationMapEntry<T>> = LinkedList<DestinationMapEntry<T>>()
     private let childNodes = HashMap<String, DestinationNode<T>>()
@@ -79,20 +76,20 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
     public func getChildOrCreate(path: String): DestinationMapNode<T> {
         var answer: ?DestinationMapNode<T> = None
         if (let Some(childNode) <- getChild(path)) {
-            if (let Some(child) <- childNode as DestinationMapNode<T>) {
+            if (let Some(child) <- (childNode as DestinationMapNode<T>)) {
                 answer = child
                 return child
             }
         }
         let childNode = DestinationMapNode(this)
         childNode.path = path
-        childNodes.put(path, childNode)
+        childNodes.add(path, childNode)
         return childNode
     }
 
     public override func appendDescendantValues(answer: Set<DestinationMapEntry<T>>): Unit {
         // 添加子节点的values, 然后递归子节点
-        answer.putAll(this.getValues())
+        answer.add(all: this.getValues())
         for (child in childNodes.values()) {
             child.appendDescendantValues(answer)
         }
@@ -104,7 +101,7 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
 
     public func add(paths: Array<String>, idx: Int64, value: DestinationMapEntry<T>): Unit {
         if (idx >= paths.size) {
-            values.append(value)
+            values.addLast(value)
         } else {
             getChildOrCreate(paths[idx]).add(paths, idx + 1, value)
         }
@@ -121,9 +118,9 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
         wildCardNode = getChild(ANY_DESCENDENT)
         if (let Some(wildCardNode) <- wildCardNode) {
             // for a wildcard Node match, add all values of the descendant node
-            answer.putAll(wildCardNode.getValues())
+            answer.add(all: wildCardNode.getValues())
             // and all descendants for paths like ">.>"
-            answer.putAll(wildCardNode.getDesendentValues())
+            answer.add(all: wildCardNode.getDesendentValues())
         }
     }
 
@@ -140,7 +137,7 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
             if (let Some(current) <- node) {
                 let path = paths[i]
                 if (deep && path == ANY_DESCENDENT) {
-                    answer.putAll(current.getDesendentValues());
+                    answer.add(all: current.getDesendentValues());
                     couldMatchAny = false
                     break;
                 }
@@ -157,12 +154,12 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
             }
         }
         if (let Some(node) <- node) {
-            answer.putAll(node.getValues())
+            answer.add(all: node.getValues())
             if (couldMatchAny) {
                 // lets allow FOO.BAR to match the FOO.BAR.> entry in the map
                 let child = node.getChild(ANY_DESCENDENT)
                 if (let Some(child) <- child) {
-                    answer.putAll(child.getValues())
+                    answer.add(all: child.getValues())
                 }
             }
         }
@@ -187,7 +184,7 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
         for (node in candidates) {
             // remove all the values from the child
             node.removeValues()
-            answer.putAll(node.removeDesendentValues())
+            answer.add(all: node.removeDesendentValues())
         }
     }
 
@@ -208,7 +205,7 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
             if (let Some(current) <- node) {
                 let path = paths[i]
                 if (path == ANY_DESCENDENT) {
-                    answer.putAll(current.removeDesendentValues())
+                    answer.add(all: current.removeDesendentValues())
                     break
                 }
 
@@ -221,7 +218,7 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
             }
         }
         if (let Some(node) <- node) {
-            answer.putAll(node.removeValues())
+            answer.add(all: node.removeValues())
         }
     }
 
@@ -268,7 +265,7 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
         if (!(other is DestinationMapNode<T>)) {
             return false
         }
-        if (let Some(other) <- other as DestinationMapNode<T>) {
+        if (let Some(other) <- (other as DestinationMapNode<T>)) {
             if (!this.checkEquals(other)) {
                 return false
             }
@@ -280,7 +277,7 @@ public class DestinationMapNode<T> <: DestinationNode<T> & Equatable<Destination
         if (!(other is DestinationMapNode<T>)) {
             return true
         }
-        if (let Some(other) <- other as DestinationMapNode<T>) {
+        if (let Some(other) <- (other as DestinationMapNode<T>)) {
             if (!this.checkEquals(other)) {
                 return true
             }
@@ -341,7 +338,7 @@ public open class AnyChildDestinationNode<T> <: DestinationNode<T> where T <: Eq
         let list = LinkedList<DestinationNode<T>>()
         for (child in getChildNodes()) {
             if (let Some(answer) <- child.getChild(path)) {
-                list.append(answer)
+                list.addLast(answer)
             }
         }
         if (!list.isEmpty()) {
@@ -398,7 +395,7 @@ public open class AnyChildDestinationNode<T> <: DestinationNode<T> where T <: Eq
         if (!(other is AnyChildDestinationNode<T>)) {
             return false
         }
-        if (let Some(other) <- other as AnyChildDestinationNode<T>) {
+        if (let Some(other) <- (other as AnyChildDestinationNode<T>)) {
             if (this.node != other.node) {
                 return false
             }
@@ -410,7 +407,7 @@ public open class AnyChildDestinationNode<T> <: DestinationNode<T> where T <: Eq
         if (!(other is AnyChildDestinationNode<T>)) {
             return true
         }
-        if (let Some(other) <- other as AnyChildDestinationNode<T>) {
+        if (let Some(other) <- (other as AnyChildDestinationNode<T>)) {
             if (this.node != other.node) {
                 return true
             }
@@ -441,7 +438,7 @@ public class CustomAnyChildDestinationNode<T> <: AnyChildDestinationNode<T> wher
         if (!(other is CustomAnyChildDestinationNode<T>)) {
             return false
         }
-        if (let Some(other) <- other as CustomAnyChildDestinationNode<T>) {
+        if (let Some(other) <- (other as CustomAnyChildDestinationNode<T>)) {
             if (this.childNodes != other.childNodes) {
                 return false
             }
@@ -453,7 +450,7 @@ public class CustomAnyChildDestinationNode<T> <: AnyChildDestinationNode<T> wher
         if (!(other is CustomAnyChildDestinationNode<T>)) {
             return true
         }
-        if (let Some(other) <- other as CustomAnyChildDestinationNode<T>) {
+        if (let Some(other) <- (other as CustomAnyChildDestinationNode<T>)) {
             if (this.childNodes != other.childNodes) {
                 return false
             }

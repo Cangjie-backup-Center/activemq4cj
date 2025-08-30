@@ -47,7 +47,7 @@ public class RemoveSubscriptionInfoTest {
         //再把创建的Consumer移除，否则会报Consumer in use异常，导致无法取消订阅
         durableConsumer.close()
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.syncSendPacket(command)
         }
 

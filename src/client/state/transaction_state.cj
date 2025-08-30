@@ -37,7 +37,7 @@ public class TransactionState {
     }
 
     public func addCommand(command: Command): Unit {
-        this.commandsVal.append(command)
+        this.commandsVal.addLast(command)
     }
 
     public prop commands: LinkedList<Command> {

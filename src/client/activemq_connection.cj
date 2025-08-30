@@ -105,13 +105,13 @@ public class ActiveMQConnection <: TransportListener & IConnection {
      * 创建consumer时注册进来，当客户端收到MessageDispatch命令时会根据命令的consumerId字段派发给对应的消费者
      */
     private let dispatchers: ConcurrentHashMap<ConsumerId, ActiveMQDispatcher> = ConcurrentHashMap<ConsumerId, ActiveMQDispatcher>(
-        )
+    )
     private let producers: ConcurrentHashMap<ProducerId, ActiveMQMessageProducer> = ConcurrentHashMap<ProducerId, ActiveMQMessageProducer>(
-        )
+    )
 
-    private let monitor = Monitor()
-    private let sessionMutex = Monitor()
-    private let transportListenersMutex = Monitor()
+    private let monitor = Mutex()
+    private let sessionMutex = Mutex()
+    private let transportListenersMutex = Mutex()
     //是否手动设置过clientID，持久订阅时需要
     private var userSpecifiedClientID: Bool = false
     private let transportInteruptedProcess: AtomicInt64 = AtomicInt64(0)
@@ -225,22 +225,24 @@ public class ActiveMQConnection <: TransportListener & IConnection {
     public func syncSendPacket(command: Command, onComplete: AsyncCallback): Unit {
         checkClosedOrFailed()
         try {
-            this.transport.asyncRequest(
-                command,
-                {
-                    resp: FutureResponse =>
-                    let response = resp.getResult()
+            this
+                .transport
+                .asyncRequest(
+                    command,
+                    {
+                        resp: FutureResponse =>
+                        let response = resp.getResult()
 
-                    if (let Some(exceptionResponse) <- response as ExceptionResponse) {
-                        if (let Some(exception) <- exceptionResponse.exception) {
-                            var error = CJMSExceptionSupport.create(exception)
-                            onComplete.onException(error)
+                        if (let Some(exceptionResponse) <- (response as ExceptionResponse)) {
+                            if (let Some(exception) <- exceptionResponse.exception) {
+                                var error = CJMSExceptionSupport.create(exception)
+                                onComplete.onException(error)
+                            }
+                        } else {
+                            onComplete.onSuccess()
                         }
-                    } else {
-                        onComplete.onSuccess()
                     }
-                }
-            )
+                )
         } catch (ex: TransportException) {
             throw CJMSExceptionSupport.create(ex)
         }
@@ -257,7 +259,7 @@ public class ActiveMQConnection <: TransportListener & IConnection {
         }
 
         if (let Some(response) <- response) {
-            if (let Some(exceptionResponse) <- response as ExceptionResponse) {
+            if (let Some(exceptionResponse) <- (response as ExceptionResponse)) {
                 if (let Some(exception) <- exceptionResponse.exception) {
                     throw CJMSExceptionSupport.create(exception)
                 }
@@ -273,7 +275,7 @@ public class ActiveMQConnection <: TransportListener & IConnection {
 
     public func addTransportListener(transportListener: TransportListener) {
         synchronized(transportListenersMutex) {
-            transportListeners.append(transportListener)
+            transportListeners.addLast(transportListener)
         }
     }
 
@@ -335,7 +337,7 @@ public class ActiveMQConnection <: TransportListener & IConnection {
 
     protected func addSession(session: ActiveMQSession): Unit {
         synchronized(sessionMutex) {
-            this.sessions.append(session)
+            this.sessions.addLast(session)
             if (sessions.size > 1 || session.isTransacted()) {
                 optimizedMessageDispatch = false
             }
@@ -480,7 +482,7 @@ public class ActiveMQConnection <: TransportListener & IConnection {
         if (!closed.load() && !closing.load()) {
             if (let Some(exceptionListener) <- this.exceptionListener) {
                 let error: CJMSException
-                if (let Some(e) <- ex as CJMSException) {
+                if (let Some(e) <- (ex as CJMSException)) {
                     error = e
                 } else {
                     error = CJMSExceptionSupport.create(ex)
@@ -592,12 +594,12 @@ public class ActiveMQConnection <: TransportListener & IConnection {
         syncSendPacket(info)
 
         dest.connection = this
-        activeTempDestinations.put(dest)
+        activeTempDestinations.add(dest)
         return dest
     }
 
     public override func deleteDestination(destination: Destination): Unit {
-        if (let Some(destination) <- destination as ActiveMQTempDestination) {
+        if (let Some(destination) <- (destination as ActiveMQTempDestination)) {
             deleteTempDestination(destination)
         }
     }
@@ -625,7 +627,7 @@ public class ActiveMQConnection <: TransportListener & IConnection {
             return false
         }
 
-        if (let Some(tempDestination) <- dest as ActiveMQTempDestination) {
+        if (let Some(tempDestination) <- (dest as ActiveMQTempDestination)) {
             return !activeTempDestinations.contains(tempDestination)
         }
         return false
@@ -767,7 +769,7 @@ public class ActiveMQConnection <: TransportListener & IConnection {
         }
 
         var failoverTransport = transport.narrow(TypeInfo.of<FailoverTransport>())
-        if (let Some(ft) <- failoverTransport as FailoverTransport) {
+        if (let Some(ft) <- (failoverTransport as FailoverTransport)) {
             if (let Some(connectionId) <- info.connectionId) {
                 ft.connectionInterruptProcessingComplete(connectionId)
                 if (logger.isDebugEnabled()) {
@@ -780,7 +782,7 @@ public class ActiveMQConnection <: TransportListener & IConnection {
 
     private func signalInterruptionProcessingNeeded(): Unit {
         var failoverTransport = transport.narrow(TypeInfo.of<FailoverTransport>())
-        if (let Some(ft) <- failoverTransport as FailoverTransport) {
+        if (let Some(ft) <- (failoverTransport as FailoverTransport)) {
             if (let Some(connectionId) <- info.connectionId) {
                 ft.stateTracker.transportInterrupted(connectionId)
                 if (logger.isDebugEnabled()) {

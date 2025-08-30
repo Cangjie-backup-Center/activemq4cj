@@ -97,7 +97,7 @@ public class ProducerId <: DataStructure & Equatable<ProducerId> {
         if (!(other is ProducerId)) {
             return false
         }
-        if (let Some(other) <- other as ProducerId) {
+        if (let Some(other) <- (other as ProducerId)) {
             if (this.connectionIdVal != other.connectionIdVal) {
                 return false
             }
@@ -132,7 +132,7 @@ public class ProducerId <: DataStructure & Equatable<ProducerId> {
         if (!(other is ProducerId)) {
             return true
         }
-        if (let Some(other) <- other as ProducerId) {
+        if (let Some(other) <- (other as ProducerId)) {
             if (this.connectionIdVal != other.connectionIdVal) {
                 return true
             }
@@ -278,7 +278,7 @@ public class ProducerInfo <: BaseCommand {
         if (!(other is ProducerInfo)) {
             return false
         }
-        if (let Some(other) <- other as ProducerInfo) {
+        if (let Some(other) <- (other as ProducerInfo)) {
             if (this.producerIdVal != other.producerIdVal) {
                 return false
             }
@@ -324,7 +324,7 @@ public class ProducerInfo <: BaseCommand {
         if (!(other is ProducerInfo)) {
             return true
         }
-        if (let Some(other) <- other as ProducerInfo) {
+        if (let Some(other) <- (other as ProducerInfo)) {
             if (this.producerIdVal != other.producerIdVal) {
                 return true
             }

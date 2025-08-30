@@ -81,10 +81,10 @@ public class ActiveMQMapMessage <: ActiveMQMessage & MapMessage {
         initializeReading()
         let value = map.get(name)
         if (let Some(val) <- value) {
-            if (let Some(char) <- val as Rune) {
+            if (let Some(char) <- (val as Rune)) {
                 return char
             }
-            if (let Some(value) <- val as UInt32) {
+            if (let Some(value) <- (val as UInt32)) {
                 //并非所有的有效u32都是有效的char
                 return Rune(value)
             }
@@ -273,11 +273,11 @@ public class ActiveMQMapMessage <: ActiveMQMessage & MapMessage {
         initializeReading()
         let value = map.get(name)
         if (let Some(str) <- value) {
-            if (let Some(str) <- str as String) {
+            if (let Some(str) <- (str as String)) {
                 return str
             }
 
-            if (let Some(char) <- str as Rune) {
+            if (let Some(char) <- (str as Rune)) {
                 return char.toString()
             }
 
@@ -307,7 +307,7 @@ public class ActiveMQMapMessage <: ActiveMQMessage & MapMessage {
         initializeReading()
         let value = map.get(name)
         if (let Some(value) <- value) {
-            if (let Some(value) <- value as Array<Byte>) {
+            if (let Some(value) <- (value as Array<Byte>)) {
                 return value
             }
             throw MessageFormatException("Cannot read a byte array")
@@ -326,7 +326,7 @@ public class ActiveMQMapMessage <: ActiveMQMessage & MapMessage {
 
     public override func setBytes(name: String, value: Array<Byte>, offset: Int32, length: Int32): Unit {
         initializeWriting()
-        let data = Array<Byte>(Int64(length), item: 0)
+        let data = Array<Byte>(Int64(length), repeat: 0)
         value.copyTo(data, Int64(offset), 0, Int64(length))
         put(name, data)
     }
@@ -371,7 +371,7 @@ public class ActiveMQMapMessage <: ActiveMQMessage & MapMessage {
         if (trimName.isEmpty()) {
             throw IllegalArgumentException("The name of the property cannot be an emprty string.")
         }
-        map.put(trimName, value)
+        map.add(trimName, value)
     }
 
     public func storeContent(): Unit {
@@ -388,7 +388,7 @@ public class ActiveMQMapMessage <: ActiveMQMessage & MapMessage {
         if (!(other is ActiveMQMapMessage)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQMapMessage) {
+        if (let Some(other) <- (other as ActiveMQMapMessage)) {
             if (!super.checkEquals(other)) {
                 return false
             }
@@ -400,7 +400,7 @@ public class ActiveMQMapMessage <: ActiveMQMessage & MapMessage {
         if (!(other is ActiveMQMapMessage)) {
             return true
         }
-        if (let Some(other) <- other as ActiveMQMapMessage) {
+        if (let Some(other) <- (other as ActiveMQMapMessage)) {
             if (!super.checkEquals(other)) {
                 return true
             }

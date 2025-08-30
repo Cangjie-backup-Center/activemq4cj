@@ -78,7 +78,7 @@ public class ActiveMQObjectMessage <: ActiveMQMessage & ObjectMessage {
         if (!(other is ActiveMQObjectMessage)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQObjectMessage) {
+        if (let Some(other) <- (other as ActiveMQObjectMessage)) {
             if (!super.checkEquals(other)) {
                 return false
             }
@@ -90,7 +90,7 @@ public class ActiveMQObjectMessage <: ActiveMQMessage & ObjectMessage {
         if (!(other is ActiveMQObjectMessage)) {
             return true
         }
-        if (let Some(other) <- other as ActiveMQObjectMessage) {
+        if (let Some(other) <- (other as ActiveMQObjectMessage)) {
             if (!super.checkEquals(other)) {
                 return true
             }

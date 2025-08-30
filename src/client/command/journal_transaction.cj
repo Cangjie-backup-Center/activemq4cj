@@ -81,7 +81,7 @@ public class JournalTransaction <: DataStructure {
         if (!(other is JournalTransaction)) {
             return false
         }
-        if (let Some(other) <- other as JournalTransaction) {
+        if (let Some(other) <- (other as JournalTransaction)) {
             if (this.transactionTypeVal != other.transactionTypeVal) {
                 return false
             }
@@ -100,7 +100,7 @@ public class JournalTransaction <: DataStructure {
         if (!(other is JournalTransaction)) {
             return true
         }
-        if (let Some(other) <- other as JournalTransaction) {
+        if (let Some(other) <- (other as JournalTransaction)) {
             if (this.transactionTypeVal != other.transactionTypeVal) {
                 return true
             }

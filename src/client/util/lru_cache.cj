@@ -62,20 +62,20 @@ public open class LRUCache<K, V> <: Map<K, V> where K <: Equatable<K> & Hashable
         }
     }
 
-    public override func containsAll(keys: Collection<K>): Bool {
+    public override func contains(all!: Collection<K>): Bool {
         mutex.readMutex.lock()
         try {
-            return map.containsAll(keys)
+            return map.contains(all: all)
         } finally {
             mutex.readMutex.unlock()
         }
     }
 
-    public override func put(key: K, value: V): Option<V> {
+    public override func add(key: K, value: V): Option<V> {
         mutex.writeMutex.lock()
         try {
             let containsKey = contains(key)
-            let rc = map.put(key, value)
+            let rc = map.add(key, value)
             if (containsKey) {
                 if (let Some(node) <- findEntry(key)) {
                     node.value = value
@@ -92,9 +92,9 @@ public open class LRUCache<K, V> <: Map<K, V> where K <: Equatable<K> & Hashable
         }
     }
 
-    public override func putAll(elements: Collection<(K, V)>): Unit {
-        for ((k, v) in elements) {
-            put(k, v)
+    public override func add(all!: Collection<(K, V)>): Unit {
+        for ((k, v) in all) {
+            add(k, v)
         }
     }
 
@@ -113,8 +113,8 @@ public open class LRUCache<K, V> <: Map<K, V> where K <: Equatable<K> & Hashable
         }
     }
 
-    public override func removeAll(keys: Collection<K>): Unit {
-        for (key in keys) {
+    public override func remove(all!: Collection<K>): Unit {
+        for (key in all) {
             remove(key)
         }
     }
@@ -165,7 +165,7 @@ public open class LRUCache<K, V> <: Map<K, V> where K <: Equatable<K> & Hashable
         }
     }
 
-    public override func clone(): Map<K, V> {
+    public func clone(): Map<K, V> {
         let copy = LRUCache<K, V>()
         copy.map = map.clone()
         copy.head = this.head
@@ -175,7 +175,7 @@ public open class LRUCache<K, V> <: Map<K, V> where K <: Equatable<K> & Hashable
     }
 
     public operator func [](key: K, value!: V): Unit {
-        put(key, value)
+        add(key, value)
     }
 
     public operator func [](key: K): V {
@@ -302,6 +302,10 @@ public open class LRUCache<K, V> <: Map<K, V> where K <: Equatable<K> & Hashable
         set(value) {
             this.maxCacheSizeVal = value
         }
+    }
+
+    public func entryView(key: K): MapEntryView<K, V> {
+        map.entryView(key)
     }
 }
 

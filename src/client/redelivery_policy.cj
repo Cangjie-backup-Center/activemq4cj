@@ -28,7 +28,7 @@ public class RedeliveryPolicy <: Equatable<RedeliveryPolicy> & Hashable {
     public static let DEFAULT_MAXIMUM_REDELIVERIES: Int32 = 6
 
     private static var randomNumberGenerator: ?Random = None
-    private static let monitor = Monitor()
+    private static let monitor = Mutex()
 
     protected var collisionAvoidanceFactorVal: Float64 = 0.15
     //最大重传次数6，达到最大次数后进入死信队列，-1表示无限重试

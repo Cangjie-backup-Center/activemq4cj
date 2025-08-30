@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class MessageAckMarshaller <: BaseCommandMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(messageAck) <- object as MessageAck) {
+        if (let Some(messageAck) <- (object as MessageAck)) {
             super.looseMarshal(messageAck, dataOut)
             looseMarshalCachedObject<ActiveMQDestination>(messageAck.destination, dataOut)
             looseMarshalCachedObject<TransactionId>(messageAck.transactionId, dataOut)
@@ -38,7 +38,7 @@ public class MessageAckMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(messageAck) <- data as MessageAck) {
+        if (let Some(messageAck) <- (data as MessageAck)) {
             super.looseUnmarshal(messageAck, dataIn)
             messageAck.destination = looseUnmarsalCachedObject<ActiveMQDestination>(dataIn)
             messageAck.transactionId = looseUnmarsalCachedObject<TransactionId>(dataIn)
@@ -52,7 +52,7 @@ public class MessageAckMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messageAck) <- object as MessageAck) {
+        if (let Some(messageAck) <- (object as MessageAck)) {
             super.tightMarshal(messageAck, dataOut, bs)
             tightMarshalCachedObject<ActiveMQDestination>(messageAck.destination, dataOut, bs)
             tightMarshalCachedObject<TransactionId>(messageAck.transactionId, dataOut, bs)
@@ -66,7 +66,7 @@ public class MessageAckMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messageAck) <- data as MessageAck) {
+        if (let Some(messageAck) <- (data as MessageAck)) {
             super.tightUnmarshal(messageAck, dataIn, bs)
             messageAck.destination = tightUnmarsalCachedObject<ActiveMQDestination>(dataIn, bs)
             messageAck.transactionId = tightUnmarsalCachedObject<TransactionId>(dataIn, bs)

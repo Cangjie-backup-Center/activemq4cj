@@ -169,49 +169,49 @@ public class ActiveMQProducer <: CJMSProducer {
 
     public override func setProperty(name: String, value: Bool): CJMSProducer {
         checkProperty(name, value)
-        getCreatedMessageProperties().put(name, value)
+        getCreatedMessageProperties().add(name, value)
         return this
     }
 
     public override func setProperty(name: String, value: Byte): CJMSProducer {
         checkProperty(name, value)
-        getCreatedMessageProperties().put(name, value)
+        getCreatedMessageProperties().add(name, value)
         return this
     }
 
     public override func setProperty(name: String, value: Int16): CJMSProducer {
         checkProperty(name, value)
-        getCreatedMessageProperties().put(name, value)
+        getCreatedMessageProperties().add(name, value)
         return this
     }
 
     public override func setProperty(name: String, value: Int32): CJMSProducer {
         checkProperty(name, value)
-        getCreatedMessageProperties().put(name, value)
+        getCreatedMessageProperties().add(name, value)
         return this
     }
 
     public override func setProperty(name: String, value: Int64): CJMSProducer {
         checkProperty(name, value)
-        getCreatedMessageProperties().put(name, value)
+        getCreatedMessageProperties().add(name, value)
         return this
     }
 
     public override func setProperty(name: String, value: Float32): CJMSProducer {
         checkProperty(name, value)
-        getCreatedMessageProperties().put(name, value)
+        getCreatedMessageProperties().add(name, value)
         return this
     }
 
     public override func setProperty(name: String, value: Float64): CJMSProducer {
         checkProperty(name, value)
-        getCreatedMessageProperties().put(name, value)
+        getCreatedMessageProperties().add(name, value)
         return this
     }
 
     public override func setProperty(name: String, value: String): CJMSProducer {
         checkProperty(name, value)
-        getCreatedMessageProperties().put(name, value)
+        getCreatedMessageProperties().add(name, value)
         return this
     }
 
@@ -231,7 +231,7 @@ public class ActiveMQProducer <: CJMSProducer {
         var value = getCreatedMessageProperties().get(name)
         if (let Some(value) <- value) {
             var rc = TypeConversionSupport.convert(value, TypeInfo.of<Bool>())
-            if (let Some(rc) <- rc as Bool) {
+            if (let Some(rc) <- (rc as Bool)) {
                 return rc
             } else {
                 throw MessageFormatException("Property ${name} cannot be read as a Bool")
@@ -245,7 +245,7 @@ public class ActiveMQProducer <: CJMSProducer {
         var value = getCreatedMessageProperties().get(name)
         if (let Some(value) <- value) {
             var rc = TypeConversionSupport.convert(value, TypeInfo.of<Byte>())
-            if (let Some(rc) <- rc as Byte) {
+            if (let Some(rc) <- (rc as Byte)) {
                 return rc
             } else {
                 throw MessageFormatException("Property ${name} cannot be read as a Byte")
@@ -259,7 +259,7 @@ public class ActiveMQProducer <: CJMSProducer {
         var value = getCreatedMessageProperties().get(name)
         if (let Some(value) <- value) {
             var rc = TypeConversionSupport.convert(value, TypeInfo.of<Int16>())
-            if (let Some(rc) <- rc as Int16) {
+            if (let Some(rc) <- (rc as Int16)) {
                 return rc
             } else {
                 throw MessageFormatException("Property ${name} cannot be read as a Int16")
@@ -273,7 +273,7 @@ public class ActiveMQProducer <: CJMSProducer {
         var value = getCreatedMessageProperties().get(name)
         if (let Some(value) <- value) {
             var rc = TypeConversionSupport.convert(value, TypeInfo.of<Int32>())
-            if (let Some(rc) <- rc as Int32) {
+            if (let Some(rc) <- (rc as Int32)) {
                 return rc
             } else {
                 throw MessageFormatException("Property ${name} cannot be read as a Int32")
@@ -287,7 +287,7 @@ public class ActiveMQProducer <: CJMSProducer {
         var value = getCreatedMessageProperties().get(name)
         if (let Some(value) <- value) {
             var rc = TypeConversionSupport.convert(value, TypeInfo.of<Int64>())
-            if (let Some(rc) <- rc as Int64) {
+            if (let Some(rc) <- (rc as Int64)) {
                 return rc
             } else {
                 throw MessageFormatException("Property ${name} cannot be read as a Int64")
@@ -301,7 +301,7 @@ public class ActiveMQProducer <: CJMSProducer {
         var value = getCreatedMessageProperties().get(name)
         if (let Some(value) <- value) {
             var rc = TypeConversionSupport.convert(value, TypeInfo.of<Float32>())
-            if (let Some(rc) <- rc as Float32) {
+            if (let Some(rc) <- (rc as Float32)) {
                 return rc
             } else {
                 throw MessageFormatException("Property ${name} cannot be read as a Float32")
@@ -315,7 +315,7 @@ public class ActiveMQProducer <: CJMSProducer {
         var value = getCreatedMessageProperties().get(name)
         if (let Some(value) <- value) {
             var rc = TypeConversionSupport.convert(value, TypeInfo.of<Float64>())
-            if (let Some(rc) <- rc as Float64) {
+            if (let Some(rc) <- (rc as Float64)) {
                 return rc
             } else {
                 throw MessageFormatException("Property ${name} cannot be read as a Float64")
@@ -329,7 +329,7 @@ public class ActiveMQProducer <: CJMSProducer {
         var value = getCreatedMessageProperties().get(name)
         if (let Some(value) <- value) {
             var rc = TypeConversionSupport.convert(value, TypeInfo.of<String>())
-            if (let Some(rc) <- rc as String) {
+            if (let Some(rc) <- (rc as String)) {
                 return rc
             } else {
                 throw MessageFormatException("Property ${name} cannot be read as a String")

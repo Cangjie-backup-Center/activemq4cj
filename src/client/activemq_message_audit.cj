@@ -23,7 +23,7 @@
 package activemq4cj.client
 
 public class ActiveMQMessageAudit <: ActiveMQMessageAuditNoSync {
-    private let mutex: Monitor = Monitor()
+    private let mutex: Mutex = Mutex()
 
     public init() {
         super()

@@ -51,11 +51,14 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
     private var priorityBackupAvailable: Bool = false
     private var nestedExtraQueryOptionsVal: ?String = None
 
-    private let reconnectMutex: Monitor = Monitor()
-    private let backupMutex: Monitor = Monitor()
-    private let sleepMutex: Monitor = Monitor()
+    private let reconnectMutex: Mutex = Mutex()
+    private let backupMutex: Mutex = Mutex()
+    private let sleepMutex: Mutex = Mutex()
+    private let sleepCondition: Condition = synchronized(sleepMutex) {
+        sleepMutex.condition()
+    }
     private let requestMap: ConcurrentHashMap<Int32, Command> = ConcurrentHashMap<Int32, Command>()
-    private let mutex: Monitor = Monitor()
+    private let mutex: Mutex = Mutex()
     private let defaultMaxCacheSizeVal: Int64 = 128 * 1024
     private let stateTrackerVal: ConnectionStateTracker = ConnectionStateTracker(defaultMaxCacheSizeVal)
 
@@ -98,7 +101,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
 
         var buildBackup = true
         if ((connectedTransport.isNone() || doRebalance || priorityBackupAvailable) && !disposed &&
-            connectionFailure.isNone()) {
+                connectionFailure.isNone()) {
             doReconnect()
             buildBackup = false
         }
@@ -115,15 +118,15 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
     }
 
     private func processCommand(info: Command): Unit {
-        if (let Some(response) <- info as Response) {
+        if (let Some(response) <- (info as Response)) {
             requestMap.remove(response.correlationId)
         }
 
-        if (let Some(conectionControl) <- info as ConnectionControl) {
+        if (let Some(conectionControl) <- (info as ConnectionControl)) {
             handleConnectionControl(conectionControl)
         }
 
-        if (let Some(consumerControl) <- info as ConsumerControl) {
+        if (let Some(consumerControl) <- (info as ConsumerControl)) {
             if (consumerControl.close) {
                 if (let Some(consumerId) <- consumerControl.consumerId) {
                     stateTrackerVal.processRemoveConsumer(consumerId, Int64(RemoveInfo.LAST_DELIVERED_UNKNOWN))
@@ -158,7 +161,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                     transportListener.transportInterupted()
                     wakeup()
                 } else {
-                    if (let Some(transportException) <- e as TransportException) {
+                    if (let Some(transportException) <- (e as TransportException)) {
                         transportListener.onException(transportException)
                     } else {
                         transportListener.onException(TransportException(e.message, e))
@@ -195,7 +198,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
             doUpdateURLsFromFile()
             var connectList: ?Collection<URL> = None
             if ((connectedTransport.isSome() && !doRebalance && !priorityBackupAvailable) || disposed ||
-                connectionFailure.isSome()) {
+                    connectionFailure.isSome()) {
                 return
             } else {
                 var list = getConnectList()
@@ -205,7 +208,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                 } else {
                     if (doRebalance) {
                         if (connectedToPriority || (!doReconnectMark && URLSupport.checkURLEquals(list.first,
-                            connectedTransportURL))) {
+                                        connectedTransportURL))) {
                             //负载均衡： 每次把URL洗牌，然后连接第一个，如果已经连接第一个，不再进行负载均衡
                             doRebalance = false
                             return
@@ -237,7 +240,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                                 //开启随机，洗牌backup，使用第一个
                                 l = Collections.shuffle<BackupTransport>(l)
                             }
-                            if (let Some(backup) <- l.popFirst()) {
+                            if (let Some(backup) <- l.removeFirst()) {
                                 backups.removeIf({e: BackupTransport => e == backup})
                                 transport = backup.transport
                                 url = backup.url
@@ -264,7 +267,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                     while ((transport.isSome() || list.size > 0) && connectedTransport.isNone() && !disposed) {
                         try {
                             if (transport.isNone()) {
-                                if (let Some(first) <- list.popFirst()) {
+                                if (let Some(first) <- list.removeFirst()) {
                                     var connectUrl = URLSupport.addExtraQuery(first, nestedExtraQueryOptions)
                                     transport = TransportFactory.compositeConnect(connectUrl)
                                     url = connectUrl
@@ -371,11 +374,11 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
         if (updateURIsSupported) {
             let copy: HashSet<String> = HashSet<String>()
             synchronized(reconnectMutex) {
-                copy.putAll(this.updated)
+                copy.add(all: this.updated)
                 this.updated.clear()
                 for (updateURL in updatedURLs) {
                     if (!Collections.contains<String>(updated, updateURL)) {
-                        updated.append(updateURL)
+                        updated.addLast(updateURL)
                     }
                     if (let Some(failedConnectTransportURL) <- failedConnectTransportURL) {
                         if (!URLSupport.checkURLEquals(failedConnectTransportURL, URL.parse(updateURL))) {
@@ -403,7 +406,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                 var connectList = getConnectList()
                 for (connectUrl in connectList) {
                     backupList.removeIf({e: URL => URLSupport.checkURLEquals(connectUrl, e)})
-                    backupList.append(connectUrl)
+                    backupList.addLast(connectUrl)
                 }
 
                 backups.removeIf({e: BackupTransport => e.disposed})
@@ -422,10 +425,10 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                                     backupTransport.transport = t
                                     if (priorityBackup && isPriority(url)) {
                                         priorityBackupAvailable = true
-                                        backups.prepend(backupTransport)
+                                        backups.addFirst(backupTransport)
                                         // 移除优先级最低的一个
                                         if (backups.size > backupPoolSize) {
-                                            var disposeTransport = backups.popLast()
+                                            var disposeTransport = backups.removeLast()
                                             if (let Some(disposeTransport) <- disposeTransport) {
                                                 disposeTransport.disposed = true
                                                 var transport = disposeTransport.transport
@@ -436,7 +439,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                                             }
                                         }
                                     } else {
-                                        backups.append(backupTransport)
+                                        backups.addLast(backupTransport)
                                     }
                                 } catch (ex: Exception) {
                                     logger.error("Failed to build backup", ex)
@@ -467,7 +470,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                     if (!Collections.contains<String>(urls, url)) {
                         newURL = true
                     }
-                    urls.append(url)
+                    urls.addLast(url)
                 }
             }
             if (newURL) {
@@ -511,10 +514,10 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
 
     private func getConnectList(): LinkedList<URL> {
         let uniqueUrls: HashSet<String> = HashSet<String>(updated)
-        uniqueUrls.putAll(urls)
+        uniqueUrls.add(all: urls)
 
         let uniqueArray = uniqueUrls.toArray()
-        var list = LinkedList<URL>(Array<URL>(uniqueUrls.size, {index: Int64 => URL.parse(uniqueArray[index])}))
+        var list = LinkedList<URL>(uniqueUrls.size, {index: Int64 => URL.parse(uniqueArray[index])})
 
         var oldSize = list.size
         if (let Some(failedConnectTransportURL) <- failedConnectTransportURL) {
@@ -527,7 +530,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
 
         if (list.size < oldSize) {
             if (let Some(failedConnectTransportURL) <- failedConnectTransportURL) {
-                list.append(failedConnectTransportURL)
+                list.addLast(failedConnectTransportURL)
             }
         }
         return list
@@ -545,7 +548,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                 if (logger.isDebugEnabled()) {
                     logger.debug("Waiting ${reconnectDelay} ms before attempting connection")
                 }
-                sleepMutex.wait(timeout: Duration.millisecond * reconnectDelay)
+                sleepCondition.wait(timeout: Duration.millisecond * reconnectDelay)
             }
         }
 
@@ -626,7 +629,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                     processCommand(response)
                 }
                 return
-            } else if (let Some(messagePull) <- command as MessagePull) {
+            } else if (let Some(messagePull) <- (command as MessagePull)) {
                 //模拟响应
                 if (messagePull.timeout != 0) {
                     var dispatch = MessageDispatch()
@@ -635,12 +638,12 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                     processCommand(dispatch)
                 }
                 return
-            } else if (command is Message && timeout > 0 && Duration.since(startTime) > timeoutVal) {
+            } else if (command is Message && timeout > 0 && DateTime.now() - startTime > timeoutVal) {
                 timeoutMark = true
                 break
             }
             synchronized(sleepMutex) {
-                sleepMutex.wait(timeout: Duration.millisecond * 100)
+                sleepCondition.wait(timeout: Duration.millisecond * 100)
             }
         }
 
@@ -648,16 +651,16 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
         synchronized(reconnectMutex) {
             if (let Some(tranport) <- connectedTransport) {
                 var isTracked: Bool = false
-                if (let Some(command) <- command as Command) {
+                if (let Some(command) <- (command as Command)) {
                     if (let Some(response) <- stateTrackerVal.track(command)) {
-                        if (let Some(trackedResponse) <- response as Tracked) {
+                        if (let Some(trackedResponse) <- (response as Tracked)) {
                             isTracked = true
                             if (trackedResponse.isWaitingForResponse()) {
-                                requestMap.put(command.commandId, trackedResponse)
+                                requestMap.add(command.commandId, trackedResponse)
                             }
                         }
                     } else if (!isTracked && command.responseRequired) {
-                        requestMap.put(command.commandId, command)
+                        requestMap.add(command.commandId, command)
                     }
                 }
 
@@ -668,7 +671,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
                     }
                 } catch (ex: TransportException) {
                     if (!canReconnect()) {
-                        if (let Some(command) <- command as Command) {
+                        if (let Some(command) <- (command as Command)) {
                             if (command.responseRequired) {
                                 requestMap.remove(command.commandId)
                             }
@@ -694,7 +697,7 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
         }
         if (!disposed) {
             if (let Some(error) <- error) {
-                if (let Some(exception) <- error as TransportException) {
+                if (let Some(exception) <- (error as TransportException)) {
                     throw exception
                 }
                 throw TransportException(error.message, error)
@@ -740,13 +743,13 @@ public class FailoverTransport <: TransportListener & Transport & Runnable {
         var urls = priorityURIs.trimAscii()
         if (!urls.isEmpty()) {
             for (url in urls.split(",", removeEmpty: true)) {
-                priorityList.append(URL.parse(url))
+                priorityList.addLast(URL.parse(url))
             }
         }
     }
 
     public override func narrow(target: TypeInfo): Any {
-        if (TypeInfo.of(this).isSubtypeOf(target)) {
+        if (ClassTypeInfo.of(this).isSubtypeOf(target)) {
             return this
         }
         return Option<Transport>.None

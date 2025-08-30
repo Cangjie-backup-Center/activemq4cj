@@ -66,7 +66,7 @@ public class SessionInfo <: BaseCommand {
         if (!(other is SessionInfo)) {
             return false
         }
-        if (let Some(other) <- other as SessionInfo) {
+        if (let Some(other) <- (other as SessionInfo)) {
             if (this.sessionIdVal != other.sessionIdVal) {
                 return false
             }
@@ -82,7 +82,7 @@ public class SessionInfo <: BaseCommand {
         if (!(other is SessionInfo)) {
             return true
         }
-        if (let Some(other) <- other as SessionInfo) {
+        if (let Some(other) <- (other as SessionInfo)) {
             if (this.sessionIdVal != other.sessionIdVal) {
                 return false
             }
@@ -152,7 +152,7 @@ public class SessionId <: DataStructure & Equatable<SessionId> {
         if (!(other is SessionId)) {
             return false
         }
-        if (let Some(other) <- other as SessionId) {
+        if (let Some(other) <- (other as SessionId)) {
             if (!checkEquals(other)) {
                 return false
             }
@@ -164,7 +164,7 @@ public class SessionId <: DataStructure & Equatable<SessionId> {
         if (!(other is SessionId)) {
             return true
         }
-        if (let Some(other) <- other as SessionId) {
+        if (let Some(other) <- (other as SessionId)) {
             if (!checkEquals(other)) {
                 return true
             }

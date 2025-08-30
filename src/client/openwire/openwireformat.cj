@@ -26,10 +26,10 @@ public class OpenWireFormat <: WireFormat & Equatable<OpenWireFormat> & Hashable
     public static let DEFAULT_LEGACY_VERSION: Int32 = Int32(CommandTypes.PROTOCOL_LEGACY_STORE_VERSION)
     //注册多个版本的MarshallerFactory
     private static let marshallerFactoryRegistry: HashMap<Int32, OpenWireMarshallerFactory> = HashMap<Int32, OpenWireMarshallerFactory>(
-        )
+    )
 
     static init() {
-        marshallerFactoryRegistry.put(12, MarshallerFactory())
+        marshallerFactoryRegistry.add(12, MarshallerFactory())
     }
 
     public static let NULL_TYPE: Byte = CommandTypes.NULL
@@ -79,11 +79,11 @@ public class OpenWireFormat <: WireFormat & Equatable<OpenWireFormat> & Hashable
             info.setCacheEnabled(this.context.cacheEnabled)
 
             this.context.tightEncodingEnabled = info.isTightEncodingEnabled() &&
-                preferedWireFormatInfo.isTightEncodingEnabled()
+                    preferedWireFormatInfo.isTightEncodingEnabled()
             info.setTightEncodingEnabled(this.context.tightEncodingEnabled)
 
             this.context.sizePrefixDisabled = info.isSizePrefixDisabled() &&
-                preferedWireFormatInfo.isSizePrefixDisabled()
+                    preferedWireFormatInfo.isSizePrefixDisabled()
             info.setSizePrefixDisabled(this.context.sizePrefixDisabled)
 
             if (this.context.cacheEnabled) {

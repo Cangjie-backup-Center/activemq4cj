@@ -30,7 +30,7 @@ public class ProducerIdMarshaller <: BaseDataStreamMarshaller {
     // | Byte |   String     | Int64     | Int64  |
     // +------+--------------+-----------+--------+
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(producerId) <- object as ProducerId) {
+        if (let Some(producerId) <- (object as ProducerId)) {
             super.looseMarshal(producerId, dataOut)
             looseMarshalString(producerId.connectionId, dataOut)
             dataOut.putInt64(producerId.value)
@@ -39,7 +39,7 @@ public class ProducerIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(producerId) <- data as ProducerId) {
+        if (let Some(producerId) <- (data as ProducerId)) {
             super.looseUnmarshal(producerId, dataIn)
             producerId.connectionId = looseUnmarshalString(dataIn)
             producerId.value = dataIn.getInt64()
@@ -48,7 +48,7 @@ public class ProducerIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(producerId) <- object as ProducerId) {
+        if (let Some(producerId) <- (object as ProducerId)) {
             super.tightMarshal(producerId, dataOut, bs)
             tightMarshalString(producerId.connectionId, dataOut, bs)
             tightMarshalLong(producerId.value, dataOut, bs)
@@ -57,7 +57,7 @@ public class ProducerIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(producerId) <- data as ProducerId) {
+        if (let Some(producerId) <- (data as ProducerId)) {
             super.tightUnmarshal(producerId, dataIn, bs)
             producerId.connectionId = tightUnmarshalString(dataIn, bs)
             producerId.value = tightUnmarshalLong(dataIn, bs)
@@ -72,22 +72,22 @@ public class ProducerIdMarshaller <: BaseDataStreamMarshaller {
 
 public class ProducerInfoMarshaller <: BaseCommandMarshaller {
     //                                                           [=======if not null is 1=======================]              [==if not null is 1==]
-    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+---------+ ]  
-    // | size | type | commandId | responseRequired | not null | [ |  type | connectionId | value | sessionId | ] | not null | [ | type | Name    | ]  
-    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+---------+ ]  ==>                                          
-    // | Int32| Byte |   Int32   |   Byte           | Byte     | [ |  Byte |  String      | Int64 | Int64     | ] | Byte     | [ | Byte | String  | ]      
-    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+---------+ ]                               
+    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+---------+ ]
+    // | size | type | commandId | responseRequired | not null | [ |  type | connectionId | value | sessionId | ] | not null | [ | type | Name    | ]
+    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+---------+ ]  ==>
+    // | Int32| Byte |   Int32   |   Byte           | Byte     | [ |  Byte |  String      | Int64 | Int64     | ] | Byte     | [ | Byte | String  | ]
+    // +------+------+-----------+------------------+----------+ [ +-------+--------------+-------+-----------+ ] +----------+ [ +------+---------+ ]
     //                                                           [========producerId============================]              [=====destination====]
     //                  [==========if not null is 1===================]
     //      +----------+ [ +------+--------+        +-------+--------+ ] +---------------+------------+
-    //      | not null | [ | type | value  |        |type   | value  | ] | dispatchAsync | windowSize |                              
-    // ==>  +----------+ [ +------+--------+  ..... +-------+--------+ ] +---------------+------------+                                     
+    //      | not null | [ | type | value  |        |type   | value  | ] | dispatchAsync | windowSize |
+    // ==>  +----------+ [ +------+--------+  ..... +-------+--------+ ] +---------------+------------+
     //      | Byte     | [ | Byte | String |        | Byte  | String | ] |   Bool        |   Int32    |
     //      +----------+ [ +------+--------+        +-------+--------+ ] +---------------+------------+
     //                   [=========BrokerId Array======================]
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(producerInfo) <- object as ProducerInfo) {
+        if (let Some(producerInfo) <- (object as ProducerInfo)) {
             super.looseMarshal(producerInfo, dataOut)
             //producerId
             looseMarshalCachedObject<ProducerId>(producerInfo.producerId, dataOut)
@@ -100,13 +100,13 @@ public class ProducerInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(producerInfo) <- data as ProducerInfo) {
+        if (let Some(producerInfo) <- (data as ProducerInfo)) {
             super.looseUnmarshal(producerInfo, dataIn)
             producerInfo.producerId = looseUnmarsalCachedObject<ProducerId>(dataIn)
             producerInfo.destination = looseUnmarsalCachedObject<ActiveMQDestination>(dataIn)
             if (MarshallingSupport.getBool(dataIn)) {
                 let size = Int64(dataIn.getInt16())
-                let brokerPath = Array<BrokerId>(size, item: BrokerId())
+                let brokerPath = Array<BrokerId>(size, repeat: BrokerId())
                 for (j in 0..size) {
                     if (let Some(brokerId) <- looseUnmarsalNestedObject<BrokerId>(dataIn)) {
                         brokerPath[j] = brokerId
@@ -120,7 +120,7 @@ public class ProducerInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(producerInfo) <- object as ProducerInfo) {
+        if (let Some(producerInfo) <- (object as ProducerInfo)) {
             super.tightMarshal(producerInfo, dataOut, bs)
             tightMarshalCachedObject<ProducerId>(producerInfo.producerId, dataOut, bs)
             tightMarshalCachedObject<ActiveMQDestination>(producerInfo.destination, dataOut, bs)
@@ -132,13 +132,13 @@ public class ProducerInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(producerInfo) <- data as ProducerInfo) {
+        if (let Some(producerInfo) <- (data as ProducerInfo)) {
             super.tightUnmarshal(producerInfo, dataIn, bs)
             producerInfo.producerId = tightUnmarsalCachedObject<ProducerId>(dataIn, bs)
             producerInfo.destination = tightUnmarsalCachedObject<ActiveMQDestination>(dataIn, bs)
             if (bs.readBool()) {
                 let size = Int64(dataIn.getInt16())
-                let brokerPath = Array<BrokerId>(size, item: BrokerId())
+                let brokerPath = Array<BrokerId>(size, repeat: BrokerId())
                 for (j in 0..size) {
                     if (let Some(brokerId) <- tightUnmarshalNestedObject<BrokerId>(dataIn, bs)) {
                         brokerPath[j] = brokerId

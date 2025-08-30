@@ -491,7 +491,7 @@ public abstract class Message <: BaseCommand & MarshallAware {
     public func setProperty(name: String, value: Any) {
         lazyCreateProperties()
         if (let Some(properties) <- this.properties) {
-            properties.put(name, value)
+            properties.add(name, value)
         }
     }
 
@@ -565,17 +565,19 @@ public abstract class Message <: BaseCommand & MarshallAware {
                 }
                 return None
             case "JMSXGroupFirstForConsumer" => return jmsXGroupFirstForConsumer
-            case _ => if (let Some(properties) <- this.properties) {
-                return properties.get(name)
-            } else {
-                if (let Some(marshalledProperties) <- this.marshalledProperties) {
-                    this.properties = MarshallingSupport.unmarshalPrimitiveMap(ByteBuffer.wrap(marshalledProperties))
-                    this.marshalledProperties = None
-                    return getProperty(name)
+            case _ =>
+                if (let Some(properties) <- this.properties) {
+                    return properties.get(name)
                 } else {
-                    return None
+                    if (let Some(marshalledProperties) <- this.marshalledProperties) {
+                        this.properties = MarshallingSupport.unmarshalPrimitiveMap(
+                            ByteBuffer.wrap(marshalledProperties))
+                        this.marshalledProperties = None
+                        return getProperty(name)
+                    } else {
+                        return None
+                    }
                 }
-            }
         }
     }
 
@@ -832,7 +834,7 @@ public open class ActiveMQMessage <: Message & CJMSMessage {
         if (!(other is ActiveMQMessage)) {
             return false
         }
-        if (let Some(other) <- other as ActiveMQMessage) {
+        if (let Some(other) <- (other as ActiveMQMessage)) {
             if (!super.checkEquals(other)) {
                 return false
             }
@@ -844,7 +846,7 @@ public open class ActiveMQMessage <: Message & CJMSMessage {
         if (!(other is ActiveMQMessage)) {
             return true
         }
-        if (let Some(other) <- other as ActiveMQMessage) {
+        if (let Some(other) <- (other as ActiveMQMessage)) {
             if (!super.checkEquals(other)) {
                 return true
             }
@@ -871,7 +873,7 @@ public open class ActiveMQMessage <: Message & CJMSMessage {
                 compressOutputStream.flush()
                 compressOutputStream.close()
 
-                rc = Array<Byte>(stream.length, item: 0)
+                rc = Array<Byte>(stream.length, repeat: 0)
                 stream.read(rc)
             }
         }
@@ -892,7 +894,7 @@ public open class ActiveMQMessage <: Message & CJMSMessage {
                 decompressOutStream.flush()
                 decompressOutStream.close()
 
-                rc = Array<Byte>(stream.length, item: 0)
+                rc = Array<Byte>(stream.length, repeat: 0)
                 stream.read(rc)
             }
         }
@@ -1190,7 +1192,7 @@ public open class ActiveMQMessage <: Message & CJMSMessage {
     public override func getStringProperty(name: String): String {
         let value = getProperty(name)
         if (let Some(value) <- value) {
-            if (let Some(s) <- value as Option<String>) {
+            if (let Some(s) <- (value as Option<String>)) {
                 if (let Some(str) <- s) {
                     return str
                 }
@@ -1207,7 +1209,7 @@ public open class ActiveMQMessage <: Message & CJMSMessage {
 
     public func checkValidObject(value: Any) {
         // 允许设置None<Any>
-        if (let Some(value) <- value as Option<Any>) {
+        if (let Some(value) <- (value as Option<Any>)) {
             if (value.isNone()) {
                 return
             }
@@ -1274,30 +1276,31 @@ public open class ActiveMQMessage <: Message & CJMSMessage {
                 throw MessageFormatException("Property JMSCorrelationID cannot be set")
             }
 
-            case "JMSDeliveryMode" => if (let Some(value) <- value as String) {
-                if (value == "PERSISTENT") {
-                    setCJMSDeliveryMode(DeliveryMode.PERSISTENT)
-                } else if (value == "NON_PERSISTENT") {
-                    setCJMSDeliveryMode(DeliveryMode.NON_PERSISTENT)
-                }
-            } else if (let Some(value) <- value as Int32) {
-                if (value == PERSISTENT) {
-                    setCJMSDeliveryMode(DeliveryMode.PERSISTENT)
-                } else if (value == NON_PERSISTENT) {
-                    setCJMSDeliveryMode(DeliveryMode.NON_PERSISTENT)
-                }
-            } else {
-                try {
-                    var rc = TypeConversionSupport.genericConvert<Bool>(value, TypeInfo.of<Bool>())
-                    if (rc) {
+            case "JMSDeliveryMode" =>
+                if (let Some(value) <- (value as String)) {
+                    if (value == "PERSISTENT") {
                         setCJMSDeliveryMode(DeliveryMode.PERSISTENT)
-                    } else {
+                    } else if (value == "NON_PERSISTENT") {
                         setCJMSDeliveryMode(DeliveryMode.NON_PERSISTENT)
                     }
-                } catch (e: IllegalArgumentException) {
-                    throw MessageFormatException("Property JMSDeliveryMode cannot be set")
+                } else if (let Some(value) <- (value as Int32)) {
+                    if (value == PERSISTENT) {
+                        setCJMSDeliveryMode(DeliveryMode.PERSISTENT)
+                    } else if (value == NON_PERSISTENT) {
+                        setCJMSDeliveryMode(DeliveryMode.NON_PERSISTENT)
+                    }
+                } else {
+                    try {
+                        var rc = TypeConversionSupport.genericConvert<Bool>(value, TypeInfo.of<Bool>())
+                        if (rc) {
+                            setCJMSDeliveryMode(DeliveryMode.PERSISTENT)
+                        } else {
+                            setCJMSDeliveryMode(DeliveryMode.NON_PERSISTENT)
+                        }
+                    } catch (e: IllegalArgumentException) {
+                        throw MessageFormatException("Property JMSDeliveryMode cannot be set")
+                    }
                 }
-            }
 
             case "JMSExpiration" => try {
                 setCJMSExpiration(TypeConversionSupport.genericConvert<Int64>(value, TypeInfo.of<Int64>()))
@@ -1475,7 +1478,7 @@ public class MessageId <: DataStructure & Equatable<MessageId> & Hashable {
         if (!(other is MessageId)) {
             return false
         }
-        if (let Some(other) <- other as MessageId) {
+        if (let Some(other) <- (other as MessageId)) {
             if (!checkEquals(other)) {
                 return false
             }
@@ -1487,7 +1490,7 @@ public class MessageId <: DataStructure & Equatable<MessageId> & Hashable {
         if (!(other is MessageId)) {
             return true
         }
-        if (let Some(other) <- other as MessageId) {
+        if (let Some(other) <- (other as MessageId)) {
             if (!checkEquals(other)) {
                 return true
             }

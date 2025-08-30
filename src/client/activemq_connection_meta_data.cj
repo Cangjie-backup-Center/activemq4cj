@@ -60,11 +60,11 @@ public class ActiveMQConnectionMetaData <: ConnectionMetaData {
 
     public func getCMSXPropertyNames(): LinkedList<String> {
         let rc = LinkedList<String>()
-        rc.append("CJMSXUserID")
-        rc.append("CJMSXGroupID")
-        rc.append("CJMSXGroupSeq")
-        rc.append("CJMSXDeliveryCount")
-        rc.append("CJMSXProducerTXID")
+        rc.addLast("CJMSXUserID")
+        rc.addLast("CJMSXGroupID")
+        rc.addLast("CJMSXGroupSeq")
+        rc.addLast("CJMSXDeliveryCount")
+        rc.addLast("CJMSXProducerTXID")
         return rc
     }
 }

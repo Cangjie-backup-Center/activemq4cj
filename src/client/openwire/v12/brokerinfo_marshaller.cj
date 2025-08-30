@@ -39,7 +39,7 @@ public class BrokerInfoMarshaller <: BaseCommandMarshaller {
     //     +------------------+-------------------+--------------+------------------+-------------------+ 
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(brokerInfo) <- object as BrokerInfo) {
+        if (let Some(brokerInfo) <- (object as BrokerInfo)) {
             super.looseMarshal(brokerInfo, dataOut)
             looseMarshalCachedObject<BrokerId>(brokerInfo.brokerId, dataOut)
             looseMarshalString(brokerInfo.brokerURL, dataOut)
@@ -57,13 +57,13 @@ public class BrokerInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(brokerInfo) <- data as BrokerInfo) {
+        if (let Some(brokerInfo) <- (data as BrokerInfo)) {
             super.looseUnmarshal(brokerInfo, dataIn)
             brokerInfo.brokerId = looseUnmarsalCachedObject<BrokerId>(dataIn)
             brokerInfo.brokerURL = looseUnmarshalString(dataIn)
             if (MarshallingSupport.getBool(dataIn)) {
                 let size = Int64(dataIn.getInt16())
-                let peerBrokerInfos = Array<BrokerInfo>(size, item: BrokerInfo())
+                let peerBrokerInfos = Array<BrokerInfo>(size, repeat: BrokerInfo())
                 for (i in 0..size) {
                     if (let Some(brokerInfo) <- looseUnmarsalNestedObject<BrokerInfo>(dataIn)) {
                         peerBrokerInfos[i] = brokerInfo
@@ -84,7 +84,7 @@ public class BrokerInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(brokerInfo) <- object as BrokerInfo) {
+        if (let Some(brokerInfo) <- (object as BrokerInfo)) {
             super.tightMarshal(brokerInfo, dataOut, bs)
             tightMarshalCachedObject<BrokerId>(brokerInfo.brokerId, dataOut, bs)
             tightMarshalString(brokerInfo.brokerURL, dataOut, bs)
@@ -102,13 +102,13 @@ public class BrokerInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(brokerInfo) <- data as BrokerInfo) {
+        if (let Some(brokerInfo) <- (data as BrokerInfo)) {
             super.tightUnmarshal(data, dataIn, bs)
             brokerInfo.brokerId = tightUnmarsalCachedObject<BrokerId>(dataIn, bs)
             brokerInfo.brokerURL = tightUnmarshalString(dataIn, bs)
             if (bs.readBool()) {
                 let size = Int64(dataIn.getInt16())
-                let peerBrokerInfos = Array<BrokerInfo>(size, item: BrokerInfo())
+                let peerBrokerInfos = Array<BrokerInfo>(size, repeat: BrokerInfo())
                 for (i in 0..size) {
                     if (let Some(brokerInfo) <- tightUnmarshalNestedObject<BrokerInfo>(dataIn, bs)) {
                         peerBrokerInfos[i] = brokerInfo
@@ -139,12 +139,12 @@ public class BrokerIdMarshaller <: BaseDataStreamMarshaller {
 
     // +------+--------+
     // | type | value  |
-    // +------+--------+                                 
+    // +------+--------+
     // | Byte | String |
     // +------+--------+
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(brokerId) <- object as BrokerId) {
+        if (let Some(brokerId) <- (object as BrokerId)) {
             super.looseMarshal(object, dataOut)
             if (let Some(value) <- brokerId.value) {
                 MarshallingSupport.putBool(true, dataOut)
@@ -156,20 +156,20 @@ public class BrokerIdMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(brokerId) <- data as BrokerId) {
+        if (let Some(brokerId) <- (data as BrokerId)) {
             brokerId.value = looseUnmarshalString(dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(brokerId) <- object as BrokerId) {
+        if (let Some(brokerId) <- (object as BrokerId)) {
             super.tightMarshal(brokerId, dataOut, bs)
             tightMarshalString(brokerId.value, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(brokerId) <- data as BrokerId) {
+        if (let Some(brokerId) <- (data as BrokerId)) {
             super.tightUnmarshal(brokerId, dataIn, bs)
             brokerId.value = tightUnmarshalString(dataIn, bs)
         }

@@ -72,7 +72,7 @@ public class QueueConsumerPriorityTest {
 
     private func createConnection(): Connection {
         var conn = TestUtils.createConnection()
-        if (let Some(activemqConn) <- conn as ActiveMQConnection) {
+        if (let Some(activemqConn) <- (conn as ActiveMQConnection)) {
             activemqConn.setClientID(TEST_CLIENT_ID)
             activemqConn.messagePrioritySupported = true
         }

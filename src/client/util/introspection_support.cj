@@ -33,11 +33,12 @@ public class IntrospectionSupport {
         while (true) {
             let next: Option<(String, T)> = iterator.next()
             match (next) {
-                case Some((k, v)) => if (k.startsWith(optionPrefix)) {
-                    let name = k[optionPrefix.size..k.size]
-                    rc.put(name, v)
-                    iterator.remove()
-                }
+                case Some((k, v)) =>
+                    if (k.startsWith(optionPrefix)) {
+                        let name = k[optionPrefix.size..k.size]
+                        rc[name] = v
+                        iterator.remove()
+                    }
                 case None => break
             }
         }
@@ -60,12 +61,12 @@ public class IntrospectionSupport {
                         target,
                         TypeConversionSupport.convert(v, instancePropertyInfo.typeInfo)
                     )
-                    deletetKeys.append(k)
+                    deletetKeys.addLast(k)
                 } catch (ex: InfoNotFoundException) {
                 }
             }
         }
-        props.removeAll(deletetKeys)
+        props.remove(all: deletetKeys)
     }
 
     public static func setProperties(target: Any, props: HashMap<String, Any>): Unit {
@@ -75,10 +76,10 @@ public class IntrospectionSupport {
             try {
                 let instancePropertyInfo = info.getInstanceProperty(k)
                 instancePropertyInfo.setValue(target, TypeConversionSupport.convert(v, instancePropertyInfo.typeInfo))
-                deletetKeys.append(k)
+                deletetKeys.addLast(k)
             } catch (ex: InfoNotFoundException) {
             }
         }
-        props.removeAll(deletetKeys)
+        props.remove(all: deletetKeys)
     }
 }

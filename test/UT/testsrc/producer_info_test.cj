@@ -39,7 +39,7 @@ public class ProducerInfoTest {
         connection.start()
         connection.createSession()
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.syncSendPacket(command)
         }
         let format = format.getOrThrow()

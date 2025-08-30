@@ -38,7 +38,7 @@ public abstract class BaseDataStreamMarshaller <: DataStreamMarshaller {
     }
 
     public open func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(object) <- object as DataStructure) {
+        if (let Some(object) <- (object as DataStructure)) {
             dataOut.putByte(object.getDataStructureType())
         }
     }
@@ -133,7 +133,7 @@ public abstract class BaseDataStreamMarshaller <: DataStreamMarshaller {
     protected func looseUnmarshalByteArray(dataIn: ByteBuffer): ?Array<Byte> {
         if (MarshallingSupport.getBool(dataIn)) {
             let size = dataIn.getInt32()
-            let byteArray = Array<Byte>(Int64(size), item: 0)
+            let byteArray = Array<Byte>(Int64(size), repeat: 0)
             dataIn.get(byteArray)
             return byteArray
         }
@@ -197,7 +197,10 @@ public abstract class BaseDataStreamMarshaller <: DataStreamMarshaller {
             if (isStackTraceEnabled()) {
                 let len = dataIn.getInt16()
                 if (len > 0) {
-                    let array = Array<StackTraceElement>(Int64(len), item: StackTraceElement("None", "None", "None", 0))
+                    let array = Array<StackTraceElement>(
+                            Int64(len),
+                            repeat: StackTraceElement("None", "None", "None", 0)
+                    )
                     for (i in 0..len) {
                         let declaringClass = looseUnmarshalString(dataIn).getOrDefault({=> "None"})
                         let methodName = looseUnmarshalString(dataIn).getOrDefault({=> "None"})
@@ -345,7 +348,7 @@ public abstract class BaseDataStreamMarshaller <: DataStreamMarshaller {
     protected func tightUnmarshalByteArray(dataIn: ByteBuffer, bs: BoolStream): ?Array<Byte> {
         if (bs.readBool()) {
             let size = dataIn.getInt32()
-            let rc = Array<Byte>(Int64(size), item: 0)
+            let rc = Array<Byte>(Int64(size), repeat: 0)
             dataIn.get(rc)
             return rc
         }
@@ -425,7 +428,10 @@ public abstract class BaseDataStreamMarshaller <: DataStreamMarshaller {
             if (isStackTraceEnabled()) {
                 let len = Int64(dataIn.getInt16())
                 if (len > 0) {
-                    let array = Array<StackTraceElement>(Int64(len), item: StackTraceElement("None", "None", "None", 0))
+                    let array = Array<StackTraceElement>(
+                            Int64(len),
+                            repeat: StackTraceElement("None", "None", "None", 0)
+                    )
                     for (i in 0..len) {
                         let declaringClass = tightUnmarshalString(dataIn, bs).getOrDefault({=> "None"})
                         let methodName = tightUnmarshalString(dataIn, bs).getOrDefault({=> "None"})

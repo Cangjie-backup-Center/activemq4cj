@@ -32,7 +32,7 @@ public class SubscriptionInfoMarshaller <: BaseDataStreamMarshaller {
     // +------+------------+------------+ [ +------+------------------------+ ] +------------+------------------+------------+ [ +------+------------------------+ ] +----------+
     //                                    [========ActiveMQDestination========]                                                [========ActiveMQDestination========]
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(subscriptionInfo) <- object as SubscriptionInfo) {
+        if (let Some(subscriptionInfo) <- (object as SubscriptionInfo)) {
             super.looseMarshal(subscriptionInfo, dataOut)
             looseMarshalString(subscriptionInfo.clientId, dataOut)
             looseMarshalCachedObject<ActiveMQDestination>(subscriptionInfo.destination, dataOut)
@@ -44,7 +44,7 @@ public class SubscriptionInfoMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(subscriptionInfo) <- data as SubscriptionInfo) {
+        if (let Some(subscriptionInfo) <- (data as SubscriptionInfo)) {
             super.looseUnmarshal(subscriptionInfo, dataIn)
             subscriptionInfo.clientId = looseUnmarshalString(dataIn)
             subscriptionInfo.destination = looseUnmarsalCachedObject<ActiveMQDestination>(dataIn)

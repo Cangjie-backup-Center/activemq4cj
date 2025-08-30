@@ -22,8 +22,7 @@
  */
 package activemq4cj.cjms
 
-internal import serialization.serialization.DataModel
-internal import serialization.serialization.Serializable
+internal import stdx.serialization.serialization.DataModel
+internal import stdx.serialization.serialization.Serializable
 internal import std.collection.LinkedList
 internal import std.collection.Map
-internal import std.time.Duration

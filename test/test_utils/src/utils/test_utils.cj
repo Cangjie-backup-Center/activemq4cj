@@ -23,16 +23,15 @@
 
 package activemq_sdk_test_utils.utils
 
-internal import encoding.json.stream.*
-internal import encoding.json.*
-internal import encoding.url.URL
-internal import encoding.url.Form
+internal import stdx.encoding.json.stream.*
+internal import stdx.encoding.json.*
+internal import stdx.encoding.url.URL
+internal import stdx.encoding.url.Form
 internal import std.fs.*
 internal import std.collection.*
 internal import std.convert.*
 internal import std.math.MathExtension
 internal import std.sync.ReentrantMutex
-internal import std.time.{Duration, DurationExtension}
 internal import activemq4cj.client.ActiveMQConnection
 internal import activemq4cj.client.ActiveMQConnectionFactory
 internal import activemq4cj.client.api.ActiveMQException
@@ -93,13 +92,13 @@ public class TestUtils {
 
     public static func buildWireFormat(): WireFormat {
         let wireFormatFactory = OpenWireFormatFactory()
-        let path = findEnvironmentConfigFile(Directory("."))
+        let path = findEnvironmentConfigFile(Path("."))
         let jsonObj = getConfigJsonValue(path)
         if (let Some(wireformat) <- jsonObj.get("wireformat")) {
             configWireFormatFactory(wireFormatFactory, wireformat.asObject())
         }
         let format = wireFormatFactory.createWireFormat()
-        if (let Some(openWireFormat) <- format as OpenWireFormat) {
+        if (let Some(openWireFormat) <- (format as OpenWireFormat)) {
             if (let Some(preferedWireFormatInfo) <- openWireFormat.getPreferedWireFormatInfo()) {
                 openWireFormat.renegotiateWireFormat(preferedWireFormatInfo)
             }
@@ -144,11 +143,11 @@ public class TestUtils {
     }
 
     private static func getConfigJsonValue(path: Path): JsonObject {
-        let file = File(path, OpenOption.Open(true, false))
+        let file = File(path, OpenMode.Read)
         let size = file.length
 
         try {
-            let buffer = Array<Byte>(size, item: 0)
+            let buffer = Array<Byte>(size, repeat:  0)
 
             var readCount = 0
             var totalReadCount = 0
@@ -182,7 +181,7 @@ public class TestUtils {
     }
 
     private static func buildBrokerURL(): String {
-        let path = findEnvironmentConfigFile(Directory("."))
+        let path = findEnvironmentConfigFile(Path("."))
         let jsonObj = getConfigJsonValue(path)
 
         var brokerURL = URL.parse("tcp://127.0.0.1:61616")
@@ -291,22 +290,21 @@ public class TestUtils {
         }
     }
 
-    private static func findEnvironmentConfigFile(currentDir: Directory): Path {
-        let path = currentDir.info.path
-        let environmentPath = path.join("environment.json")
+    private static func findEnvironmentConfigFile(currentDir: Path): Path {
+        let environmentPath = currentDir.join("environment.json")
         try {
-            if (File.exists(environmentPath)) {
+            if (exists(environmentPath)) {
                 return environmentPath
             }
         } catch (ex: FSException) {
             ex.printStackTrace()
         }
 
-        var checkDirInfo = currentDir.info
+        var checkDirInfo = FileInfo(currentDir)
         while (let Some(parentInfo) <- checkDirInfo.parentDirectory) {
             let environmentPath = parentInfo.path.join("environment.json")
             try {
-                if (File.exists(environmentPath)) {
+                if (exists(environmentPath)) {
                     return environmentPath
                 }
             } catch (ex: FSException) {
@@ -321,7 +319,7 @@ public class TestUtils {
 
     private static func getValue(jsonValue: JsonValue): String {
         match (jsonValue.kind()) {
-            case JsString => if (let Some(jsonStr) <- jsonValue as JsonString) {
+            case JsString => if (let Some(jsonStr) <- (jsonValue as JsonString)) {
                 return jsonStr.getValue()
             } else {
                 throw ActiveMQException("Only JsString type is accept")

@@ -89,7 +89,7 @@ public open class ActiveMQConnectionFactory <: ConnectionFactory {
     private var rmIdFromConnectionIdVal: Bool = false
     private var consumerExpiryCheckEnabledVal: Bool = true
 
-    private let monitor = Monitor()
+    private let monitor = Mutex()
 
     public init() {
         this(DEFAULT_BROKER_BIND_URL)
@@ -231,21 +231,19 @@ public open class ActiveMQConnectionFactory <: ConnectionFactory {
             IntrospectionSupport.setProperties(redeliveryPolicy, jmsOptionsMap, "redeliveryPolicy.")
             this.redeliveryPolicy = redeliveryPolicy
 
-            IntrospectionSupport.setProperties(this, jmsOptionsMap)
-
-            if (let Some(clientIDPrefix) <- jmsOptionsMap.get("clientIDPrefix")) {
-                if (let Some(prefix) <- clientIDPrefix as Option<String>) {
+            if (let Some(clientIDPrefix) <- jmsOptionsMap.remove("clientIDPrefix")) {
+                if (let Some(prefix) <- (clientIDPrefix as Option<String>)) {
                     this.clientIDPrefixVal = prefix
                 }
-                jmsOptionsMap.remove("clientIDPrefix")
             }
 
-            if (let Some(clientID) <- jmsOptionsMap.get("clientID")) {
-                if (let Some(clientID) <- clientID as Option<String>) {
+            if (let Some(clientID) <- jmsOptionsMap.remove("clientID")) {
+                if (let Some(clientID) <- (clientID as Option<String>)) {
                     this.clientID = clientID
                 }
-                jmsOptionsMap.remove("clientID")
             }
+
+            IntrospectionSupport.setProperties(this, jmsOptionsMap)
 
             if (!jmsOptionsMap.isEmpty()) {
                 throw IllegalArgumentException(

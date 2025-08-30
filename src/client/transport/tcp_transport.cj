@@ -182,7 +182,7 @@ public class TcpTransport <: TransportListener & Transport {
     }
 
     public override func narrow(target: TypeInfo): Any {
-        if (TypeInfo.of(this).isSubtypeOf(target)) {
+        if (ClassTypeInfo.of(this).isSubtypeOf(target)) {
             return this
         }
         return Option<Transport>.None

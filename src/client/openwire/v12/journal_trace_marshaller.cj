@@ -30,28 +30,28 @@ public class JournalTraceMarshaller <: BaseDataStreamMarshaller {
     // | Byte | String     |
     // +------+------------+
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(journalTrace) <- object as JournalTrace) {
+        if (let Some(journalTrace) <- (object as JournalTrace)) {
             super.looseMarshal(journalTrace, dataOut)
             looseMarshalString(journalTrace.message, dataOut)
         }
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(journalTrace) <- data as JournalTrace) {
+        if (let Some(journalTrace) <- (data as JournalTrace)) {
             super.looseUnmarshal(journalTrace, dataIn)
             journalTrace.message = looseUnmarshalString(dataIn)
         }
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(journalTrace) <- object as JournalTrace) {
+        if (let Some(journalTrace) <- (object as JournalTrace)) {
             super.tightMarshal(journalTrace, dataOut, bs)
             tightMarshalString(journalTrace.message, dataOut, bs)
         }
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(journalTrace) <- data as JournalTrace) {
+        if (let Some(journalTrace) <- (data as JournalTrace)) {
             super.tightUnmarshal(journalTrace, dataIn, bs)
             journalTrace.message = tightUnmarshalString(dataIn, bs)
         }

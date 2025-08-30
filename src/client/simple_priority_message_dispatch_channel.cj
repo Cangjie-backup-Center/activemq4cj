@@ -25,7 +25,10 @@ package activemq4cj.client
 public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
     private static let MAX_PRIORITY = 10
     private let lists: Array<LinkedList<MessageDispatch>>
-    private let monitor: Monitor = Monitor()
+    private let monitor: Mutex = Mutex()
+    private let condition: Condition = synchronized(monitor) {
+        monitor.condition()
+    }
     private var closed: Bool = false
     private var running: Bool = false
     private var sizeVal: Int64 = 0
@@ -37,17 +40,17 @@ public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
 
     public func enqueue(message: MessageDispatch): Unit {
         synchronized(monitor) {
-            getList(message).append(message)
+            getList(message).addLast(message)
             this.sizeVal++
-            monitor.notify()
+            condition.notify()
         }
     }
 
     public func enqueueFirst(message: MessageDispatch): Unit {
         synchronized(monitor) {
-            getList(message).prepend(message)
+            getList(message).addFirst(message)
             this.sizeVal++
-            monitor.notify()
+            condition.notify()
         }
     }
 
@@ -59,10 +62,10 @@ public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
         synchronized(monitor) {
             while (timeout != Duration.Zero && !closed && (isEmpty() || !running)) {
                 if (timeout > Duration.Zero) {
-                    monitor.wait(timeout: timeout)
+                    condition.wait(timeout: timeout)
                     break
                 } else {
-                    monitor.wait()
+                    condition.wait()
                 }
             }
             if (closed || !running || isEmpty()) {
@@ -93,14 +96,14 @@ public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
     public func start(): Unit {
         synchronized(monitor) {
             running = true
-            monitor.notifyAll()
+            condition.notifyAll()
         }
     }
 
     public func stop(): Unit {
         synchronized(monitor) {
             running = false
-            monitor.notifyAll()
+            condition.notifyAll()
         }
     }
 
@@ -110,7 +113,7 @@ public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
                 running = false
                 closed = true
             }
-            monitor.notifyAll()
+            condition.notifyAll()
         }
     }
 
@@ -127,8 +130,12 @@ public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
         return closed
     }
 
-    public func getMutex(): Monitor {
+    public func getMutex(): Mutex {
         return this.monitor
+    }
+
+    public func getCondition(): Condition {
+        return this.condition
     }
 
     public func isRunning(): Bool {
@@ -175,7 +182,7 @@ public class SimplePriorityMessageDispatchChannel <: MessageDispatchChannel {
                 let list = lists[x]
                 if (!list.isEmpty()) {
                     this.sizeVal--
-                    return list.popFirst()
+                    return list.removeFirst()
                 }
             }
         }

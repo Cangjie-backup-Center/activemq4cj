@@ -23,7 +23,7 @@
 package activemq4cj.client.api
 
 public class BoolStream {
-    private var data: Array<Byte> = Array<Byte>(48, item: 0)
+    private var data: Array<Byte> = Array<Byte>(48, repeat: 0)
     //总字节数
     private var arrayLimit: Int16 = 0
     //数组位置
@@ -47,7 +47,7 @@ public class BoolStream {
             arrayLimit++
             if (Int64(arrayLimit) >= data.size) {
                 //扩容
-                let d = Array<Byte>(data.size * 2, item: 0)
+                let d = Array<Byte>(data.size * 2, repeat: 0)
                 data.copyTo(d, 0, 0, data.size)
                 data = d
             }
@@ -84,7 +84,7 @@ public class BoolStream {
             arrayLimit = dataIn.getInt16()
         }
         if (data.size < Int64(arrayLimit)) {
-            data = Array<Byte>(Int64(arrayLimit), item: 0)
+            data = Array<Byte>(Int64(arrayLimit), repeat: 0)
         }
         dataIn.get(data, 0, Int64(arrayLimit))
         clear()

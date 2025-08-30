@@ -40,7 +40,7 @@ public class CJMSExceptionSupport {
     }
 
     public static func create(cause: Exception): CJMSException {
-        if (let Some(ex) <- cause as CJMSException) {
+        if (let Some(ex) <- (cause as CJMSException)) {
             return ex
         }
         var msg = cause.message

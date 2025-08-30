@@ -32,20 +32,22 @@ main(): Unit {
         connection.start()
 
         try (session = connection.createSession()) {
-            let blobMessage = session.createBlobMessage()
-            if (let Some(blobMessage) <- blobMessage as ActiveMQBlobMessage) {
-                blobMessage.remoteBlobUrl = "192.168.8.251"
-            }
+            if (let Some(session) <- (session as ActiveMQSession) ) {
+                let blobMessage = session.createBlobMessage()
+                if (let Some(blobMessage) <- (blobMessage as ActiveMQBlobMessage)) {
+                    blobMessage.remoteBlobUrl = "192.168.8.251"
+                }
 
-            let queue = ActiveMQQueue("test_queue_cangjie")
+                let queue = ActiveMQQueue("test_queue_cangjie")
 
-            try (producer = session.createProducer(queue), consumer = session.createConsumer(queue)) {
-                producer.send(blobMessage)
+                try (producer = session.createProducer(queue), consumer = session.createConsumer(queue)) {
+                    producer.send(blobMessage)
 
-                let message = consumer.receive()
-                if (let Some(msg) <- message) {
-                    if (let Some(msg) <- msg as ActiveMQBlobMessage) {
-                        println("remoteBlobUrl: ${msg.remoteBlobUrl}")
+                    let message = consumer.receive()
+                    if (let Some(msg) <- message) {
+                        if (let Some(msg) <- (msg as ActiveMQBlobMessage)) {
+                            println("remoteBlobUrl: ${msg.remoteBlobUrl}")
+                        }
                     }
                 }
             }

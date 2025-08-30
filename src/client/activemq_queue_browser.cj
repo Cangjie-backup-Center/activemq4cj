@@ -30,7 +30,10 @@ public class ActiveMQQueueBrowser <: Iterator<CJMSMessage> & QueueBrowser {
 
     private var consumer: ?ActiveMQMessageConsumer = None
     private var closed: Bool = false
-    private var mutex: Monitor = Monitor()
+    private var mutex: Mutex = Mutex()
+    private let condition: Condition = synchronized(mutex) {
+        mutex.condition()
+    }
     private let dispatchAsync: Bool
     protected var browseDone: Bool = false
 
@@ -114,7 +117,7 @@ public class ActiveMQQueueBrowser <: Iterator<CJMSMessage> & QueueBrowser {
             try {
                 consumer.sendPullCommand(Duration.millisecond * -1)
                 synchronized(mutex) {
-                    mutex.wait(timeout: Duration.millisecond * 2000)
+                    condition.wait(timeout: Duration.millisecond * 2000)
                 }
             } catch (ex: CJMSException) {
             }
@@ -133,13 +136,13 @@ public class ActiveMQQueueBrowser <: Iterator<CJMSMessage> & QueueBrowser {
 
     protected func notifyMessageAvailable(): Unit {
         synchronized(mutex) {
-            mutex.notifyAll()
+            condition.notifyAll()
         }
     }
 
     public prop queue: Queue {
         get() {
-            if (let Some(queue) <- destination as Queue) {
+            if (let Some(queue) <- (destination as Queue)) {
                 return queue
             }
             throw InvalidDestinationException("The destination is not a Queue")

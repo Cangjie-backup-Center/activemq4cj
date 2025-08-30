@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class MessagePullMarshaller <: BaseCommandMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(messagePull) <- object as MessagePull) {
+        if (let Some(messagePull) <- (object as MessagePull)) {
             super.looseMarshal(messagePull, dataOut)
             looseMarshalCachedObject<ConsumerId>(messagePull.consumerId, dataOut)
             looseMarshalCachedObject<ActiveMQDestination>(messagePull.destination, dataOut)
@@ -35,7 +35,7 @@ public class MessagePullMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(messagePull) <- data as MessagePull) {
+        if (let Some(messagePull) <- (data as MessagePull)) {
             super.looseUnmarshal(messagePull, dataIn)
             messagePull.consumerId = looseUnmarsalCachedObject<ConsumerId>(dataIn)
             messagePull.destination = looseUnmarsalCachedObject<ActiveMQDestination>(dataIn)
@@ -46,7 +46,7 @@ public class MessagePullMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messagePull) <- object as MessagePull) {
+        if (let Some(messagePull) <- (object as MessagePull)) {
             super.tightMarshal(messagePull, dataOut, bs)
             tightMarshalCachedObject<ConsumerId>(messagePull.consumerId, dataOut, bs)
             tightMarshalCachedObject<ActiveMQDestination>(messagePull.destination, dataOut, bs)
@@ -57,7 +57,7 @@ public class MessagePullMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(messagePull) <- data as MessagePull) {
+        if (let Some(messagePull) <- (data as MessagePull)) {
             super.tightUnmarshal(messagePull, dataIn, bs)
             messagePull.consumerId = tightUnmarsalCachedObject<ConsumerId>(dataIn, bs)
             messagePull.destination = tightUnmarsalCachedObject<ActiveMQDestination>(dataIn, bs)

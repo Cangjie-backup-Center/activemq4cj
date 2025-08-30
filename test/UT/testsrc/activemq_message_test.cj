@@ -52,7 +52,7 @@ public class ActiveMQMessageTest {
     @TestCase
     public func testMarshallAndUnmarshallIsTheSame() {
         let expected = createObject()
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.getOrThrow().syncSendPacket(command)
         }
         let format = format.getOrThrow()
@@ -271,7 +271,7 @@ public class ActiveMQMessageTest {
     public func testClearProperties() {
         var msg = ActiveMQMessage()
         msg.setStringProperty("test", "test")
-        msg.content = Array<Byte>(1, item: 0)
+        msg.content = Array<Byte>(1, repeat: 0)
         msg.setCJMSMessageID(this.cjmsMessageID)
         msg.clearProperties()
         try {
@@ -452,7 +452,7 @@ public class ActiveMQMessageTest {
         }
 
         try {
-            msg.setObjectProperty(name, Array<Byte>(5, item: 0))
+            msg.setObjectProperty(name, Array<Byte>(5, repeat: 0))
             @Assert(false)
         } catch (e: MessageFormatException) {
         }

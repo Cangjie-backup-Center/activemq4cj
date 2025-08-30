@@ -38,7 +38,7 @@ public class ConnectionErrorMarshaller <: BaseCommandMarshaller {
     //
 
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(connectionError) <- object as ConnectionError) {
+        if (let Some(connectionError) <- (object as ConnectionError)) {
             super.looseMarshal(connectionError, dataOut)
             looseMarshalThrowable(connectionError.exception, dataOut)
             looseMarshalNestedObject<ConnectionId>(connectionError.connectionId, dataOut)
@@ -46,7 +46,7 @@ public class ConnectionErrorMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(connectionError) <- data as ConnectionError) {
+        if (let Some(connectionError) <- (data as ConnectionError)) {
             super.looseUnmarshal(connectionError, dataIn)
             connectionError.exception = looseUnmarsalThrowable(dataIn)
             connectionError.connectionId = looseUnmarsalNestedObject<ConnectionId>(dataIn)
@@ -54,7 +54,7 @@ public class ConnectionErrorMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(connectionError) <- object as ConnectionError) {
+        if (let Some(connectionError) <- (object as ConnectionError)) {
             super.tightMarshal(connectionError, dataOut, bs)
             tightMarshalThrowable(connectionError.exception, dataOut, bs)
             tightMarshalNestedObject<ConnectionId>(connectionError.connectionId, dataOut, bs)
@@ -62,7 +62,7 @@ public class ConnectionErrorMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(connectionError) <- data as ConnectionError) {
+        if (let Some(connectionError) <- (data as ConnectionError)) {
             super.tightUnmarshal(connectionError, dataIn, bs)
             connectionError.exception = tightUnmarsalThrowable(dataIn, bs)
             connectionError.connectionId = tightUnmarshalNestedObject<ConnectionId>(dataIn, bs)

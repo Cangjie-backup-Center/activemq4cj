@@ -56,7 +56,7 @@ public class JournalQueueAck <: DataStructure {
         if (!(other is JournalQueueAck)) {
             return false
         }
-        if (let Some(other) <- other as JournalQueueAck) {
+        if (let Some(other) <- (other as JournalQueueAck)) {
             if (this.destinationVal != other.destinationVal) {
                 return false
             }
@@ -82,7 +82,7 @@ public class JournalQueueAck <: DataStructure {
         if (!(other is JournalQueueAck)) {
             return true
         }
-        if (let Some(other) <- other as JournalQueueAck) {
+        if (let Some(other) <- (other as JournalQueueAck)) {
             if (this.destinationVal != other.destinationVal) {
                 return true
             }

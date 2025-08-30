@@ -22,6 +22,8 @@
  */
 package activemq4cj.client.util
 
+import std.posix.*
+
 public class IdGenerator {
     @When[os != "Windows"]
     private static let hostName = gethostname()

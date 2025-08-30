@@ -46,6 +46,9 @@ public class CJMSMessageConsumerTest {
     @TestCase
     public func testSyncReceiveWithIgnoreExpirationChecks(): Unit {
         try (connection = TestUtils.createConnection()) {
+            if (let Some(connection) <- (connection as ActiveMQConnection)) {
+                connection.consumerExpiryCheckEnabled = false
+            }
             connection.start()
             var session = connection.createSession(false, AcknowledgeMode.AUTO_ACKNOWLEDGE)
             var destination = session.createQueue("testSyncReceiveWithIgnoreExpirationChecks")
@@ -56,7 +59,7 @@ public class CJMSMessageConsumerTest {
             producer.send(session.createTextMessage("test"))
 
             // 允许消息过期
-            sleep(Duration.millisecond * 4)
+            sleep(Duration.millisecond * 4000)
 
             @Assert(consumer.receive(Duration.millisecond * 1000).isSome())
         }
@@ -67,6 +70,9 @@ public class CJMSMessageConsumerTest {
         var counter: SyncCounter = SyncCounter(1)
 
         try (connection = TestUtils.createConnection()) {
+            if (let Some(connection) <- (connection as ActiveMQConnection)) {
+                connection.consumerExpiryCheckEnabled = false
+            }
             connection.start()
             var session = connection.createSession(false, AcknowledgeMode.AUTO_ACKNOWLEDGE)
             var destination = session.createQueue("testAsyncReceiveWithoutExpirationChecks")
@@ -79,7 +85,7 @@ public class CJMSMessageConsumerTest {
             producer.send(session.createTextMessage("test"))
 
             // 允许消息过期
-            sleep(Duration.millisecond * 4)
+            sleep(Duration.millisecond * 4000)
             counter.waitUntilZero(timeout: Duration.second * 5)
             @Assert(counter.count == 0)
         }
@@ -211,7 +217,7 @@ public class CJMSMessageConsumerTest {
                 @Assert(1, counter.load())
 
                 // 停止消费者
-                if (let Some(consumer) <- consumer as ActiveMQMessageConsumer) {
+                if (let Some(consumer) <- (consumer as ActiveMQMessageConsumer)) {
                     consumer.stop()
                 }
 
@@ -221,7 +227,7 @@ public class CJMSMessageConsumerTest {
                 @Assert(1, counter.load())
 
                 // 启动消费者，消息现在被投递给消费者
-                if (let Some(consumer) <- consumer as ActiveMQMessageConsumer) {
+                if (let Some(consumer) <- (consumer as ActiveMQMessageConsumer)) {
                     consumer.start()
                 }
                 done2.waitUntilZero(timeout: Duration.millisecond * 500)
@@ -324,7 +330,7 @@ public class CJMSMessageConsumerTest {
             var m: ?CJMSMessage = consumer.receive(Duration.millisecond * 1000)
             @Assert(m.isSome())
             if (let Some(message) <- m) {
-                if (let Some(textMessage) <- message as TextMessage) {
+                if (let Some(textMessage) <- (message as TextMessage)) {
                     @Assert("1st", textMessage.text)
                 }
             }
@@ -343,7 +349,7 @@ public class CJMSMessageConsumerTest {
             m = consumer.receive(Duration.millisecond * 1000)
             @Assert(m.isSome())
             if (let Some(message) <- m) {
-                if (let Some(textMessage) <- message as TextMessage) {
+                if (let Some(textMessage) <- (message as TextMessage)) {
                     @Assert("3rd", textMessage.text)
                 }
             }
@@ -367,7 +373,7 @@ public class CJMSMessageConsumerTest {
 
             var msg: ?CJMSMessage = consumer.receive(Duration.millisecond * 1000)
             if (let Some(msg) <- msg) {
-                if (let Some(bytesMessage) <- msg as BytesMessage) {
+                if (let Some(bytesMessage) <- (msg as BytesMessage)) {
                     @Assert(true, bytesMessage.readBool())
                     @Assert(false, bytesMessage.readBool())
                 }
@@ -626,7 +632,7 @@ public class CJMSMessageConsumerTest {
                 @Assert(msg.isSome())
 
                 if (let Some(msg) <- msg) {
-                    if (let Some(textMessage) <- msg as TextMessage) {
+                    if (let Some(textMessage) <- (msg as TextMessage)) {
                         @Assert("0", textMessage.text)
                     }
                 }
@@ -816,7 +822,7 @@ public class CJMSMessageConsumerTest {
             for (i in 0..count) {
                 var msg: ?CJMSMessage = consumer.receive()
                 @Assert(msg.isSome())
-                if (let Some(textMessage) <- msg as TextMessage) {
+                if (let Some(textMessage) <- (msg as TextMessage)) {
                     if (let Some(text) <- textMessage.text) {
                         @Assert(text.contains("no expiry"))
                     } else {
@@ -851,14 +857,14 @@ public class CJMSMessageConsumerTest {
             @Assert(latch.count == 0)
             @Assert(2, results.size)
 
-            if (let Some(first) <- results.popFirst()) {
-                if (let Some(textMessage) <- first as TextMessage) {
+            if (let Some(first) <- results.removeFirst()) {
+                if (let Some(textMessage) <- (first as TextMessage)) {
                     @Assert(textMessage.text == Some("first"))
                 }
             }
 
-            if (let Some(last) <- results.popLast()) {
-                if (let Some(textMessage) <- last as TextMessage) {
+            if (let Some(last) <- results.removeLast()) {
+                if (let Some(textMessage) <- (last as TextMessage)) {
                     @Assert(textMessage.text == Some("second"))
                 }
             }
@@ -890,14 +896,14 @@ public class CJMSMessageConsumerTest {
             @Assert(latch.count == 0)
             @Assert(2, results.size)
 
-            if (let Some(first) <- results.popFirst()) {
-                if (let Some(textMessage) <- first as TextMessage) {
+            if (let Some(first) <- results.removeFirst()) {
+                if (let Some(textMessage) <- (first as TextMessage)) {
                     @Assert(textMessage.text, Some("first"))
                 }
             }
 
-            if (let Some(last) <- results.popLast()) {
-                if (let Some(textMessage) <- last as TextMessage) {
+            if (let Some(last) <- results.removeLast()) {
+                if (let Some(textMessage) <- (last as TextMessage)) {
                     @Assert(textMessage.text, Some("second"))
                 }
             }
@@ -1301,7 +1307,7 @@ public class CJMSMessageConsumerTest {
             var unackId: ?String = None
             if (let Some(message) <- unackMessage) {
                 unackId = message.getCJMSMessageID()
-                if (let Some(textMsg) <- message as TextMessage) {
+                if (let Some(textMsg) <- (message as TextMessage)) {
                     @Assert(textMsg.text, Some(text))
                 }
                 @Assert(message.getCJMSRedelivered(), false)
@@ -1318,7 +1324,7 @@ public class CJMSMessageConsumerTest {
             if (let Some(ackMessage) <- ackMessage) {
                 ackMessage.acknowledge()
                 var ackId = ackMessage.getCJMSMessageID()
-                if (let Some(textMsg) <- ackMessage as TextMessage) {
+                if (let Some(textMsg) <- (ackMessage as TextMessage)) {
                     @Assert(textMsg.text, Some(text))
                 }
                 @Assert(ackMessage.getCJMSRedelivered(), true)
@@ -1365,7 +1371,7 @@ public class CJMSMessageConsumerTest {
             if (let Some(msg) <- msg) {
                 @Assert(msg.getStringProperty("test"), "test")
                 @Assert(msg.getCJMSType(), "test")
-                if (let Some(textMsg) <- msg as TextMessage) {
+                if (let Some(textMsg) <- (msg as TextMessage)) {
                     @Assert(textMsg.text, Some("test"))
                 }
             }
@@ -1502,7 +1508,7 @@ class UnackedMessageListener <: MessageListener {
     }
 
     public func onMessage(message: CJMSMessage): Unit {
-        if (let Some(textMessage) <- message as TextMessage) {
+        if (let Some(textMessage) <- (message as TextMessage)) {
             @Assert(Some(counter.load().toString()) == textMessage.text)
             counter.fetchAdd(1)
             if (counter.load() == 2) {
@@ -1525,7 +1531,7 @@ class UnackedMessageListener2 <: MessageListener {
     }
 
     public func onMessage(message: CJMSMessage): Unit {
-        if (let Some(textMessage) <- message as TextMessage) {
+        if (let Some(textMessage) <- (message as TextMessage)) {
             counter.fetchAdd(1)
             textMessage.acknowledge()
             if (counter.load() == 4) {
@@ -1552,12 +1558,12 @@ class ListenerMessageListener <: MessageListener {
         if (first.compareAndSwap(true, false)) {
             try {
                 consumer.messageListener = this
-                results.append(message)
+                results.addLast(message)
             } catch (e: CJMSException) {
-                results.append(e)
+                results.addLast(e)
             }
         } else {
-            results.append(message)
+            results.addLast(message)
         }
         latch.dec()
     }
@@ -1583,12 +1589,12 @@ class NewListenerMessageListener <: MessageListener {
             try {
                 var anotherConsumer = session.createConsumer(dest)
                 anotherConsumer.messageListener = this
-                results.append(message)
+                results.addLast(message)
             } catch (e: CJMSException) {
-                results.append(e)
+                results.addLast(e)
             }
         } else {
-            results.append(message)
+            results.addLast(message)
         }
         latch.dec()
     }

@@ -2,7 +2,7 @@ package activemq4cj.client.transport
 
 public abstract class TransportFactory {
     private static let TRANSPORT_FACTORYS: ConcurrentHashMap<String, TransportFactory> = ConcurrentHashMap<String, TransportFactory>(
-        )
+    )
 
     private static func findTransportFactory(location: URL): TransportFactory {
         if (let Some(tf) <- TRANSPORT_FACTORYS.get(location.scheme)) {
@@ -25,7 +25,7 @@ public abstract class TransportFactory {
     protected open func doConnect(location: URL): Transport {
         var options = IntrospectionSupport.extractProperties<?String>(URLSupport.parseQuery(location), "wireFormat.")
         if (!options.contains("Host")) {
-            options.put("Host", location.hostName)
+            options.add("Host", location.hostName)
         }
         //线程池参数同样允许在brokerURL上配置
         let threadPoolConfig: ThreadPoolConfig = parseThreadPoolConfig(location.queryForm)
@@ -91,21 +91,21 @@ public abstract class TransportFactory {
 
     protected func createWireFormatFactory(options: HashMap<String, ?String>): WireFormatFactory {
         let wff: OpenWireFormatFactory = OpenWireFormatFactory()
-        //设置参数
-        IntrospectionSupport.setProperties(wff, TypeConversionSupport.convertMap<String>(options))
         //由于反射尚不支持enum类型，所以所有的option类型的变量手动设置
-        if (let Some(host) <- options.get("host")) {
+        if (let Some(host) <- options.remove("host")) {
             wff.host = host
         }
-        if (let Some(providerName) <- options.get("providerName")) {
+        if (let Some(providerName) <- options.remove("providerName")) {
             wff.providerName = providerName
         }
-        if (let Some(platformDetails) <- options.get("platformDetails")) {
+        if (let Some(platformDetails) <- options.remove("platformDetails")) {
             wff.platformDetails = platformDetails
         }
-        if (let Some(providerVersion) <- options.get("providerVersion")) {
+        if (let Some(providerVersion) <- options.remove("providerVersion")) {
             wff.providerVersion = providerVersion
         }
+        //设置参数
+        IntrospectionSupport.setProperties(wff, TypeConversionSupport.convertMap<String>(options))
         return wff
     }
 

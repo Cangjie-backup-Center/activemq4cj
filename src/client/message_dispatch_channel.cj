@@ -47,7 +47,9 @@ public interface MessageDispatchChannel {
 
     func isClosed(): Bool
 
-    func getMutex(): Monitor
+    func getMutex(): Mutex
+
+    func getCondition(): Condition
 
     func isRunning(): Bool
 

@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class JournalQueueAckMarshaller <: BaseDataStreamMarshaller {
 
-    //                       [==if not null is 1=================]                [==if not null is 1=================]                                                                    
+    //                       [==if not null is 1=================]                [==if not null is 1=================]
     // +------+------------+ [ +------+------------------------+ ] +------------+ [ +------+------------------------+ ] 
     // | type | not null   | [ | type | command-specific-fields| ] | not null   | [ | type | command-specific-fields| ] 
     // +------+------------+ [ +------+------------------------+ ] +------------+ [ +------+------------------------+ ] 
@@ -32,7 +32,7 @@ public class JournalQueueAckMarshaller <: BaseDataStreamMarshaller {
     // +------+------------+ [ +------+------------------------+ ] +------------+ [ +------+------------------------+ ] 
     //                       [=======ActiveMQDestination=========]                [============MessageAck=============]  
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(journalQueueAck) <- object as JournalQueueAck) {
+        if (let Some(journalQueueAck) <- (object as JournalQueueAck)) {
             super.looseMarshal(journalQueueAck, dataOut)
             looseMarshalNestedObject<ActiveMQDestination>(journalQueueAck.destination, dataOut)
             looseMarshalNestedObject<MessageAck>(journalQueueAck.messageAck, dataOut)
@@ -40,7 +40,7 @@ public class JournalQueueAckMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(journalQueueAck) <- data as JournalQueueAck) {
+        if (let Some(journalQueueAck) <- (data as JournalQueueAck)) {
             super.looseUnmarshal(journalQueueAck, dataIn)
             journalQueueAck.destination = looseUnmarsalNestedObject<ActiveMQDestination>(dataIn)
             journalQueueAck.messageAck = looseUnmarsalNestedObject<MessageAck>(dataIn)
@@ -48,7 +48,7 @@ public class JournalQueueAckMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(journalQueueAck) <- object as JournalQueueAck) {
+        if (let Some(journalQueueAck) <- (object as JournalQueueAck)) {
             super.tightMarshal(journalQueueAck, dataOut, bs)
             tightMarshalNestedObject<ActiveMQDestination>(journalQueueAck.destination, dataOut, bs)
             tightMarshalNestedObject<MessageAck>(journalQueueAck.messageAck, dataOut, bs)
@@ -56,7 +56,7 @@ public class JournalQueueAckMarshaller <: BaseDataStreamMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(journalQueueAck) <- data as JournalQueueAck) {
+        if (let Some(journalQueueAck) <- (data as JournalQueueAck)) {
             super.tightUnmarshal(journalQueueAck, dataIn, bs)
             journalQueueAck.destination = tightUnmarshalNestedObject<ActiveMQDestination>(dataIn, bs)
             journalQueueAck.messageAck = tightUnmarshalNestedObject<MessageAck>(dataIn, bs)

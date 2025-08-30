@@ -24,7 +24,7 @@ package activemq4cj.client.openwire.v12
 
 public class RemoveSubscriptionInfoMarshaller <: BaseCommandMarshaller {
     public override func looseMarshal(object: Any, dataOut: ByteBuffer): Unit {
-        if (let Some(removeSubscriptionInfo) <- object as RemoveSubscriptionInfo) {
+        if (let Some(removeSubscriptionInfo) <- (object as RemoveSubscriptionInfo)) {
             super.looseMarshal(removeSubscriptionInfo, dataOut)
             looseMarshalCachedObject<ConnectionId>(removeSubscriptionInfo.connectionId, dataOut)
             looseMarshalString(removeSubscriptionInfo.subscriptionName, dataOut)
@@ -33,7 +33,7 @@ public class RemoveSubscriptionInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func looseUnmarshal(data: DataStructure, dataIn: ByteBuffer): Unit {
-        if (let Some(removeSubscriptionInfo) <- data as RemoveSubscriptionInfo) {
+        if (let Some(removeSubscriptionInfo) <- (data as RemoveSubscriptionInfo)) {
             super.looseUnmarshal(removeSubscriptionInfo, dataIn)
             removeSubscriptionInfo.connectionId = looseUnmarsalCachedObject<ConnectionId>(dataIn)
             removeSubscriptionInfo.subscriptionName = looseUnmarshalString(dataIn)
@@ -42,7 +42,7 @@ public class RemoveSubscriptionInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightMarshal(object: Any, dataOut: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(removeSubscriptionInfo) <- object as RemoveSubscriptionInfo) {
+        if (let Some(removeSubscriptionInfo) <- (object as RemoveSubscriptionInfo)) {
             super.tightMarshal(removeSubscriptionInfo, dataOut, bs)
             tightMarshalCachedObject<ConnectionId>(removeSubscriptionInfo.connectionId, dataOut, bs)
             tightMarshalString(removeSubscriptionInfo.subscriptionName, dataOut, bs)
@@ -51,7 +51,7 @@ public class RemoveSubscriptionInfoMarshaller <: BaseCommandMarshaller {
     }
 
     public override func tightUnmarshal(data: DataStructure, dataIn: ByteBuffer, bs: BoolStream): Unit {
-        if (let Some(removeSubscriptionInfo) <- data as RemoveSubscriptionInfo) {
+        if (let Some(removeSubscriptionInfo) <- (data as RemoveSubscriptionInfo)) {
             super.tightUnmarshal(removeSubscriptionInfo, dataIn, bs)
             removeSubscriptionInfo.connectionId = tightUnmarsalCachedObject<ConnectionId>(dataIn, bs)
             removeSubscriptionInfo.subscriptionName = tightUnmarshalString(dataIn, bs)

@@ -34,9 +34,9 @@ public class MessageCache <: LRUCache<String, Command> {
         var result = currentCacheSize > maxCacheSize
         if (result) {
             let value = eldest.value
-            if (let Some(messagePull) <- value as MessagePull) {
+            if (let Some(messagePull) <- (value as MessagePull)) {
                 this.currentCacheSize -= MESSAGE_PULL_SIZE
-            } else if (let Some(message) <- value as Message) {
+            } else if (let Some(message) <- (value as Message)) {
                 this.currentCacheSize -= message.getSize()
             }
         }

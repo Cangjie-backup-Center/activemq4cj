@@ -98,7 +98,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func setProperty(name: String, value: Any) {
         lazyCreateProperties()
         if (let Some(properties) <- properties) {
-            return properties.put(name, value)
+            return properties.add(name, value)
         }
     }
 
@@ -123,7 +123,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func isCacheEnabled(): Bool {
         let value = getProperty("CacheEnabled")
         if (let Some(cacheEnabled) <- value) {
-            if (let Some(cacheEnabled) <- cacheEnabled as Bool) {
+            if (let Some(cacheEnabled) <- (cacheEnabled as Bool)) {
                 return cacheEnabled == true
             }
         }
@@ -137,7 +137,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func isStackTraceEnabled(): Bool {
         let value = getProperty("StackTraceEnabled")
         if (let Some(stackTraceEnabled) <- value) {
-            if (let Some(stackTraceEnabled) <- stackTraceEnabled as Bool) {
+            if (let Some(stackTraceEnabled) <- (stackTraceEnabled as Bool)) {
                 return stackTraceEnabled == true
             }
         }
@@ -151,7 +151,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func isTcpNoDelayEnabled(): Bool {
         let value = getProperty("TcpNoDelayEnabled")
         if (let Some(tcpNoDelayEnabled) <- value) {
-            if (let Some(tcpNoDelayEnabled) <- tcpNoDelayEnabled as Bool) {
+            if (let Some(tcpNoDelayEnabled) <- (tcpNoDelayEnabled as Bool)) {
                 return tcpNoDelayEnabled == true
             }
         }
@@ -165,7 +165,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func isSizePrefixDisabled(): Bool {
         let value = getProperty("SizePrefixDisabled")
         if (let Some(sizePrefixDisabled) <- value) {
-            if (let Some(sizePrefixDisabled) <- sizePrefixDisabled as Bool) {
+            if (let Some(sizePrefixDisabled) <- (sizePrefixDisabled as Bool)) {
                 return sizePrefixDisabled == true
             }
         }
@@ -179,7 +179,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func isTightEncodingEnabled(): Bool {
         let value = getProperty("TightEncodingEnabled")
         if (let Some(tightEncodingEnabled) <- value) {
-            if (let Some(tightEncodingEnabled) <- tightEncodingEnabled as Bool) {
+            if (let Some(tightEncodingEnabled) <- (tightEncodingEnabled as Bool)) {
                 return tightEncodingEnabled == true
             }
         }
@@ -193,7 +193,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func getHost(): ?String {
         let value = getProperty("Host")
         if (let Some(host) <- value) {
-            if (let Some(host) <- host as String) {
+            if (let Some(host) <- (host as String)) {
                 return host
             }
         }
@@ -207,7 +207,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func getMaxInactivityDuration(): Int64 {
         let value = getProperty("MaxInactivityDuration")
         if (let Some(maxInactivityDuration) <- value) {
-            if (let Some(maxInactivityDuration) <- maxInactivityDuration as Int64) {
+            if (let Some(maxInactivityDuration) <- (maxInactivityDuration as Int64)) {
                 return maxInactivityDuration
             }
             return 0
@@ -222,7 +222,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func getMaxInactivityDurationInitalDelay(): Int64 {
         let value = getProperty("MaxInactivityDurationInitalDelay")
         if (let Some(maxInactivityDurationInitalDelay) <- value) {
-            if (let Some(maxInactivityDurationInitalDelay) <- maxInactivityDurationInitalDelay as Int64) {
+            if (let Some(maxInactivityDurationInitalDelay) <- (maxInactivityDurationInitalDelay as Int64)) {
                 return maxInactivityDurationInitalDelay
             }
             return 0
@@ -237,7 +237,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func getMaxFrameSize(): Int64 {
         let value = getProperty("MaxFrameSize")
         if (let Some(maxFrameSize) <- value) {
-            if (let Some(maxFrameSize) <- maxFrameSize as Int64) {
+            if (let Some(maxFrameSize) <- (maxFrameSize as Int64)) {
                 return maxFrameSize
             }
             return 0
@@ -252,7 +252,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func getCacheSize(): Int32 {
         let value = getProperty("CacheSize")
         if (let Some(cacheSize) <- value) {
-            if (let Some(cacheSize) <- cacheSize as Int32) {
+            if (let Some(cacheSize) <- (cacheSize as Int32)) {
                 return cacheSize
             }
             return 0
@@ -267,7 +267,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func getProviderName(): ?String {
         let value = getProperty("ProviderName")
         if (let Some(providerName) <- value) {
-            if (let Some(providerName) <- providerName as String) {
+            if (let Some(providerName) <- (providerName as String)) {
                 return providerName
             }
             return None
@@ -282,7 +282,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func getProviderVersion(): ?String {
         let value = getProperty("ProviderVersion")
         if (let Some(providerVersion) <- value) {
-            if (let Some(providerVersion) <- providerVersion as String) {
+            if (let Some(providerVersion) <- (providerVersion as String)) {
                 return providerVersion
             }
             return None
@@ -297,7 +297,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func getPlatformDetails(): ?String {
         let value = getProperty("PlatformDetails")
         if (let Some(platformDetails) <- value) {
-            if (let Some(platformDetails) <- platformDetails as String) {
+            if (let Some(platformDetails) <- (platformDetails as String)) {
                 return platformDetails
             }
             return None
@@ -312,7 +312,7 @@ public class WireFormatInfo <: BaseCommand & MarshallAware {
     public func isMaxFrameSizeEnabled(): Bool {
         let value = getProperty("MaxFrameSizeEnabled")
         if (let Some(maxFrameSizeEnabled) <- value) {
-            if (let Some(maxFrameSizeEnabled) <- maxFrameSizeEnabled as Bool) {
+            if (let Some(maxFrameSizeEnabled) <- (maxFrameSizeEnabled as Bool)) {
                 return maxFrameSizeEnabled == true
             }
             return false

@@ -61,7 +61,7 @@ public open class ActiveMQMessageAuditNoSync {
                 bsb = bab
             } else {
                 bsb = BitSetBin(auditDepth)
-                map.put(seed, bsb)
+                map.add(seed, bsb)
             }
             var index = IdGenerator.getSequenceFromId(id)
             if (index >= 0) {
@@ -83,7 +83,7 @@ public open class ActiveMQMessageAuditNoSync {
                     bsb = bab
                 } else {
                     bsb = BitSetBin(auditDepth)
-                    map.put(pid.toString(), bsb)
+                    map.add(pid.toString(), bsb)
                 }
                 answer = bsb.setBit(id.producerSequenceId, true)
             }
@@ -142,7 +142,7 @@ public open class ActiveMQMessageAuditNoSync {
                     bsb = bab
                 } else {
                     bsb = BitSetBin(auditDepth)
-                    map.put(pid.toString(), bsb)
+                    map.add(pid.toString(), bsb)
                 }
                 answer = bsb.isInOrder(id.producerSequenceId)
             }
@@ -181,9 +181,9 @@ public open class ActiveMQMessageAuditNoSync {
             if (value < this.maximumNumberOfProducersToTrack) {
                 var newMap = LRUCache<String, BitSetBin>(value)
 
-                newMap.putAll(this.map)
+                newMap.add(all: this.map)
                 this.map.clear()
-                this.map.putAll(newMap)
+                this.map.add(all: newMap)
             }
             this.map.maxCacheSize = value
             this.maximumNumberOfProducersToTrack = value

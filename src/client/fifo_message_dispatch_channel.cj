@@ -24,7 +24,10 @@ package activemq4cj.client
 
 public class FifoMessageDispatchChannel <: MessageDispatchChannel {
     private let list: LinkedList<MessageDispatch>
-    private let monitor: Monitor = Monitor()
+    private let monitor: Mutex = Mutex()
+    private let condition: Condition = synchronized(monitor) {
+        monitor.condition()
+    }
     private var closed: Bool = false
     private var running: Bool = false
 
@@ -34,15 +37,15 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
 
     public func enqueue(message: MessageDispatch): Unit {
         synchronized(monitor) {
-            this.list.append(message)
-            monitor.notify()
+            this.list.addLast(message)
+            condition.notify()
         }
     }
 
     public func enqueueFirst(message: MessageDispatch): Unit {
         synchronized(monitor) {
-            this.list.prepend(message)
-            monitor.notify()
+            this.list.addFirst(message)
+            condition.notify()
         }
     }
 
@@ -56,16 +59,16 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
         synchronized(monitor) {
             while (timeout != Duration.Zero && !closed && (list.isEmpty() || !running)) {
                 if (timeout > Duration.Zero) {
-                    monitor.wait(timeout: timeout)
+                    condition.wait(timeout: timeout)
                     break
                 } else {
-                    monitor.wait()
+                    condition.wait()
                 }
             }
             if (closed || !running || list.isEmpty()) {
                 return None
             }
-            return list.popFirst()
+            return list.removeFirst()
         }
     }
 
@@ -74,7 +77,7 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
             if (closed || !running || list.isEmpty()) {
                 return None
             }
-            return list.popFirst()
+            return list.removeFirst()
         }
     }
 
@@ -90,14 +93,14 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
     public func start(): Unit {
         synchronized(monitor) {
             running = true
-            monitor.notifyAll()
+            condition.notifyAll()
         }
     }
 
     public func stop(): Unit {
         synchronized(monitor) {
             running = false
-            monitor.notifyAll()
+            condition.notifyAll()
         }
     }
 
@@ -107,7 +110,7 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
                 running = false
                 closed = true
             }
-            monitor.notifyAll()
+            condition.notifyAll()
         }
     }
 
@@ -121,8 +124,12 @@ public class FifoMessageDispatchChannel <: MessageDispatchChannel {
         return closed
     }
 
-    public func getMutex(): Monitor {
+    public func getMutex(): Mutex {
         return this.monitor
+    }
+
+    public func getCondition(): Condition {
+        return this.condition
     }
 
     public func isRunning(): Bool {

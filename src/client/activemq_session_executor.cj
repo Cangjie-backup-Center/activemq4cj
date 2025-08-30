@@ -32,8 +32,8 @@ public class ActiveMQSessionExecutor <: Runnable {
     private let messageQueue: MessageDispatchChannel
     private var maxIterationsPerRun = 1000
 
-    private let monitor: Monitor = Monitor()
-    private let runnableMutex: Monitor = Monitor()
+    private let monitor: Mutex = Mutex()
+    private let runnableMutex: Mutex = Mutex()
 
     private var queued = false
     private var iterating = false
@@ -50,11 +50,13 @@ public class ActiveMQSessionExecutor <: Runnable {
     public func wakeup(): Unit {
         if (session.sessionAsyncDispatch) {
             if (this.taskRunner.load().isNone()) {
-                this.taskRunner.compareAndSwap(
-                    None,
-                    ThreadPoolFactory.createThreadPool(0, ActiveMQConnection.DEFAULT_THREAD_POOL_SIZE,
-                        ActiveMQConnection.DEFAULT_QUEUE_SIZE, Duration.minute * 2)
-                )
+                this
+                    .taskRunner
+                    .compareAndSwap(
+                        None,
+                        ThreadPoolFactory.createThreadPool(0, ActiveMQConnection.DEFAULT_THREAD_POOL_SIZE,
+                            ActiveMQConnection.DEFAULT_QUEUE_SIZE, Duration.minute * 2)
+                    )
             }
             if (let Some(taskRunner) <- taskRunner.load()) {
                 synchronized(runnableMutex) {

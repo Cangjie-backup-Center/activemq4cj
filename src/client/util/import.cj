@@ -22,21 +22,19 @@
  */
 package activemq4cj.client.util
 
-internal import encoding.url.URL
-internal import encoding.url.UrlSyntaxException
+internal import stdx.encoding.url.URL
+internal import stdx.encoding.url.UrlSyntaxException
 internal import std.collection.EquatableCollection
 internal import std.collection.HashMap
 internal import std.collection.HashMapIterator
 internal import std.collection.Map
 internal import std.collection.LinkedList
+internal import std.collection.MapEntryView
 internal import std.convert.Parsable
-internal import std.math.max
 internal import std.io.IOException
-@When[os == "Linux"]
-internal import std.os.posix.gethostname
 internal import std.random.Random
 internal import std.reflect.*
-internal import std.sort.stableSort
+internal import std.sort.sort
 internal import std.sync.AtomicBool
 internal import std.sync.AtomicInt32
 internal import std.sync.AtomicInt64
@@ -45,3 +43,4 @@ internal import std.time.DateTime
 internal import activemq4cj.cjms.MessageEOFException
 internal import hyperion.buffer.ByteBuffer
 internal import hyperion.transport.TransportException
+internal import std.posix.*

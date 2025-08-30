@@ -37,7 +37,7 @@ public class KeepAliveInfoTest {
     public func testMarshallAndUnmarshallIsTheSame() {
         let expected = createObject()
         //发送keepaliveInfo，也会收到一个keepaliveInfo，而不是Response
-        if (let Some(command) <- expected as Command) {
+        if (let Some(command) <- (expected as Command)) {
             connection.getOrThrow().asyncSendPacket(command)
         }
         let format = format.getOrThrow()
