@@ -24,6 +24,14 @@
 
 用户手册请参考：[用户手册](./docs/ActiveMQ_SDK_User_Guide.md)
 
+## 1.2 仓颉SDK和分支对应关系
+| 仓颉SDK版本       | 分支                                                                               |
+| -----------------| ---------------------------------------------------------------------------------- |
+| 1.0.0 LTS        | [main](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/main) <br> [Branch_cj1.0.0](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/Branch_cj1.0.0)   |
+| 0.60.5           | [Branch_cj0.60.5](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/Branch_cj0.60.5)   |
+| 0.53.4 Beta      | [develop](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/develop) |
+
+
 ## <img alt="" src="./docs/readme-image/readme-icon-framework.png" style="display: inline-block;" width=3%/> 2 架构
 
 ![Local Image](./docs/readme-image/arch.png)
