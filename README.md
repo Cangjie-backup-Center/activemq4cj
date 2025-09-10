@@ -27,7 +27,7 @@
 ## 1.2 仓颉SDK和分支对应关系
 | 仓颉SDK版本       | 分支                                                                               |
 | -----------------| ---------------------------------------------------------------------------------- |
-| 1.0.0 LTS        | [master](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/main) <br> [Branch_cj1.0.0](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/Branch_cj1.0.0)   |
+| 1.0.0 LTS        | [main](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/main) <br> [Branch_cj1.0.0](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/Branch_cj1.0.0)   |
 | 0.60.5           | [Branch_cj0.60.5](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/Branch_cj0.60.5)   |
 | 0.53.4 Beta      | [develop](https://gitcode.com/Cangjie-TPC/activemq4cj/tree/develop) |
 
