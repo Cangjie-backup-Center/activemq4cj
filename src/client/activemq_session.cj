@@ -186,7 +186,7 @@ public class ActiveMQSession <: ActiveMQDispatcher & Session {
         messageListener: ?MessageListener): MessageConsumer {
         checkClosed()
         let rc = ActiveMQMessageConsumer(this, getNextConsumerId(), ActiveMQDestination.transform(destination), None,
-            None, this.connection.prefetchPolicy.queuePrefetch,
+            messageSelector, this.connection.prefetchPolicy.queuePrefetch,
             this.connection.prefetchPolicy.maximumPendingMessageLimit, false, false, false, messageListener)
         //addConsumer操作应早于ConsumerInfo的发送，否则会出现MessageConsumer接收不到Connection dispatch的消息
         this.addConsumer(rc)
