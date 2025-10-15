@@ -29,7 +29,7 @@ public class ActiveMQConnectionFactoryTest {
     @TestCase
     public func testUseURIToSetUseClientIDPrefixOnConnectionFactory(): Unit {
         let connectionFactory = ActiveMQConnectionFactory(
-            "vm://localhost?jms.clientIDPrefix=Cheese&broker.persistent=false")
+            "tcp://localhost?jms.clientIDPrefix=Cheese&broker.persistent=false")
 
         let connection = connectionFactory.createConnection()
         connection.start()
@@ -46,7 +46,7 @@ public class ActiveMQConnectionFactoryTest {
     @TestCase
     public func testUseURIToSetOptionsOnConnectionFactory(): Unit {
         var connectionFactory = ActiveMQConnectionFactory(
-            "vm://localhost?jms.useAsyncSend=true&jms.alwaysSessionAsync=false&jms.alwaysSyncSend=true&jms.auditDepth=48&jms.auditMaximumProducerNumber=24&jms.checkForDuplicates=false"
+            "tcp://localhost?jms.useAsyncSend=true&jms.alwaysSessionAsync=false&jms.alwaysSyncSend=true&jms.auditDepth=48&jms.auditMaximumProducerNumber=24&jms.checkForDuplicates=false"
         )
         var connection = (connectionFactory.createConnection() as ActiveMQConnection).getOrThrow()
         @Assert(true, connectionFactory.useAsyncSend)
@@ -64,10 +64,10 @@ public class ActiveMQConnectionFactoryTest {
         @Assert(false, connectionFactory.checkForDuplicates)
         @Assert(false, connection.checkForDuplicates)
         // the broker url have been adjusted.
-        @Assert("vm://localhost", connectionFactory.getBrokerURL())
+        @Assert("tcp://localhost", connectionFactory.getBrokerURL())
 
         connectionFactory = ActiveMQConnectionFactory(
-            "vm://localhost?jms.useAsyncSend=false&jms.clientID=testClient&jms.closeTimeout=150&jms.consumerExpiryCheckEnabled=false&jms.copyMessageOnSend=false"
+            "tcp://localhost?jms.useAsyncSend=false&jms.clientID=testClient&jms.closeTimeout=150&jms.consumerExpiryCheckEnabled=false&jms.copyMessageOnSend=false"
         )
         connection = (connectionFactory.createConnection() as ActiveMQConnection).getOrThrow()
         @Assert(connectionFactory.useAsyncSend, false)
@@ -85,10 +85,10 @@ public class ActiveMQConnectionFactoryTest {
         @Assert(connectionFactory.copyMessageOnSend, false)
         @Assert(connection.copyMessageOnSend, false)
         // the broker url have been adjusted.
-        @Assert("vm://localhost", connectionFactory.getBrokerURL())
+        @Assert("tcp://localhost", connectionFactory.getBrokerURL())
 
         connectionFactory = ActiveMQConnectionFactory(
-            "vm://localhost?jms.disableTimeStampsByDefault=true&jms.dispatchAsync=true&jms.nestedMapAndListEnabled=false&jms.objectMessageSerializationDefered=true"
+            "tcp://localhost?jms.disableTimeStampsByDefault=true&jms.dispatchAsync=true&jms.nestedMapAndListEnabled=false&jms.objectMessageSerializationDefered=true"
         )
         connection = (connectionFactory.createConnection() as ActiveMQConnection).getOrThrow()
         @Assert(true, connectionFactory.disableTimeStampsByDefault)
@@ -104,7 +104,7 @@ public class ActiveMQConnectionFactoryTest {
         @Assert(true, connection.objectMessageSerializationDefered)
 
         connectionFactory = ActiveMQConnectionFactory(
-            "vm://localhost?jms.optimizeAcknowledge=true&jms.optimizeAcknowledgeTimeOut=30&jms.optimizedAckScheduledAckInterval=10&jms.optimizedMessageDispatch=false"
+            "tcp://localhost?jms.optimizeAcknowledge=true&jms.optimizeAcknowledgeTimeOut=30&jms.optimizedAckScheduledAckInterval=10&jms.optimizedMessageDispatch=false"
         )
         connection = (connectionFactory.createConnection() as ActiveMQConnection).getOrThrow()
         @Assert(true, connectionFactory.optimizeAcknowledge)
@@ -120,7 +120,7 @@ public class ActiveMQConnectionFactoryTest {
         @Assert(false, connection.optimizedMessageDispatch)
 
         connectionFactory = ActiveMQConnectionFactory(
-            "vm://localhost?jms.useCompression=true&jms.useRetroactiveConsumer=true&jms.warnAboutUnstartedConnectionTimeout=50&jms.nonBlockingRedelivery=true"
+            "tcp://localhost?jms.useCompression=true&jms.useRetroactiveConsumer=true&jms.warnAboutUnstartedConnectionTimeout=50&jms.nonBlockingRedelivery=true"
         )
         connection = (connectionFactory.createConnection() as ActiveMQConnection).getOrThrow()
         @Assert(true, connectionFactory.useCompression)
@@ -138,20 +138,20 @@ public class ActiveMQConnectionFactoryTest {
 
     @TestCase
     public func testConnectAttemptTimeotOptionIsApplied(): Unit {
-        var connectionFactory = ActiveMQConnectionFactory("vm://localhost")
+        var connectionFactory = ActiveMQConnectionFactory("tcp://localhost")
 
         @Assert(0, connectionFactory.connectResponseTimeout)
 
-        @Assert("vm://localhost", connectionFactory.getBrokerURL())
+        @Assert("tcp://localhost", connectionFactory.getBrokerURL())
 
         var connection = (connectionFactory.createConnection() as ActiveMQConnection).getOrThrow()
         @Assert(0, connection.connectResponseTimeout)
 
-        connectionFactory = ActiveMQConnectionFactory("vm://localhost?jms.connectResponseTimeout=1000")
+        connectionFactory = ActiveMQConnectionFactory("tcp://localhost?jms.connectResponseTimeout=1000")
         connection = (connectionFactory.createConnection() as ActiveMQConnection).getOrThrow()
         @Assert(1000, connectionFactory.connectResponseTimeout)
 
-        @Assert("vm://localhost", connectionFactory.getBrokerURL())
+        @Assert("tcp://localhost", connectionFactory.getBrokerURL())
 
         @Assert(1000, connection.connectResponseTimeout)
     }
@@ -212,7 +212,7 @@ public class ActiveMQConnectionFactoryTest {
 
     @TestCase
     public func testGetBrokerName(): Unit {
-        let connectionFactory = ActiveMQConnectionFactory("vm://localhost?broker.persistent=false&broker.useJmx=false")
+        let connectionFactory = ActiveMQConnectionFactory("tcp://localhost?broker.persistent=false&broker.useJmx=false")
         var connection = (connectionFactory.createConnection() as ActiveMQConnection).getOrThrow()
         connection.start()
 
@@ -224,7 +224,7 @@ public class ActiveMQConnectionFactoryTest {
 
     @TestCase
     public func testSetExceptionListener(): Unit {
-        let connectionFactory = ActiveMQConnectionFactory("vm://localhost?broker.persistent=false&broker.useJmx=false")
+        let connectionFactory = ActiveMQConnectionFactory("tcp://localhost?broker.persistent=false&broker.useJmx=false")
         connectionFactory.exceptionListener = Option<ExceptionListener>.Some(ExListener())
         var connection = (connectionFactory.createConnection() as ActiveMQConnection).getOrThrow()
 
