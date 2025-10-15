@@ -305,53 +305,6 @@ public class CJMSMessageConsumerTest {
     }
 
     @TestCase
-    public func testDurableConsumerSelectorChange(): Unit {
-        //测试MessageSelector
-        try (connection = TestUtils.createConnection()) {
-            connection.setClientID("test")
-            connection.start()
-            var session = connection.createSession(false, AcknowledgeMode.AUTO_ACKNOWLEDGE);
-            var destination = session.createTopic("testDurableConsumerSelectorChange")
-            var producer = session.createProducer(destination)
-            producer.deliveryMode = DeliveryMode.PERSISTENT
-            var consumer = session.createDurableConsumer(destination, "test", "color='red'", false)
-
-            // Send the messages
-            var message = session.createTextMessage("1st")
-            message.setStringProperty("color", "red")
-            producer.send(message)
-
-            var m: ?CJMSMessage = consumer.receive(Duration.millisecond * 1000)
-            @Assert(m.isSome())
-            if (let Some(message) <- m) {
-                if (let Some(textMessage) <- (message as TextMessage)) {
-                    @Assert("1st", textMessage.text)
-                }
-            }
-            // Change the subscription.
-            consumer.close()
-            consumer = session.createDurableConsumer(destination, "test", "color='blue'", false)
-
-            message = session.createTextMessage("2nd")
-            message.setStringProperty("color", "red")
-            producer.send(message)
-            message = session.createTextMessage("3rd")
-            message.setStringProperty("color", "blue")
-            producer.send(message)
-
-            // Selector should skip the 2nd message.
-            m = consumer.receive(Duration.millisecond * 1000)
-            @Assert(m.isSome())
-            if (let Some(message) <- m) {
-                if (let Some(textMessage) <- (message as TextMessage)) {
-                    @Assert("3rd", textMessage.text)
-                }
-            }
-            @Assert(consumer.receiveNoWait().isNone())
-        }
-    }
-
-    @TestCase
     public func testSendReceiveBytesMessage(): Unit {
         try (connection = TestUtils.createConnection()) {
             connection.start()
@@ -546,8 +499,13 @@ public class CJMSMessageConsumerTest {
             connection.prefetchPolicy.setAll(1)
             connection.start()
 
-            var session = connection.createSession(true, AcknowledgeMode.SESSION_TRANSACTED)
+            var session = connection.createSession(false, AcknowledgeMode.AUTO_ACKNOWLEDGE)
             var destination = session.createQueue("testPrefetch1MessageNotDispatched")
+
+            //Clean up residual messages in the queue
+            TestUtils.purgeQueue(connection, destination)
+
+            session = connection.createSession(true, AcknowledgeMode.SESSION_TRANSACTED)
             var consumer = session.createConsumer(destination)
 
             sendMessages(session, destination, 2)

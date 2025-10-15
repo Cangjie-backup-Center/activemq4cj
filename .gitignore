@@ -3,6 +3,7 @@
 hyperion
 *_internal
 **/build
+**/target
 **/.cjpm-history
 **/*macrocall
 **/module-lock.json

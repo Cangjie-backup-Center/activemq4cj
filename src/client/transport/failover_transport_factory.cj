@@ -38,7 +38,6 @@ public class FailoverTransportFactory <: TransportFactory {
             transport.nestedExtraQueryOptions = URLSupport.createQueryString(nestedOptions)
 
             var options = TypeConversionSupport.convertMap<String>(params)
-            IntrospectionSupport.setProperties(transport, options)
 
             if (let Some(value) <- options.get("updateURIsURL")) {
                 if (let Some(url) <- (value as Option<String>)) {
@@ -46,7 +45,6 @@ public class FailoverTransportFactory <: TransportFactory {
                 }
                 options.remove("updateURIsURL")
             }
-
             if (let Some(value) <- options.get("priorityURIs")) {
                 if (let Some(url) <- (value as Option<String>)) {
                     if (let Some(url) <- url) {
@@ -55,6 +53,8 @@ public class FailoverTransportFactory <: TransportFactory {
                 }
                 options.remove("priorityURIs")
             }
+
+            IntrospectionSupport.setProperties(transport, options)
 
             if (!options.isEmpty()) {
                 throw ActiveMQException(
