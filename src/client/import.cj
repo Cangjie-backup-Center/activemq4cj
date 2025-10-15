@@ -22,7 +22,17 @@
  */
 package activemq4cj.client
 
+internal import encoding.json.stream.JsonDeserializable
+internal import encoding.json.stream.JsonReader
+internal import encoding.url.Form
 internal import encoding.url.URL
+internal import encoding.url.UserInfo
+internal import net.http.Client
+internal import net.http.ClientBuilder
+internal import net.http.CookieJar
+internal import net.http.HttpRequest
+internal import net.http.HttpRequestBuilder
+internal import net.http.HttpTimeoutException
 internal import net.tls.TlsClientConfig
 internal import serialization.serialization.*
 internal import std.collection.ArrayList
@@ -37,6 +47,7 @@ internal import std.math.MathExtension
 internal import std.math.max
 internal import std.math.min
 internal import std.io.IOException
+internal import std.io.StringReader
 internal import std.random.Random
 internal import std.reflect.InfoNotFoundException
 internal import std.reflect.TypeInfo

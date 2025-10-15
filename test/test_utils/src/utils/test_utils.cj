@@ -319,6 +319,15 @@ public class TestUtils {
         throw Exception("Could not find file: environment.json")
     }
 
+    public static func getHost(): String {
+        let path = findEnvironmentConfigFile(Directory("."))
+        let jsonObj = getConfigJsonValue(path)
+        if (let Some(jsonValue) <- jsonObj.get("host")) {
+            return getValue(jsonValue)
+        }
+        return "localhost"
+    }
+
     private static func getValue(jsonValue: JsonValue): String {
         match (jsonValue.kind()) {
             case JsString => if (let Some(jsonStr) <- jsonValue as JsonString) {

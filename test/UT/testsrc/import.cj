@@ -22,8 +22,10 @@
  */
 package activemq_client_unit_test
 
-internal import encoding.url.URL
+internal import crypto.x509.{X509Certificate, PrivateKey}
 internal import serialization.serialization.*
+internal import encoding.url.URL
+internal import net.tls.*
 internal import std.collection.ArrayList
 internal import std.collection.HashMap
 internal import std.collection.LinkedList

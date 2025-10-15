@@ -10,5 +10,13 @@ version = "0.1.0"
 package-configuration = {}
 scripts = {}
 
-[target.x86_64-unknown-linux-gnu.bin-dependencies]
-path-option = ["../../target/release/hyperion", "../../target/release/activemq4cj"]
+[target]
+  [target.x86_64-unknown-linux-gnu]
+    [target.x86_64-unknown-linux-gnu.bin-dependencies]
+      path-option = ["../../target/release/hyperion", "../../target/release/activemq4cj"]
+  [target.x86_64-apple-darwin]
+    [target.x86_64-apple-darwin.bin-dependencies]
+      path-option = ["../../target/release/hyperion", "../../target/release/activemq4cj"]
+  [target.x86_64-w64-mingw32]
+    [target.x86_64-w64-mingw32.bin-dependencies]
+      path-option = ["../../target/release/hyperion", "../../target/release/activemq4cj"]

@@ -145,8 +145,7 @@ public class FailoverTransportTest {
 
     @TestCase
     public func testUpdateURIsViaFile(): Unit {
-        var updateFile = File("/home/projects/activemqForCJ/test/UT/testsrc/updateURIsFile.txt",
-            OpenOption.CreateOrAppend)
+        var updateFile = File(Path("testsrc/updateURIsFile.txt"), OpenOption.Open(true, false))
 
         let connectionFactory = ActiveMQConnectionFactory("admin", "admin",
             "failover:()?updateURIsURL=${updateFile.info.path}")
