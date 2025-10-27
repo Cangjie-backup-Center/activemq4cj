@@ -6,7 +6,7 @@ description = "ActiveMQ Client SDK Test Utils"
 link-option = ""
 name = "activemq_sdk_test_utils"
 output-type = "static"
-version = "0.1.0"
+version = "1.0.0"
 package-configuration = {}
 scripts = {}
 
