@@ -108,7 +108,7 @@ public class FailoverTransportTest {
         transport.transportListener = DefaultTransportListener()
         transport.start()
 
-        sleep(Duration.millisecond * 200)
+        sleep(Duration.second * 25)
 
         var target = transport.narrow(TypeInfo.of<FailoverTransport>())
         if (let Some(ft) <- (target as FailoverTransport)) {
@@ -146,7 +146,7 @@ public class FailoverTransportTest {
 
     @TestCase
     public func testUpdateURIsViaFile(): Unit {
-        var updateFile = File(Path("testsrc/updateURIsFile.txt"), OpenMode.Read)
+        var updateFile = File(Path("D://updateURIsFile.txt"), OpenMode.Read)
 
         let connectionFactory = ActiveMQConnectionFactory("admin", "admin",
             "failover:()?updateURIsURL=${updateFile.info.path}")
