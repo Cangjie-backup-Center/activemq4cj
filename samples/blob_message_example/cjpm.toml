@@ -6,7 +6,7 @@ description ="ActiveMQ Client: blob_message_example"
 link-option =""
 name = "blob_message_samples"
 output-type ="executable"
-version ="0.1.0"
+version ="1.0.0"
 package-configuration ={}
 scripts = {}
 

@@ -1,6 +1,6 @@
 [dependencies.activemq_sdk_test_utils]
 path = "../test_utils"
-version = "0.1.0"
+version = "1.0.0"
 
 [package]
 vendor = "Beijing Baolande Software Corporation"
@@ -11,7 +11,7 @@ link-option = ""
 name = "activemq_client_unit_test"
 output-type = "static"
 src-dir = "testsrc"
-version = "0.1.0"
+version = "1.0.0"
 package-configuration = {}
 scripts = {}
 
