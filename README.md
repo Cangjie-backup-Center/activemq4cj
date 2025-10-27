@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="./docs/readme-image/release-v0.0.1-brightgreen.svg" style="display: inline-block;" />
+<img alt="" src="./docs/readme-image/release-v1.0.0-brightgreen.svg" style="display: inline-block;" />
 <img alt="" src="./docs/readme-image/build-pass-brightgreen.svg" style="display: inline-block;" />
 <img alt="" src="./docs/readme-image/cjc-v0.53.4-brightgreen.svg" style="display: inline-block;" />
 <img alt="" src="./docs/readme-image/cjcov-NA-brightgreen.svg" style="display: inline-block;" />
